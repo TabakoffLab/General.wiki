@@ -1,0 +1,14 @@
+==Steps needed to update rat genome including all files used on PhenoGen==
+
+#Update Rat STAR Consortium SNP Locations
+#Update Rat Exon SNP Masks
+##Download sequence information for the UCSC genome browser.  It is easiest to download the files that are separated by chromosome
+##Download probe sequence information from Affymetrix
+##Download and install BLAT
+##Align probes to new genome
+##Update masks
+#Normalize Rat Exon Array data using new mask
+#Calculate heritability
+#Calculate eQTL with genome-wide pvalues
+#Calculate eQTL with locus-specific pvalues
+#Generate LOD plots
