@@ -1,0 +1,9 @@
+Welcome to the General wiki!
+
+==Biological Information==
+
+===Update Genomes===
+
+==Tools==
+
+===Git===
