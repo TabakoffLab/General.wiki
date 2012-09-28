@@ -18,7 +18,7 @@ Click on clone...  You will see:
 
 Notice the destination path.  This is the folder where the cloned repository will be placed.  This should be a new folder. You don't need to create the folder; it will be created during the clone.
 
-Now click on 
+Now click on [[https://raw.github.com/TabakoffLab/General/master/WikiImages/SourceTree/SourceTreeCloneButton.png|frame]]
 
 The bookmarks page will open, showing your new repository.
 
