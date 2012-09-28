@@ -24,5 +24,7 @@ The bookmarks page will open, showing your new repository.
 
 [[https://raw.github.com/TabakoffLab/General/master/WikiImages/SourceTree/SourceTreeBookmarks.png|frame]]
 
+Double click on the repository to open it in Source Tree.  You will see:
 
+[[https://raw.github.com/TabakoffLab/General/master/WikiImages/SourceTree/SourceTreeOpenRepository.png|frame]]
 
