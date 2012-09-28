@@ -1,6 +1,6 @@
 [[SourceTree|Back to SourceTree]]
 
-Double Click on SourceTree.app.  You will see:
+In the applications folder, double Click on SourceTree.app.  You will see:
 
 [[https://raw.github.com/TabakoffLab/General/master/WikiImages/SourceTree/SourceTreeRegister.png]]
 
