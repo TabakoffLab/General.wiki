@@ -1,0 +1,73 @@
+==Links about editing using Creole==
+#[[Link to Creole Website|http://www.wikicreole.org]]
+#[[Creole cheatsheet|http://www.wikicreole.org/wiki/CheatSheet]]
+
+==Headings==
+===Section===
+====SubSection====
+
+
+==Lists==
+===Numbered===
+#First
+#Second
+##subSecond
+###subsubSecond
+###subsubSecond
+###subsubSecond
+##subSecond
+#Third
+===Bulleted===
+*First
+*Second
+**subSecond
+***subsubSecond
+***subsubSecond
+***subsubSecond
+**subSecond
+*Third
+
+
+==Different kinds of text using Creole==
+
+//Italics//
+
+**Bold**
+
+==Horizontal Line==
+----
+
+
+
+
+==How to place images using Creole==
+
+{{https://raw.github.com/walkerhound/Projects/master/images/creole_cheat_sheet.png|Creole Cheat Sheet}}
+
+==Accessing pdfs using Creole==
+
+[[Creole Poster PDF|https://raw.github.com/walkerhound/Projects/master/images/creole_poster.pdf|Creole Poster PDF]]
+
+==Do not reformat text==
+
+{{{
+
+https://github.com/walkerhound/Projects/blob/master/images/creole_cheat_sheet.png
+https://raw.github.com/walkerhound/Projects/master/images/creole_cheat_sheet.png
+
+}}}
+
+==Creating tables==
+
+|=|=Date|=Count|
+|a|1 Jan 2012|50|
+|b|1 Oct 2012|51|
+
+=== Simple table===
+
+|a|table|row|
+|b|table|row|
+
+==Make a link to wiki page==
+
+[[Go back to Wiki|Wiki]]
