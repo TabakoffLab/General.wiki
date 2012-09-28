@@ -1,1 +1,7 @@
 [[SourceTree|Back to SourceTree]]
+
+In the SourceTree application, go to the View menu. You will see:
+
+
+Click on Show Hosted Repositories.
+
