@@ -35,8 +35,7 @@ Fill in your name, email, etc.  You will see:
 
 [[https://raw.github.com/TabakoffLab/General/master/WikiImages/SourceTree/SourceTreeLicense.png|frame]]
 
-
-Click on [[https://raw.github.com/TabakoffLab/General/master/WikiImages/SourceTree/SourceTreeWizard.png|frame]]
+Click on [[https://raw.github.com/TabakoffLab/General/master/WikiImages/SourceTree/SourceTreeGenerateLicense.png|frame]]
 
 You will see:
 
@@ -44,7 +43,9 @@ You will see:
 
 Save the license file.
 
-In the SourceTree Menu, select registration.
+Here is what the SourceTree menu looks like:
+
+[[https://raw.github.com/TabakoffLab/General/master/WikiImages/SourceTree/SourceTreeMenu.png|frame]]
 
 Click on import License.
 
