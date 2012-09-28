@@ -1,3 +1,5 @@
+#Make a link to wiki page:
+
 [Go back to wiki](Wiki)
 
 #Links about editing using Markdown
@@ -79,7 +81,7 @@ b
 </table>
 
 
-#Make a link to wiki page
+
 
 
 
