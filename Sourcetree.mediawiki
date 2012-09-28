@@ -10,7 +10,7 @@ Double click the dmg file. You will see this:
 
 [[https://raw.github.com/TabakoffLab/General/master/WikiImages/SourceTree/SourceTreeDMG.png]]
 
-[[SourceTreeDMG.png]]
+
 
 Drag SourceTree.app to the Applications folder.  
 
@@ -20,11 +20,14 @@ This completes the installation.
 
 Double Click on SourceTree.app.  You will see this:
 
-[[SourceTreeRegister.png]]
+[[https://raw.github.com/TabakoffLab/General/master/WikiImages/SourceTree/SourceTreeRegister.png]]
+
+
 
 SourceTree is free, but to get beyond a trial usage,  you need to register.
 
-[[SourceTreeLogin.png]]
+[[https://raw.github.com/TabakoffLab/General/master/WikiImages/SourceTree/SourceTreeLogin.png]]
+
 
 Click on ''Need an account? Sign up''
 
