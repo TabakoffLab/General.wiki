@@ -25,7 +25,7 @@ When I look in SourceTree, I see the new file listed.  Now I need to
 #Commit the changes
 #Push the changes to github
 
-To add the new file, click on the file and then on the Add icon.
+To add the new file, click on the file and then on the Add icon [[https://raw.github.com/TabakoffLab/General/master/WikiImages/SourceTree/SourceTreeAddIcon.png|frame]]
 
 Now you will see the files staged.
 [[https://raw.github.com/TabakoffLab/General/master/WikiImages/SourceTree/SourceTreeStaged.png|frame]]
