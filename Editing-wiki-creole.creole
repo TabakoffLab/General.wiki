@@ -1,3 +1,6 @@
+[[Go back to Git and Wiki|Git and Wiki]]
+
+
 ==Links about editing using Creole==
 #[[Link to Creole Website|http://www.wikicreole.org]]
 #[[Creole cheatsheet|http://www.wikicreole.org/wiki/CheatSheet]]
@@ -68,6 +71,5 @@ https://raw.github.com/walkerhound/Projects/master/images/creole_cheat_sheet.png
 |a|table|row|
 |b|table|row|
 
-==Make a link to wiki page==
 
-[[Go back to Wiki|Wiki]]
+
