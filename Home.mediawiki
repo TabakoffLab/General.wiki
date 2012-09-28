@@ -3,7 +3,7 @@ Welcome to the General wiki!
 ==Genomics==
 
 ===Update Genomes===
-[[Updating Rat Genome]]
+[[Updating Rat Genome|Steps to update Rat Genome]]
 ==Tools==
 
 ===Git===
