@@ -28,7 +28,7 @@ Click on  [[https://raw.github.com/TabakoffLab/General/master/WikiImages/SourceT
 [[https://raw.github.com/TabakoffLab/General/master/WikiImages/SourceTree/SourceTreeLogin.png]]
 
 
-Click on [[https://raw.github.com/TabakoffLab/General/master/WikiImages/SourceTree/SourceTreeRegister3.png]]
+Click on   [[https://raw.github.com/TabakoffLab/General/master/WikiImages/SourceTree/SourceTreeRegister3.png|frame]]
 
 Fill in your name, email, etc.  
 
