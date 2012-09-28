@@ -29,7 +29,7 @@ Click on [[https://raw.github.com/TabakoffLab/General/master/WikiImages/SourceTr
 
 Save the license file.
 
-Here is what the SourceTree menu looks like:
+To complete the registration, go to the SourceTree application.  Here is what the SourceTree menu looks like:
 
 [[https://raw.github.com/TabakoffLab/General/master/WikiImages/SourceTree/SourceTreeMenu.png|frame]]
 
@@ -38,5 +38,3 @@ Click on register.
 You will see:
 
 [[https://raw.github.com/TabakoffLab/General/master/WikiImages/SourceTree/SourceTreeRegister4.png|frame]]
-
-[[https://raw.github.com/TabakoffLab/General/master/WikiImages/SourceTree/SourceTreeDownloadLicense.png|frame]]
