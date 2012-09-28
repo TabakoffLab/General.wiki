@@ -8,6 +8,4 @@ Welcome to the General wiki!
 
 ===Git===
 
-Information about Git including Git Clients and Wiki
-
-[[Git and Wiki]]
+[[Git and Wiki|Information about Git including Git Clients and Wiki]]
