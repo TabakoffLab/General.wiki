@@ -7,3 +7,5 @@
 *[[SourceTree Setup Wizard]]
 
 *[[Clone SourceTree Repository]]
+
+*[[Modifying Files in SourceTree Repository]]
