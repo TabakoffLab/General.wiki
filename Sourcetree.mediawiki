@@ -1,6 +1,6 @@
 [[Git and Wiki|Back to Git and wiki]]
 
-==SourceTree Installation==
+*[[SourceTree Installation]]
 
 Download sourcetree from [[SourceTree|http://www.sourcetreeapp.com/]]
 
@@ -14,7 +14,7 @@ Drag SourceTree.app to the Applications folder.
 
 This completes the installation.
 
-==Registering SourceTree==
+*[[Registering SourceTree]]
 
 Double Click on SourceTree.app.  You will see:
 
@@ -55,7 +55,7 @@ You will see:
 
 [[https://raw.github.com/TabakoffLab/General/master/WikiImages/SourceTree/SourceTreeDownloadLicense.png|frame]]
 
-==SourceTree Setup Wizard==
+*[[SourceTree Setup Wizard]]
 
 In the SourceTree Menu, click on Setup Wizard.
 
