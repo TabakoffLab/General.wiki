@@ -25,12 +25,12 @@ Double Click on SourceTree.app.  You will see this:
 SourceTree is free, but to get beyond a trial usage,  you need to register.
 Click on  [[https://raw.github.com/TabakoffLab/General/master/WikiImages/SourceTree/SourceTreeRegister2.png]]
 
-[[https://raw.github.com/TabakoffLab/General/master/WikiImages/SourceTree/SourceTreeLogin.png]]
+[[https://raw.github.com/TabakoffLab/General/master/WikiImages/SourceTree/SourceTreeLogin.png|frame]]
 
 
-Click on   [[https://raw.github.com/TabakoffLab/General/master/WikiImages/SourceTree/SourceTreeRegister3.png|frame]]
+Click on [[https://raw.github.com/TabakoffLab/General/master/WikiImages/SourceTree/SourceTreeRegister3.png|frame]]
 
-Click on   [[https://raw.github.com/TabakoffLab/General/master/WikiImages/SourceTree/SourceTreeRegister3.png|thumb]]
+
 
 Fill in your name, email, etc.  
 
