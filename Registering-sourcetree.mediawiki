@@ -1,1 +1,40 @@
 [[SourceTree|Back to SourceTree]]
+
+Double Click on SourceTree.app.  You will see:
+
+[[https://raw.github.com/TabakoffLab/General/master/WikiImages/SourceTree/SourceTreeRegister.png]]
+
+
+
+SourceTree is free, but to get beyond a trial usage,  you need to register.
+
+Click on  [[https://raw.github.com/TabakoffLab/General/master/WikiImages/SourceTree/SourceTreeRegister2.png|frame]]
+You will see:
+[[https://raw.github.com/TabakoffLab/General/master/WikiImages/SourceTree/SourceTreeLogin.png|frame]]
+
+
+Click on [[https://raw.github.com/TabakoffLab/General/master/WikiImages/SourceTree/SourceTreeRegister3.png|frame]]
+
+Fill in your name, email, etc.  You will see:
+
+[[https://raw.github.com/TabakoffLab/General/master/WikiImages/SourceTree/SourceTreeLicense.png|frame]]
+
+Click on [[https://raw.github.com/TabakoffLab/General/master/WikiImages/SourceTree/SourceTreeGenerateLicense.png|frame]]
+
+You will see:
+
+[[https://raw.github.com/TabakoffLab/General/master/WikiImages/SourceTree/SourceTreeLicense2.png|frame]]
+
+Save the license file.
+
+Here is what the SourceTree menu looks like:
+
+[[https://raw.github.com/TabakoffLab/General/master/WikiImages/SourceTree/SourceTreeMenu.png|frame]]
+
+Click on register.
+
+You will see:
+
+[[https://raw.github.com/TabakoffLab/General/master/WikiImages/SourceTree/SourceTreeRegister4.png|frame]]
+
+[[https://raw.github.com/TabakoffLab/General/master/WikiImages/SourceTree/SourceTreeDownloadLicense.png|frame]]
