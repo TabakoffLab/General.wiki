@@ -1,5 +1,4 @@
-
-[Go back to wiki](Wiki)
+[Go back to git and wiki](Git and Wiki)
 
 #Links about editing using Markdown
 1. [Markdown on wikipedia](http://en.wikipedia.org/wiki/Markdown)
