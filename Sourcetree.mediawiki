@@ -14,7 +14,7 @@ Drag SourceTree.app to the Applications folder.
 
 This completes the installation.
 
-==Running SourceTree==
+==Registering SourceTree==
 
 Double Click on SourceTree.app.  You will see this:
 
@@ -25,5 +25,9 @@ SourceTree is free, but to get beyond a trial usage,  you need to register.
 [[SourceTreeLogin.png]]
 
 Click on ''Need an account? Sign up''
+
+Fill in your name, email, etc.  
+
+Click on ''Download your SourceTree License''
 
 ==Repository==
