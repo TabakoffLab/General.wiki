@@ -1,2 +1,8 @@
 [[SourceTree|Back to SourceTree]]
 
+At this point, you should have a local clone of the github repository.  This local clone is in a directory on your hard drive.
+
+You can add or remove files or change files in this local directory in the usual way.  After making changes you have to move the changes back to github.
+
+
+
