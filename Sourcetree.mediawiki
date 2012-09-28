@@ -47,7 +47,13 @@ Here is what the SourceTree menu looks like:
 
 [[https://raw.github.com/TabakoffLab/General/master/WikiImages/SourceTree/SourceTreeMenu.png|frame]]
 
-Click on import License.
+Click on register.
+
+You will see:
+
+[[https://raw.github.com/TabakoffLab/General/master/WikiImages/SourceTree/SourceTreeRegister4.png|frame]]
+
+[[https://raw.github.com/TabakoffLab/General/master/WikiImages/SourceTree/SourceTreeDownloadLicense.png|frame]]
 
 ==SourceTree Setup Wizard==
 
