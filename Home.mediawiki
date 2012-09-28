@@ -3,7 +3,7 @@ Welcome to the General wiki!
 ==Biological Information==
 
 ===Update Genomes===
-
+[[Update Rat Genomes]]
 ==Tools==
 
 ===Git===
