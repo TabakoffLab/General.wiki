@@ -1,1 +1,0 @@
-[[Git and Wiki|Back to Git and Wiki]]
