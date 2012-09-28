@@ -9,7 +9,11 @@ Click on Show Hosted Repositories and right click on the repository you want to 
 
 [[https://raw.github.com/TabakoffLab/General/master/WikiImages/SourceTree/SourceTreeHostedRep.png]]
 
-Click on clone...
+Click on clone...  
+
+[[https://raw.github.com/TabakoffLab/General/master/WikiImages/SourceTree/SourceTreeClone.png]]
+
+[[https://raw.github.com/TabakoffLab/General/master/WikiImages/SourceTree/SourceTreeBookmark.png]]
 
 
 
