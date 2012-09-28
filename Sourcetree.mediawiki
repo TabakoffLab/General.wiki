@@ -2,7 +2,7 @@
 
 *[[SourceTree Installation]]
 
-Download sourcetree from [[SourceTree|http://www.sourcetreeapp.com/]]
+Download sourcetree from [[Download SourceTree|http://www.sourcetreeapp.com/]]
 
 You will receive a file called SourceTree_1.5.4.dmg or something similar.  The version may change.
 
