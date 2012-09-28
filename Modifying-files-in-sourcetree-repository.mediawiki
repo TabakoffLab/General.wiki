@@ -28,9 +28,9 @@ To add the new file, click on the file and then on the Add icon.
 Now you will see the files staged.
 [[https://raw.github.com/TabakoffLab/General/master/WikiImages/SourceTree/SourceTreeStaged.png|frame]]
 
-Next, click on commit
+Next, click on the commit icon [[https://raw.github.com/TabakoffLab/General/master/WikiImages/SourceTree/SourceTreeCommitIcon.png|frame]]
 [[https://raw.github.com/TabakoffLab/General/master/WikiImages/SourceTree/SourceTreeCommit.png|frame]]
-Click on the commit button
+Click on the commit button [[https://raw.github.com/TabakoffLab/General/master/WikiImages/SourceTree/SourceTreeCommitButton.png|frame]]
 
 Now click on the Push Icon (notice the red showing that a push is required).
 
