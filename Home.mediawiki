@@ -8,6 +8,10 @@ Welcome to the General wiki!
 
 ===Git===
 
+Information about Git including Git Clients and Wiki
+
+[[Git and Wiki]]
+
 ====Git Clients====
 
 [[Windows Client Overview]]
