@@ -25,6 +25,8 @@ You will see:
 
 [[https://raw.github.com/TabakoffLab/General/master/WikiImages/SourceTree/SourceTreeLicense2.png|frame]]
 
+Click on [[https://raw.github.com/TabakoffLab/General/master/WikiImages/SourceTree/SourceTreeDownloadLicense.png|frame]]
+
 Save the license file.
 
 Here is what the SourceTree menu looks like:
