@@ -2,18 +2,6 @@
 
 *[[SourceTree Installation]]
 
-Download sourcetree from [[Download SourceTree|http://www.sourcetreeapp.com/]]
-
-You will receive a file called SourceTree_1.5.4.dmg or something similar.  The version may change.
-
-Double click the dmg file. You will see:
-
-[[https://raw.github.com/TabakoffLab/General/master/WikiImages/SourceTree/SourceTreeDMG.png]]
-
-Drag SourceTree.app to the Applications folder.  
-
-This completes the installation.
-
 *[[Registering SourceTree]]
 
 Double Click on SourceTree.app.  You will see:
