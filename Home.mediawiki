@@ -6,6 +6,6 @@ Welcome to the General wiki!
 [[Updating Rat Genome|Steps to update Rat Genome]]
 ==Tools==
 
-===Git===
+===Git and Wiki===
 
 [[Git and Wiki|Information about Git including Git Clients and Wiki]]
