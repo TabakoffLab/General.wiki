@@ -9,3 +9,8 @@
 
 ==Wiki==
 
+[[Editing Wiki markdown|Howto edit wiki using Markdown]]
+
+[[Editing Wiki Creole|Howto edit wiki using Creole]]
+
+[[Editing Wiki MediaWiki|Howto edit wiki using MediaWiki]]
