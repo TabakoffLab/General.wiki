@@ -5,7 +5,9 @@ In the SourceTree application, go to the View menu. You will see:
 [[https://raw.github.com/TabakoffLab/General/master/WikiImages/SourceTree/SourceTreeViewHosted.png]]
 
 
-Click on Show Hosted Repositories.
+Click on Show Hosted Repositories and right click on the repository you want to clone.
 
 [[https://raw.github.com/TabakoffLab/General/master/WikiImages/SourceTree/SourceTreeHostedRep.png]]
+
+Click on clone
 
