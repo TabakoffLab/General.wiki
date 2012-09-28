@@ -39,7 +39,7 @@ Click on [[https://raw.github.com/TabakoffLab/General/master/WikiImages/SourceTr
 
 You will see:
 
-[[https://raw.github.com/TabakoffLab/General/master/WikiImages/SourceTree/SourceTreeLicense.png|frame]]
+[[https://raw.github.com/TabakoffLab/General/master/WikiImages/SourceTree/SourceTreeLicense2.png|frame]]
 
 Save the license file.
 
