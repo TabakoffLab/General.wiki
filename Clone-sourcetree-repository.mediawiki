@@ -12,10 +12,13 @@ Right click on the repository you want to clone.  (You may have to click refresh
 
 [[https://raw.github.com/TabakoffLab/General/master/WikiImages/SourceTree/SourceTreeHostedRep.png|frame]]
 
-Click on clone...  
+Click on clone...  You will see:
 
 [[https://raw.github.com/TabakoffLab/General/master/WikiImages/SourceTree/SourceTreeClone.png|frame]]
-Notice the destination folder.
+
+Notice the destination path.  This is the folder where the cloned repository will be placed.  This should be a new folder. You don't need to create the folder; it will be created during the clone.
+
+Now click on 
 
 The bookmarks page will open, showing your new repository.
 
