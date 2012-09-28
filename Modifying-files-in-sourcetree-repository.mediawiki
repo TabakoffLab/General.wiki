@@ -26,16 +26,18 @@ When I look in SourceTree, I see the new file listed.  Now I need to
 To add the new file, click on the file and then on the Add icon.
 
 Now you will see the files staged.
-
+[[https://raw.github.com/TabakoffLab/General/master/WikiImages/SourceTree/SourceTreeStaged.png|frame]]
 
 Next, click on commit
-
+[[https://raw.github.com/TabakoffLab/General/master/WikiImages/SourceTree/SourceTreeCommit.png|frame]]
 Click on the commit button
 
 Now click on the Push Icon (notice the red showing that a push is required).
 
-CLICK OKAY
-
+[[https://raw.github.com/TabakoffLab/General/master/WikiImages/SourceTree/SourceTreePush.png|frame]]
+[[https://raw.github.com/TabakoffLab/General/master/WikiImages/SourceTree/SourceTreePush2.png|frame]]
+Click Okay.
+[[https://raw.github.com/TabakoffLab/General/master/WikiImages/SourceTree/SourceTreeAllowPush.png|frame]]
 Either click Always Allow or Allow.
 
 Done!
