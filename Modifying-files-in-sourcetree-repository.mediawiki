@@ -9,7 +9,9 @@ After making changes you have to move the changes back to github.
 
 To move the changes back to github, use SourceTree.
 
-Here is an example.  I am investigating scripting cytoscape with javascript.  I want to save the scripting files on github in our general repository.
+==Example==
+
+I am investigating scripting cytoscape with javascript.  I want to save the scripting files on github in our general repository.
 
 On my local computer, I create a folder called /Users/clemensl/General/Cytoscape
 
