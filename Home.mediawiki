@@ -1,6 +1,6 @@
 Welcome to the General wiki!
 
-==Biological Information==
+==Genomics==
 
 ===Update Genomes===
 [[Updating Rat Genome]]
