@@ -12,6 +12,7 @@ Welcome to the General wiki!
 
 [[Windows Client Overview]]
 
-[[SourceTree Git Client for Mac OS X|SourceTree]]
+[[SourceTree|SourceTree Git Client for Mac OS X]]
+
 ===Wiki===
 
