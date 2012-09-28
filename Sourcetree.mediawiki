@@ -1,3 +1,26 @@
 [[Git and Wiki|Back to Git and wiki]]
 
+==SourceTree Installation==
+
 Download sourcetree from [[SourceTree|http://www.sourcetreeapp.com/]]
+
+You will receive a file called SourceTree_1.5.4.dmg or something similar.  The version may change.
+
+Double click the dmg file. You will see this:
+
+[[Image]]
+
+Drag SourceTree.app to the Applications folder.  
+
+This completes the installation.
+
+==Running SourceTree==
+
+Double Click on SourceTree.app.  You will see this:
+
+
+SourceTree is free, but to get beyond a trial usage,  you need to register.
+
+Click on ''Need an account? Sign up''
+
+==Repository 
