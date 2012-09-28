@@ -6,12 +6,5 @@
 
 *[[SourceTree Setup Wizard]]
 
-In the SourceTree Menu, click on Setup Wizard.
-
-[[https://raw.github.com/TabakoffLab/General/master/WikiImages/SourceTree/SourceTreeWizard.png|frame]]
-
-[[https://raw.github.com/TabakoffLab/General/master/WikiImages/SourceTree/SourceTreeWizard2.png|frame]]
-
-Fill in your github username and password.
 
 ==Repository==
