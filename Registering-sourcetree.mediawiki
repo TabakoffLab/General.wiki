@@ -38,3 +38,5 @@ Click on register.
 You will see:
 
 [[https://raw.github.com/TabakoffLab/General/master/WikiImages/SourceTree/SourceTreeRegister4.png|frame]]
+
+Click on [[https://raw.github.com/TabakoffLab/General/master/WikiImages/SourceTree/SourceTreeImportLicense.png|frame]]
