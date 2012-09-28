@@ -2,7 +2,7 @@
 
 The purpose of this page is to explain how to install and use SourceTree to manage repositories on GitHub.
 
-These pages are a work in progress.  Feel free to modify as needed.
+These pages are a work in progress.  
 
 *[[SourceTree Installation]]
 
@@ -13,3 +13,5 @@ These pages are a work in progress.  Feel free to modify as needed.
 *[[Clone SourceTree Repository]]
 
 *[[Modifying Files in SourceTree Repository]]
+
+*[[SourceTree Conflict Management]]
