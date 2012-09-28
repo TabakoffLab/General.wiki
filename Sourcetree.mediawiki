@@ -1,5 +1,9 @@
 [[Git and Wiki|Back to Git and wiki]]
 
+The purpose of this page is to explain how to install and use SourceTree to manage repositories on GitHub.
+
+These pages are a work in progress.  Feel free to modify as needed.
+
 *[[SourceTree Installation]]
 
 *[[Registering SourceTree]]
