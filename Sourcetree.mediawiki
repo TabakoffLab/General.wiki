@@ -8,6 +8,8 @@ You will receive a file called SourceTree_1.5.4.dmg or something similar.  The v
 
 Double click the dmg file. You will see this:
 
+[[https://raw.github.com/TabakoffLab/General/master/WikiImages/SourceTree/SourceTreeDMG.png]]
+
 [[SourceTreeDMG.png]]
 
 Drag SourceTree.app to the Applications folder.  
@@ -29,5 +31,18 @@ Click on ''Need an account? Sign up''
 Fill in your name, email, etc.  
 
 Click on ''Download your SourceTree License''
+
+Save the license file.
+
+In the SourceTree Menu, select registration.
+
+Click on import License.
+
+==SourceTree Setup Wizard==
+
+In the SourceTree Menu, click on Setup Wizard.
+
+
+Fill in your github username and password.
 
 ==Repository==
