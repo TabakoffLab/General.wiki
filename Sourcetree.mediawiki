@@ -6,5 +6,4 @@
 
 *[[SourceTree Setup Wizard]]
 
-
-==Repository==
+*[[Clone SourceTree Repository]]
