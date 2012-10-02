@@ -1,1 +1,5 @@
 [[Git and Wiki|Back to Git and Wiki]]
+
+==News Feed==
+
+When you go to [[https://github.com/|main github page]]
