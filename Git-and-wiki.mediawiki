@@ -1,5 +1,100 @@
 [[Home|Back to Home]]
 
+This page compiles different information about git or github
+
+==Git Books==
+[[Pro Git Book|http://git-scm.com/book]]
+
+==Notifications==
+
+Strange behavior regarding notifications:
+
+[[Not getting github notifications|http://alexking.org/blog/2011/11/28/not-getting-github-notifications]]
+
+I created a new team called notifications to test this.
+
+==Jenkins==
+What is Jenkins?
+
+[[Jenkins main page|http://jenkins-ci.org/]]
+
+[[Meet Jenkins|https://wiki.jenkins-ci.org/display/JENKINS/Meet+Jenkins]]
+
+==Github Wikis==
+
+===Keeping up on Wiki Changes===
+
+[[Link about wiki notification options|http://stackoverflow.com/questions/8407917/how-can-you-track-or-be-notified-of-changes-to-github-wikis]]
+
+===Editing Git Wikis===
+Not sure if you can set the default editing:
+
+[[github wiki - set a format as default|https://groups.google.com/forum/?fromgroups=#!topic/github/1vGiPr-Gk-A]]
+
+[[https://github.com/github/gollum/issues/245]]
+
+#AsciiDoc
+#Creole
+#Markdown
+#MediaWiki
+#Org-mode
+#Pod
+#RDoc
+#Textile
+#reStructuredText
+
+[[Markdown|http://daringfireball.net/projects/markdown/syntax]]
+
+[[https://github.com/blog/699-making-github-more-open-git-backed-wikis]]
+
+
+===How to integrate a GitHub wiki into the main project===
+
+[[How to integrate a GitHub wiki into the main project|http://stackoverflow.com/questions/6941688/how-to-integrate-a-github-wiki-into-the-main-project]]
+
+==Git Clients==
+
+
+
+==Git Workflows==
+
+
+===Recommendation from Scott Chacon===
+For teams that have to do formal releases on a longer term interval (a few weeks to a few months between releases), and be able to do hot-fixes and maintenance branches and other things that arise from shipping so infrequently, git-flow makes sense and I would highly advocate it’s use.
+
+For teams that have set up a culture of shipping, who push to production every day, who are constantly testing and deploying, I would advocate picking something simpler like GitHub Flow.
+
+===Recommendation from Github===
+
+[[Recommendation of workflow from github|https://help.github.com/articles/what-is-a-good-git-workflow]]
+
+===Links about flows===
+
+[[GitHub Flow|http://scottchacon.com/2011/08/31/github-flow.html]]
+
+[[git-flow|http://nvie.com/posts/a-successful-git-branching-model/]]
+
+[[more git-flow|http://yakiloo.com/getting-started-git-flow/]]
+
+[[git-flow with SourceTree|http://blog.sourcetreeapp.com/2012/08/01/smart-branching-with-sourcetree-and-git-flow/]]
+
+[[stuff about no ff|http://sandofsky.com/blog/git-workflow.html]]
+
+[[Another flow|https://docs.google.com/file/d/0B5_-_q4j54cgYjVhYWZjN2UtOTQ4My00N2JjLTk2YWEtODljZWQyYTBkNDEx/edit?pli=1&hl=en_US]]
+
+[[More about workflows|http://nakedstartup.com/2010/04/simple-daily-git-workflow]]
+
+[[Workflow chapter from Pro Git book |http://git-scm.com/book/en/Distributed-Git]]
+
+[[testingStuff]]
+
+===Git fetch and merge versus pull===
+
+[[http://longair.net/blog/2009/04/16/git-fetch-and-merge/]]
+
+[[http://stackoverflow.com/questions/292357/whats-the-difference-between-git-pull-and-git-fetch]]
+
+[[Back to Home|Home]]
 
 ==Git Clients==
 
