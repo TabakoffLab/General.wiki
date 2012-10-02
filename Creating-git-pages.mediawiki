@@ -6,4 +6,6 @@ To create a web page for a repository, click on Admin for the repository.  You w
 
 [[https://raw.github.com/TabakoffLab/General/master/WikiImages/GithubPages.png]]
 
+Here is an example of a page for a repository:
+
 [[Example github page for repository|http://walkerhound.github.com/Projects]]
