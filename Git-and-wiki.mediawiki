@@ -37,14 +37,11 @@ What is Jenkins?
 
 ==Github Wikis==
 
+Interesting link about github wikis: [[https://github.com/blog/699-making-github-more-open-git-backed-wikis]]
 
-===Editing Git Wikis===
-Not sure if you can set the default editing:
+===Editing Github Wikis===
 
-[[github wiki - set a format as default|https://groups.google.com/forum/?fromgroups=#!topic/github/1vGiPr-Gk-A]]
-
-[[https://github.com/github/gollum/issues/245]]
-
+You can edit github wikis in different ways:
 #AsciiDoc
 #Creole
 #Markdown
@@ -55,18 +52,28 @@ Not sure if you can set the default editing:
 #Textile
 #reStructuredText
 
-
-
-[[https://github.com/blog/699-making-github-more-open-git-backed-wikis]]
-
-
-===How to integrate a GitHub wiki into the main project===
-
-[[How to integrate a GitHub wiki into the main project|http://stackoverflow.com/questions/6941688/how-to-integrate-a-github-wiki-into-the-main-project]]
-
+Here are some example pages edited in different ways:
 
 [[Editing Wiki markdown|Howto edit wiki using Markdown]]
 
 [[Editing Wiki Creole|Howto edit wiki using Creole]]
 
 [[Editing Wiki MediaWiki|Howto edit wiki using MediaWiki]]
+
+
+
+
+
+
+Not sure if you can set the default editing:
+
+[[github wiki - set a format as default|https://groups.google.com/forum/?fromgroups=#!topic/github/1vGiPr-Gk-A]]
+
+[[https://github.com/github/gollum/issues/245]]
+
+===How to integrate a GitHub wiki into the main project===
+
+[[How to integrate a GitHub wiki into the main project|http://stackoverflow.com/questions/6941688/how-to-integrate-a-github-wiki-into-the-main-project]]
+
+
+
