@@ -17,3 +17,5 @@ Also you can subscribe to the rss feed:
 This link may be interesting:
 
 [[http://alexking.org/blog/2011/11/28/not-getting-github-notifications]]
+
+==Wiki Notifications==
