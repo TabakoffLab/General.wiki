@@ -2,4 +2,5 @@
 
 ==News Feed==
 
-When you go to [[main github page|https://github.com/]]
+When you go to [[main github page|https://github.com/]] and log in you will see a news feed where you can read about changes to repositories and wikis that you are watching.
+
