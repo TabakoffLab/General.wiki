@@ -8,7 +8,13 @@ To create a web page for a repository, click on Admin for the repository.  You w
 
 The easiest way to create a page for the repository is to click on '''Automatic Page Generator'''.
 
+Edit the page using github Markdown:
 
+[[https://raw.github.com/TabakoffLab/General/master/WikiImages/GithubPages/GithubPagesEditing.png]]
+
+Select a layout:
+
+[[https://raw.github.com/TabakoffLab/General/master/WikiImages/GithubPages/GithubPagesLayouts.png]]
 
 Here is an example of a page for a repository:
 
