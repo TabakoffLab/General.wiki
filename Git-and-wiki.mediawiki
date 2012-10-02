@@ -11,6 +11,10 @@
 
 [[Creating Git Pages]]
 
+==Git Notifications==
+
+[[Git Notifications]]
+
 ==Wiki==
 
 [[Editing Wiki markdown|Howto edit wiki using Markdown]]
