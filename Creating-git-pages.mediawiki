@@ -16,6 +16,8 @@ Select a layout:
 
 [[https://raw.github.com/TabakoffLab/General/master/WikiImages/GithubPages/GithubPageLayouts.png]]
 
+Click on publish: [[https://raw.github.com/TabakoffLab/General/master/WikiImages/GithubPages/GithubPagePublish.png|frame]]
+
 Here is an example of a page for a repository:
 
 [[Example github page for repository|http://walkerhound.github.com/Projects]]
