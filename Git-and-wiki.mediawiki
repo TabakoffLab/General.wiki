@@ -7,6 +7,10 @@
 
 [[SourceTree|SourceTree Git Client for Mac OS X]]
 
+==Git Pages==
+
+[[Creating Git Pages]]
+
 ==Wiki==
 
 [[Editing Wiki markdown|Howto edit wiki using Markdown]]
