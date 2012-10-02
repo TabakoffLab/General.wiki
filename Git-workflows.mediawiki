@@ -1,1 +1,29 @@
 [[Git and Wiki|Back to Git and Wiki]]
+
+
+===Recommendation from Scott Chacon===
+For teams that have to do formal releases on a longer term interval (a few weeks to a few months between releases), and be able to do hot-fixes and maintenance branches and other things that arise from shipping so infrequently, git-flow makes sense and I would highly advocate it’s use.
+
+For teams that have set up a culture of shipping, who push to production every day, who are constantly testing and deploying, I would advocate picking something simpler like GitHub Flow.
+
+===Recommendation from Github===
+
+[[Recommendation of workflow from github|https://help.github.com/articles/what-is-a-good-git-workflow]]
+
+===Links about flows===
+
+[[GitHub Flow|http://scottchacon.com/2011/08/31/github-flow.html]]
+
+[[git-flow|http://nvie.com/posts/a-successful-git-branching-model/]]
+
+[[more git-flow|http://yakiloo.com/getting-started-git-flow/]]
+
+[[git-flow with SourceTree|http://blog.sourcetreeapp.com/2012/08/01/smart-branching-with-sourcetree-and-git-flow/]]
+
+[[stuff about no ff|http://sandofsky.com/blog/git-workflow.html]]
+
+[[Another flow|https://docs.google.com/file/d/0B5_-_q4j54cgYjVhYWZjN2UtOTQ4My00N2JjLTk2YWEtODljZWQyYTBkNDEx/edit?pli=1&hl=en_US]]
+
+[[More about workflows|http://nakedstartup.com/2010/04/simple-daily-git-workflow]]
+
+[[Workflow chapter from Pro Git book |http://git-scm.com/book/en/Distributed-Git]]
