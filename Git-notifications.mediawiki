@@ -12,6 +12,8 @@ Also you can subscribe to the rss feed:
 
 ==Email Notification==
 
+==Troubleshooting Notifications==
+
 This link may be interesting:
 
 [[http://alexking.org/blog/2011/11/28/not-getting-github-notifications]]
