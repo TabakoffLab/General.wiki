@@ -13,6 +13,7 @@ This page compiles different information about git or github
 
 ==Git Workflows==
 
+[[Git Workflows]]
 
 ===Recommendation from Scott Chacon===
 For teams that have to do formal releases on a longer term interval (a few weeks to a few months between releases), and be able to do hot-fixes and maintenance branches and other things that arise from shipping so infrequently, git-flow makes sense and I would highly advocate it’s use.
