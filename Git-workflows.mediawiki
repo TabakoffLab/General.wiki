@@ -27,3 +27,9 @@ For teams that have set up a culture of shipping, who push to production every d
 [[More about workflows|http://nakedstartup.com/2010/04/simple-daily-git-workflow]]
 
 [[Workflow chapter from Pro Git book |http://git-scm.com/book/en/Distributed-Git]]
+
+===Git fetch and merge versus pull===
+
+[[http://longair.net/blog/2009/04/16/git-fetch-and-merge/]]
+
+[[http://stackoverflow.com/questions/292357/whats-the-difference-between-git-pull-and-git-fetch]]
