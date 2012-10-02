@@ -10,11 +10,11 @@ The easiest way to create a page for the repository is to click on '''Automatic 
 
 Edit the page using github Markdown:
 
-[[https://raw.github.com/TabakoffLab/General/master/WikiImages/GithubPages/GithubPagesEditing.png]]
+[[https://raw.github.com/TabakoffLab/General/master/WikiImages/GithubPages/GithubPageEditing.png]]
 
 Select a layout:
 
-[[https://raw.github.com/TabakoffLab/General/master/WikiImages/GithubPages/GithubPagesLayouts.png]]
+[[https://raw.github.com/TabakoffLab/General/master/WikiImages/GithubPages/GithubPageLayouts.png]]
 
 Here is an example of a page for a repository:
 
