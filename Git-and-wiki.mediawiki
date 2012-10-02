@@ -5,20 +5,6 @@ This page compiles different information about git or github
 ==Git Books==
 [[Pro Git Book|http://git-scm.com/book]]
 
-==Notifications==
-
-Strange behavior regarding notifications:
-
-[[Not getting github notifications|http://alexking.org/blog/2011/11/28/not-getting-github-notifications]]
-
-I created a new team called notifications to test this.
-
-==Jenkins==
-What is Jenkins?
-
-[[Jenkins main page|http://jenkins-ci.org/]]
-
-[[Meet Jenkins|https://wiki.jenkins-ci.org/display/JENKINS/Meet+Jenkins]]
 
 
 ==Git Clients==
@@ -79,13 +65,20 @@ For teams that have set up a culture of shipping, who push to production every d
 
 [[Git Notifications]]
 
-==Wiki==
+==Jenkins==
+What is Jenkins?
+
+[[Jenkins main page|http://jenkins-ci.org/]]
+
+[[Meet Jenkins|https://wiki.jenkins-ci.org/display/JENKINS/Meet+Jenkins]]
+
+
 
 ==Github Wikis==
 
 ===Keeping up on Wiki Changes===
 
-[[Link about wiki notification options|http://stackoverflow.com/questions/8407917/how-can-you-track-or-be-notified-of-changes-to-github-wikis]]
+
 
 ===Editing Git Wikis===
 Not sure if you can set the default editing:
