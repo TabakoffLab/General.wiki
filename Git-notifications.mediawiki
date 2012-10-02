@@ -2,4 +2,4 @@
 
 ==News Feed==
 
-When you go to [[https://github.com/|main github page]]
+When you go to [[main github page|https://github.com/]]
