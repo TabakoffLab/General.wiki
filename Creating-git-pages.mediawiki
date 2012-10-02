@@ -2,6 +2,8 @@
 
 You can create a web page on Github for your user, organization or repository.
 
-To create a web page for a repository, 
+To create a web page for a repository, click on Admin for the repository.  You will see something like this:
+
+[[]]
 
 [[Example github page for repository|http://walkerhound.github.com/Projects]]
