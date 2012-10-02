@@ -4,7 +4,7 @@ You can create a web page on Github for your user, organization or repository.
 
 To create a web page for a repository, click on Admin for the repository.  You will see something like this:
 
-[[https://raw.github.com/TabakoffLab/General/master/WikiImages/GithubPages.png]]
+[[https://raw.github.com/TabakoffLab/General/master/WikiImages/GithubPages/GithubPages.png]]
 
 Here is an example of a page for a repository:
 
