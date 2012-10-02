@@ -9,22 +9,14 @@ This page compiles different information about git or github
 
 ==Git Clients==
 
+[[Windows Client Overview]]
 
+[[SourceTree|SourceTree Git Client for Mac OS X]]
 
 ==Git Workflows==
 
 [[Git Workflows]]
 
-
-
-
-[[Back to Home|Home]]
-
-==Git Clients==
-
-[[Windows Client Overview]]
-
-[[SourceTree|SourceTree Git Client for Mac OS X]]
 
 ==Git Pages==
 
@@ -45,9 +37,6 @@ What is Jenkins?
 
 ==Github Wikis==
 
-===Keeping up on Wiki Changes===
-
-
 
 ===Editing Git Wikis===
 Not sure if you can set the default editing:
@@ -66,7 +55,7 @@ Not sure if you can set the default editing:
 #Textile
 #reStructuredText
 
-[[Markdown|http://daringfireball.net/projects/markdown/syntax]]
+
 
 [[https://github.com/blog/699-making-github-more-open-git-backed-wikis]]
 
