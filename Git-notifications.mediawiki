@@ -10,3 +10,4 @@ Also you can subscribe to the rss feed:
 
 [[https://raw.github.com/TabakoffLab/General/master/WikiImages/GithubNotification/githubRssfeed.png]]
 
+==Email Notification==
