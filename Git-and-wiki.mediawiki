@@ -20,37 +20,6 @@ What is Jenkins?
 
 [[Meet Jenkins|https://wiki.jenkins-ci.org/display/JENKINS/Meet+Jenkins]]
 
-==Github Wikis==
-
-===Keeping up on Wiki Changes===
-
-[[Link about wiki notification options|http://stackoverflow.com/questions/8407917/how-can-you-track-or-be-notified-of-changes-to-github-wikis]]
-
-===Editing Git Wikis===
-Not sure if you can set the default editing:
-
-[[github wiki - set a format as default|https://groups.google.com/forum/?fromgroups=#!topic/github/1vGiPr-Gk-A]]
-
-[[https://github.com/github/gollum/issues/245]]
-
-#AsciiDoc
-#Creole
-#Markdown
-#MediaWiki
-#Org-mode
-#Pod
-#RDoc
-#Textile
-#reStructuredText
-
-[[Markdown|http://daringfireball.net/projects/markdown/syntax]]
-
-[[https://github.com/blog/699-making-github-more-open-git-backed-wikis]]
-
-
-===How to integrate a GitHub wiki into the main project===
-
-[[How to integrate a GitHub wiki into the main project|http://stackoverflow.com/questions/6941688/how-to-integrate-a-github-wiki-into-the-main-project]]
 
 ==Git Clients==
 
@@ -111,6 +80,39 @@ For teams that have set up a culture of shipping, who push to production every d
 [[Git Notifications]]
 
 ==Wiki==
+
+==Github Wikis==
+
+===Keeping up on Wiki Changes===
+
+[[Link about wiki notification options|http://stackoverflow.com/questions/8407917/how-can-you-track-or-be-notified-of-changes-to-github-wikis]]
+
+===Editing Git Wikis===
+Not sure if you can set the default editing:
+
+[[github wiki - set a format as default|https://groups.google.com/forum/?fromgroups=#!topic/github/1vGiPr-Gk-A]]
+
+[[https://github.com/github/gollum/issues/245]]
+
+#AsciiDoc
+#Creole
+#Markdown
+#MediaWiki
+#Org-mode
+#Pod
+#RDoc
+#Textile
+#reStructuredText
+
+[[Markdown|http://daringfireball.net/projects/markdown/syntax]]
+
+[[https://github.com/blog/699-making-github-more-open-git-backed-wikis]]
+
+
+===How to integrate a GitHub wiki into the main project===
+
+[[How to integrate a GitHub wiki into the main project|http://stackoverflow.com/questions/6941688/how-to-integrate-a-github-wiki-into-the-main-project]]
+
 
 [[Editing Wiki markdown|Howto edit wiki using Markdown]]
 
