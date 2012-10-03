@@ -59,7 +59,8 @@
   > Query sequence chr1 has size 290094216, it might take awhile.
   > Query sequence chr10 has size 112200500, it might take awhile.
   > Query sequence chr11 has size ....  
-  Keeps going on for all rat chromosomes.    
+  Keeps going on for all rat chromosomes (including X).
+  In the output, just got the column header like before.      
 
 
 
