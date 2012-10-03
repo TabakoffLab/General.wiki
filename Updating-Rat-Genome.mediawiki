@@ -46,6 +46,14 @@
   blat /home/kiemele/HXB/UpdateRatGenome/rn5.2bit /home/kiemele/HXB/UpdateRatGenome/RaEx1_0_st_v1.probe.fasta /home/kiemele/HXB/UpdateRatGenome/output.psl
   > End of file reading 13590479076 bytes
   However my output file is empty.  Will keep working on this.  Any suggestions would be helpful. 
+  
+  Try 2:
+  blat RaEx1_0_st_v1.probe.fa rn5.2bit output2.psl
+  In the output just got the column headers.
+ 
+  Try3: 
+  blat RaEx1_0_st_v1.probe.fa /data/helicos/reference/rn5/noRandom/rn5_No_Random.fa output2.psl
+
 
 
 
