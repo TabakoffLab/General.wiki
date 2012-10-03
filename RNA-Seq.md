@@ -1,0 +1,1 @@
+Scripts, workflows, links and discussion related to RNA-Seq projects.
