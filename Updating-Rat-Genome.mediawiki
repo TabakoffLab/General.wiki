@@ -49,11 +49,17 @@
   
   Try 2:
   blat RaEx1_0_st_v1.probe.fa rn5.2bit output2.psl
-  In the output just got the column headers.
+  > Loaded 102706650 letters in 4108266 sequences
+  > Query sequence chr1 has size 290094216, it might take awhile. 
+  Stopped after chr1.  In the output just got the column headers.
  
   Try3: 
   blat RaEx1_0_st_v1.probe.fa /data/helicos/reference/rn5/noRandom/rn5_No_Random.fa output2.psl
-
+  > Loaded 102706650 letters in 41080266 sequences
+  > Query sequence chr1 has size 290094216, it might take awhile.
+  > Query sequence chr10 has size 112200500, it might take awhile.
+  > Query sequence chr11 has size ....  
+  Keeps going on for all rat chromosomes.    
 
 
 
