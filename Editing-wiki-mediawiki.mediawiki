@@ -148,4 +148,9 @@ Supposedly you can use any of these styles:
   bob->alice: Test response
 }}}
 
+==Mathematics==
 
+The Pythagorean theorem is \( a^2 + b^2 = c^2 \).
+
+
+\[ P(E) = {n \choose k} p^k (1-p)^{ n-k} \]
