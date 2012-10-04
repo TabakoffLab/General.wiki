@@ -1,9 +1,13 @@
 [[Home]]
 
+This page is for this specific experiment.
+
+
 ==Steps==
 
 #Receive Sample Tissue
 #[[Total RNA Extraction]]
 #[[Library Preparation - RiboZero Treatment]]
-##Blah
-##Blah
+#[[HiSeq 2000 Sequencing]]
+##Done by Jim Huntley 2 by 100 reads
+#[[Trimming Reads]]
