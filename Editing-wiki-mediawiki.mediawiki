@@ -127,7 +127,7 @@ Here is a nice link that will create the syntax for a MediaWiki table by cutting
 |9,127,605
 |}
 
-===Sequence Diagrams===
+==Sequence Diagrams==
 
 {{{ blue-modern
   alice->bob: Test
