@@ -4,6 +4,9 @@ Welcome to the General wiki!
 
 ===Update Genomes===
 [[Updating Rat Genome|Steps to update Rat Genome]]
+
+===Next Generation Sequencing===
+
 ==Tools==
 
 ===Git and Wiki===
