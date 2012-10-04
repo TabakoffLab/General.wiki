@@ -141,9 +141,14 @@ Supposedly you can use any of these styles:
 *rose
 *roundgreen
 *napkin 
-I don't quite get it to work exactly right...
+
 
 {{{ omegapple
+  alice->bob: Test
+  bob->alice: Test response
+}}}
+
+{{{ modern-blue
   alice->bob: Test
   bob->alice: Test response
 }}}
