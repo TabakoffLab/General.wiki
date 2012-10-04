@@ -128,22 +128,23 @@ Here is a nice link that will create the syntax for a MediaWiki table by cutting
 |}
 
 ==Sequence Diagrams==
-
+===blue-modern===
 {{{ blue-modern
   alice->bob: Test
   bob->alice: Test response
 }}}
+===roundGreen===
 
 {{{ roundGreen
   alice->bob: Test
   bob->alice: Test response
 }}}
-
+===Omegapple===
 {{{ Omegapple
   alice->bob: Test
   bob->alice: Test response
 }}}
-
+===napkin===
 {{{ napkin
   alice->bob: Test
   bob->alice: Test response
