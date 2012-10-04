@@ -129,7 +129,9 @@ Here is a nice link that will create the syntax for a MediaWiki table by cutting
 
 ==Sequence Diagrams==
 
-{{{ RoundGreen
+[http://www.websequencediagrams.com/ Sequence Diagrams]
+
+{{{RoundGreen
   alice->bob: Test
   bob->alice: Test response
 }}}
