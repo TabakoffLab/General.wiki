@@ -81,6 +81,17 @@ https://raw.github.com/walkerhound/Projects/master/images/MediaWikiRefCard.png
     puts 'bar'
   end
 ```
+```perl
+   #!/usr/bin/perl
+   use strict;
+   use warnings;
+   use List::Util 'shuffle';
+   my @correlationArray;
+   my $countLines=0;
+   my @lineArray;
+   my $len;
+```
+
 ==Creating tables==
 
 Here is a nice link that will create the syntax for a MediaWiki table by cutting and pasting from excel:
