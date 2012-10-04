@@ -51,7 +51,12 @@
 [[https://raw.github.com/walkerhound/Projects/master/images/MediaWikiRefCard.png]]
 
 ==Accessing a pdf file using MediaWiki==
-[[PDF of MediaWiki Reference Card|https://raw.github.com/walkerhound/Projects/master/images/MediaWikiRefCard.pdf|PDF of MediaWiki Reference Card]]
+[[PDF of MediaWiki Reference Card|https://raw.github.com/walkerhound/General/master/WikiImages/Cheatsheet-en.pdf|PDF of MediaWiki Reference Card]]
+
+==Another pdf==
+
+[[PDF of MediaWiki Reference Card|https://raw.github.com/TabakoffLab/Projects/master/images/MediaWikiRefCard.pdf|PDF wikipedia cheatsheet]]
+
 
 ==Do not reformat text==
 <pre>
