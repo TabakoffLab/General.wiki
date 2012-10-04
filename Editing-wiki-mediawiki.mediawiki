@@ -76,13 +76,11 @@ https://raw.github.com/walkerhound/Projects/master/images/MediaWikiRefCard.png
  https://raw.github.com/walkerhound/Projects/master/images/MediaWikiRefCard.png
 
 ==Colorizing Code==
-<syntaxhighlight lang="perl">
-
-    $v = "string";
-
-    echo $v;
-
-</syntaxhighlight>
+```ruby
+  def foo
+    puts 'bar'
+  end
+```
 ==Creating tables==
 
 Here is a nice link that will create the syntax for a MediaWiki table by cutting and pasting from excel:
