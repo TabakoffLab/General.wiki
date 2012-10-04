@@ -1,6 +1,6 @@
 [[Git and Wiki|Go back to Git and Wiki]]
 
-#REDIRECT [[Git and Wiki]]
+
 
 ==Links about editing using MediaWiki==
 #[[Link to MediaWiki website|http://www.mediawiki.org/wiki/MediaWiki]]
