@@ -1,5 +1,6 @@
 [[Git and Wiki|Go back to Git and Wiki]]
 
+General Information: [https://github.com/github/gollum github wiki information]
 
 
 ==Links about editing using MediaWiki==
@@ -91,6 +92,7 @@ https://raw.github.com/walkerhound/Projects/master/images/MediaWikiRefCard.png
    my @lineArray;
    my $len;
 ```
+More information: [http://pygments.org/docs/lexers/]
 
 ==Creating tables==
 
