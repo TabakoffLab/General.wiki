@@ -21,8 +21,7 @@
 
 *Update Rat Exon SNP Masks
 **Download sequence information for the UCSC genome browser.  It is easiest to download the files that are separated by chromosome
-***Go to:
-***[[ftp://hgdownload.cse.ucsc.edu/goldenPath/rn5/bigZips/]]
+***Go to: [ftp://hgdownload.cse.ucsc.edu/goldenPath/rn5/bigZips/ rn5 download]
 ***Unfortunately there is no file that is separated by chromosome as of yet(if so, somebody point me in the right direction)
 ***Download file: rn5.2bit
 ***Saved file on Phenogen: /home/kiemele/HXB/UpdateRatGenome/rn5.2bit
