@@ -7,9 +7,9 @@ The right way to do this is to find out which adapters were used.
 |-bgcolor=grey
 !stuff!!junk!!meaning!!more stuff!!more junk
 |-
-| look || at || my || cool| |table
+| look || at || my || cool || table
 |-
-| this || row || is || more ||interesting
+| this || row || is || more || interesting
 |-
-| this || row || is || less ||interesting
+| this || row || is || less || interesting
 |}
