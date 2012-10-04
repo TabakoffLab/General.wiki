@@ -7,6 +7,12 @@ Welcome to the General wiki!
 
 ===Next Generation Sequencing===
 
+====DNA-Seq====
+
+====RNA-Seq====
+
+=====Total RNA Illumina=====
+
 ==Tools==
 
 ===Git and Wiki===
