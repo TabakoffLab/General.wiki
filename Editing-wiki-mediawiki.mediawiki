@@ -148,7 +148,4 @@ Supposedly you can use any of these styles:
   bob->alice: Test response
 }}}
 
-{{{ modern-blue
-  alice->bob: Test
-  bob->alice: Test response
-}}}
+
