@@ -1,0 +1,1 @@
+At first the reads were trimmed to 70 bases. 
