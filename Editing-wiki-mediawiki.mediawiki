@@ -134,3 +134,18 @@ Here is a nice link that will create the syntax for a MediaWiki table by cutting
   bob->alice: Test response
 }}}
 
+{{{ roundGreen
+  alice->bob: Test
+  bob->alice: Test response
+}}}
+
+{{{ Omegapple
+  alice->bob: Test
+  bob->alice: Test response
+}}}
+
+{{{ napkin
+  alice->bob: Test
+  bob->alice: Test response
+}}}
+
