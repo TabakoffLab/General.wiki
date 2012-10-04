@@ -13,6 +13,12 @@
 ===Section===
 ====SubSection====
 
+==Indenting==
+
+Use : to indent:
+:Stuff
+::More Stuff
+:::Even More Stuff
 
 ==Lists==
 ===Numbered===
