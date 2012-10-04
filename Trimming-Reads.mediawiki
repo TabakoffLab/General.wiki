@@ -1,0 +1,15 @@
+At first the reads were trimmed to 70 bases. This is lazy and incorrect. 
+
+The right way to do this is to find out which adapters were used. 
+
+{|border=1
+|+Cool Table
+|-bgcolor=grey
+!stuff!!junk!!meaning!!more stuff!!more junk
+|-
+|look||at||my||cool||table
+|-
+|this||row||is||more||interesting
+|-
+|this||row||is||less||interesting
+|}
