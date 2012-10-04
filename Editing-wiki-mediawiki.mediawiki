@@ -131,6 +131,8 @@ Here is a nice link that will create the syntax for a MediaWiki table by cutting
 
 [http://www.websequencediagrams.com/ Sequence Diagrams]
 
+I don't quite get it to work exactly right...
+
 {{{ napkin
   alice->bob: Test
   bob->alice: Test response
