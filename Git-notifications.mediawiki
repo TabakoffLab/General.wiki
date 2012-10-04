@@ -12,6 +12,8 @@ Also you can subscribe to the rss feed:
 
 ==Email Notification==
 
+[[https://github.com/blog/1214-notification-email-improvements]]
+
 ==Wiki Notifications==
 [[Link about wiki notification options|http://stackoverflow.com/questions/8407917/how-can-you-track-or-be-notified-of-changes-to-github-wikis]]
 ==Troubleshooting Notifications==
