@@ -2,8 +2,13 @@
 
 This purpose of this page is to discuss Cytoscape Layout Algorithms.
 
-#blah1
-#blah2
-:blah3
-#blah4
+==yWorks Algorithms==
+
+yWorks algorithms are included in cytoscape, but they are proprietary.
+
+<pre>
+yFiles layouts are a set of commercial layouts which are provided courtesy of yWorks. Due to license restrictions,
+the detailed parameters for these layouts are not available (there are no yFiles entries in the
+Settings... dialog).
+</pre>
 
