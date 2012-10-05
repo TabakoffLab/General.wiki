@@ -20,6 +20,8 @@ This page is to record notes on external tools that convert gene IDs.  The purpo
 
 [http://biit.cs.ut.ee/gprofiler/gconvert.cgi gconvert]
 
+[http://biodb.jp/#ids biodb]
+
 ==Publications==
 
 [http://www.biomedcentral.com/1471-2105/7/440 A graph-search framework for associating gene identifiers with documents]
