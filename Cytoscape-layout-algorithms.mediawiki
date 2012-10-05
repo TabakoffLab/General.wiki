@@ -14,6 +14,8 @@ Cytoscape mentions Jeff Heer.
 
 [http://hci.stanford.edu/jheer/files/zoo/ Visualization Link by Jeff Heer]
 
+[https://nwb.slis.indiana.edu/community/?n=VisualizeData.Fruchterman-Rheingold Fruchterman-Rheingold Algorithm]
+
 ===Spring Embedded Algorithms===
 
 Kamada and Kawai (1988).
