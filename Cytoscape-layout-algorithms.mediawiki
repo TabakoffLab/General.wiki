@@ -10,7 +10,9 @@ This purpose of this page is to discuss Cytoscape Layout Algorithms.
 
 [http://en.wikipedia.org/wiki/Force-based_algorithms_%28graph_drawing%29 wikipedia entry on force directed algorithms]
 
-Jeff Heer
+Cytoscape mentions Jeff Heer.
+
+[http://hci.stanford.edu/jheer/files/zoo/ Visualization]
 
 ===Spring Embedded Algorithms===
 
