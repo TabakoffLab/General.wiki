@@ -18,3 +18,6 @@ This page is to record notes on external tools that convert gene IDs.  The purpo
 
 [http://www.biomedcentral.com/1471-2105/5/80 Mistaken Identifiers: Gene name errors can be introduced inadvertently when using Excel in bioinformatics]
 
+==Programs==
+
+[http://stuff.mit.edu/afs/athena/software/r_v2.14.1/lib/R/library/org.Hs.eg.db/html/org.Hs.egSYMBOL.html R object that provides mappings between entrez gene identifiers and gene abbreviations]
