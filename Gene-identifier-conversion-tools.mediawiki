@@ -24,6 +24,8 @@ This page is to record notes on external tools that convert gene IDs.  The purpo
 
 [http://discover.nci.nih.gov/matchminer/MatchMinerLookup.jsp MatchMiner]
 
+[http://biodbnet.abcc.ncifcrf.gov/db/db2db.php biodbnet]
+
 ==Publications==
 
 [http://www.biomedcentral.com/1471-2105/7/440 A graph-search framework for associating gene identifiers with documents]
