@@ -18,7 +18,7 @@ This page is to record notes on external tools that convert gene IDs.  The purpo
 
 [http://babelomics.bioinfo.cipf.es/ Babelomics]
 
-http://biit.cs.ut.ee/gprofiler/gconvert.cgi gconvert]
+[http://biit.cs.ut.ee/gprofiler/gconvert.cgi gconvert]
 
 ==Publications==
 
