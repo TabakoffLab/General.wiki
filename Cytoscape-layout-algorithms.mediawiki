@@ -2,6 +2,14 @@
 
 This purpose of this page is to discuss Cytoscape Layout Algorithms.
 
+==Cytoscape Algorithms==
+
+==JGraph Algorithms==
+
+[http://sourceforge.net/projects/jgraph/ JGraph Sourceforge link]
+
+[http://www.jgraph.com/ jgraph web site]
+
 ==yWorks Algorithms==
 
 [http://www.yworks.com/en/index.html yWorks]
