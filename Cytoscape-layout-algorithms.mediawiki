@@ -2,6 +2,8 @@
 
 This purpose of this page is to discuss Cytoscape Layout Algorithms.
 
+[http://en.wikipedia.org/wiki/Graph_drawing Wikipedia Link about Graph Drawing]
+
 ==Cytoscape Algorithms==
 
 ===Force Directed Algorithms===
