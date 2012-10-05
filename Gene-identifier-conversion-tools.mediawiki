@@ -10,3 +10,5 @@ This page is to record notes on external tools that convert gene IDs.  The purpo
 
 [http://www.biomedcentral.com/1471-2105/7/440 A graph-search framework for associating gene identifiers with documents]
 
+[http://www.biomedcentral.com/1471-2105/5/80 Mistaken Identifiers: Gene name errors can be introduced inadvertently when using Excel in bioinformatics]
+
