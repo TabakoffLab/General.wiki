@@ -30,6 +30,10 @@ This page is to record notes on external tools that convert gene IDs.  The purpo
 
 [http://www.genome.jp/kegg/kegg3.html Kegg]
 
+[http://www.uniprot.org/?tab=mapping Uniprot]
+
+[https://main.g2.bx.psu.edu/ Galaxy]
+
 ==Publications==
 
 [http://www.biomedcentral.com/1471-2105/7/440 A graph-search framework for associating gene identifiers with documents]
