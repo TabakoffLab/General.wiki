@@ -2,11 +2,15 @@
 
 This page is to record notes on external tools that convert gene IDs.  The purpose is to look at alternatives to IDecoder on the PhenoGen website.
 
+==Web Sites==
+
 [http://idconverter.bioinfo.cnio.es/ ID Converter]
 
 [http://david.abcc.ncifcrf.gov/conversion.jsp David]
 
 [http://www.ncbi.nlm.nih.gov/gene NCBI]
+
+==Related Papers==
 
 [http://www.biomedcentral.com/1471-2105/7/440 A graph-search framework for associating gene identifiers with documents]
 
