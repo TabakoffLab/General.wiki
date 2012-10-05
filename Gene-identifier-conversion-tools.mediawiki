@@ -36,6 +36,8 @@ This page is to record notes on external tools that convert gene IDs.  The purpo
 
 [http://www.ncbi.nlm.nih.gov/pubmed/16845052 BABELOMICS: a systems biology perspective in the functional annotation of genome-scale experiments.]
 
+[http://www.ncbi.nlm.nih.gov/pubmed/12702208 MatchMiner: a tool for batch navigation among gene and gene product identifiers.]
+
 ==Programs==
 
 [http://stuff.mit.edu/afs/athena/software/r_v2.14.1/lib/R/library/org.Hs.eg.db/html/org.Hs.egSYMBOL.html R object that provides mappings between entrez gene identifiers and gene abbreviations]
