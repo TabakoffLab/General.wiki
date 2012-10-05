@@ -1,1 +1,6 @@
 [[Home|Back to Home]]
+
+This page is to record notes on external tools that convert gene IDs.  The purpose is to look at alternatives to IDecoder on the PhenoGen website.
+
+[http://idconverter.bioinfo.cnio.es/ ID Converter]
+
