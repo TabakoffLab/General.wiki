@@ -24,3 +24,7 @@ Welcome to the General wiki!
 ===Gene Identifier Conversion Tools===
 
 [[Gene Identifier Conversion Tools]]
+
+===Cytoscape===
+
+[[Cytoscape Layout Algorithms]]
