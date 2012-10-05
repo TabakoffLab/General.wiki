@@ -10,6 +10,8 @@ This page is to record notes on external tools that convert gene IDs.  The purpo
 
 [http://www.ncbi.nlm.nih.gov/gene NCBI]
 
+[http://ailun.stanford.edu/geneSearch.php AILUN Stanford]
+
 ==Publications==
 
 [http://www.biomedcentral.com/1471-2105/7/440 A graph-search framework for associating gene identifiers with documents]
