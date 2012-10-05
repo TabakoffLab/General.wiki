@@ -34,6 +34,8 @@ This page is to record notes on external tools that convert gene IDs.  The purpo
 
 [https://main.g2.bx.psu.edu/ Galaxy]
 
+[http://flybase.org/static_pages/downloads/IDConv.html Flybase]
+
 ==Publications==
 
 [http://www.biomedcentral.com/1471-2105/7/440 A graph-search framework for associating gene identifiers with documents]
