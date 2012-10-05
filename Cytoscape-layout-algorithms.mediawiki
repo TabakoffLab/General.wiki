@@ -14,3 +14,9 @@ the detailed parameters for these layouts are not available (there are no yFiles
 Settings... dialog).
 </pre>
 
+We do know this about the organic algorithm:
+
+<pre>
+The organic layout algorithm is a kind of spring-embedded algorithm that combines elements of the other
+algorithms to show the clustered structure of a graph.
+</pre>
