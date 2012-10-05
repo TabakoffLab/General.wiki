@@ -38,7 +38,7 @@ This page is to record notes on external tools that convert gene IDs.  The purpo
 
 [http://www.ncbi.nlm.nih.gov/pubmed/12702208 MatchMiner: a tool for batch navigation among gene and gene product identifiers.]
 
-http://www.ncbi.nlm.nih.gov/pubmed/18841237 DAVID gene ID conversion tool.]
+[http://www.ncbi.nlm.nih.gov/pubmed/18841237 DAVID gene ID conversion tool.]
 
 ==Programs==
 
