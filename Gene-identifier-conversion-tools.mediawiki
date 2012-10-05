@@ -58,6 +58,8 @@ This page is to record notes on external tools that convert gene IDs.  The purpo
 
 [http://precedings.nature.com/documents/5023/version/1 BridgeDb: standardized access to gene, protein and metabolite identifier mapping services]
 
+[http://www.biomedcentral.com/1471-2105/13/229/abstract AbsIDconvert: An absolute approach for converting genetic identifiers at different granularities]
+
 ==Programs==
 
 [http://stuff.mit.edu/afs/athena/software/r_v2.14.1/lib/R/library/org.Hs.eg.db/html/org.Hs.egSYMBOL.html R object that provides mappings between entrez gene identifiers and gene abbreviations]
