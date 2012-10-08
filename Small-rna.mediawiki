@@ -1,0 +1,49 @@
+Sequenced 50 nt single-end reads were trimmed of their adapters/primers and trimmed for quality. Reads shorter than 16 nt were discarded. Collapsed fasta files were created from the resulting fastq file. sample entries:
+<pre>
+>H1_GACGAC:4978:27
+AAACGAGAACTTTGAA
+>H1_GACGAC:4979:17
+AAACGAGAACTTTGAAG
+</pre>
+This says that sequence number 4978 in the SHRH1 sample has sequence <pre>AAACGAGAACTTTGAA</pre> and is represented by 27 reads. 
+<pre>
+>Lx1_CTAGCT:4995:20>Lx2_CTATAC:26217:131>Lx3_CTCAGA:7223:23>H1_GACGAC:4978:27>H2_TAATCG:4781:16
+AAACGAGAACTTTGAA
+</pre>
+
+```python
+#! /usr/bin/python
+import sys, re, os, subprocess, collections
+#####################################################################
+## concatenate fasta files from different small RNA sample runs
+#####################################################################
+if (len(sys.argv) < 2 ):
+  print("Sample Call:")
+  print("python3 geneRefFile genomeRefFile variantBedFile makeReferences")
+  sys.exit()
+
+fin = open(sys.argv[1],'r')
+fout = open(sys.argv[2], 'w')
+
+seqDict = collections.defaultdict(str)
+while True:
+  readName = fin.readline()
+  if not readName:
+    break           ## EOF
+  seq = fin.readline()
+  readName = readName.rstrip()
+  seq = seq.rstrip()
+  seqDict[seq] = ''.join([seqDict[seq], readName])  ## thus the names are separated by  '>'
+
+for seq in seqDict:
+  fout.writelines(''.join([seqDict[seq], "\n"]))
+  fout.writelines(''.join([seq, "\n"]))
+
+fin.close()
+fout.close()
+```
+
+
+
+I am interested in the error rate for the small RNA experiment. 
+
