@@ -1,16 +1,11 @@
-Sequenced 50 nt single-end reads were trimmed of their adapters/primers and trimmed for quality. Reads shorter than 16 nt were discarded. Collapsed fasta files were created from the resulting fastq file. sample entries:
+Sequenced 50 nt single-end reads were trimmed of their adapters/primers and trimmed for quality. Reads shorter than 16 nt were discarded. Collapsed fasta files were created from the resulting fastq file. Sample entries:
 <pre>
 >H1_GACGAC:4978:27
 AAACGAGAACTTTGAA
 >H1_GACGAC:4979:17
 AAACGAGAACTTTGAAG
 </pre>
-This says that sequence number 4978 in the SHRH1 sample has sequence <pre>AAACGAGAACTTTGAA</pre> and is represented by 27 reads. 
-<pre>
->Lx1_CTAGCT:4995:20>Lx2_CTATAC:26217:131>Lx3_CTCAGA:7223:23>H1_GACGAC:4978:27>H2_TAATCG:4781:16
-AAACGAGAACTTTGAA
-</pre>
-
+This says that sequence number 4978 in the SHRH1 sample has sequence <pre>AAACGAGAACTTTGAA</pre> and is represented by 27 reads. The individual sample files were assembled into a single fasta file using this script:
 ```python
 #! /usr/bin/python
 import sys, re, os, subprocess, collections
@@ -42,8 +37,15 @@ for seq in seqDict:
 fin.close()
 fout.close()
 ```
-
-
+resulting in this kind of output:
+<pre>
+>Lx1_CTAGCT:4995:20>Lx2_CTATAC:26217:131>Lx3_CTCAGA:7223:23>H1_GACGAC:4978:27>H2_TAATCG:4781:16
+AAACGAGAACTTTGAA
+</pre>
+where sample BNLx1 had 20 reads, BNLx2 had 131 reads, etc. The fasta file was converted to a fastq file with good but not perfect score sequences:
+```bash
+awk '{getline seq; print "@"$0; print seq; print "+"; for (i=1; i<=length(seq); i++)rintf "D"; printf  "\n" }' All_Samples.concat.fa
+```
 
 I am interested in the error rate for the small RNA experiment. 
 
