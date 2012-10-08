@@ -48,7 +48,7 @@ nohup bowtie2 --phred33 -p 20 -k 1000 --end-to-end --very-sensitive -x /data/hel
 #### very sensitive means: -D 20 -R 3 -N 0 -L 20 -i S,1,0.50
 ## see bowtie2 manual for details
 ```
-Bowtie returns a sam file whose first 23 lines are header, with typical read-alignment line like this:
+The "-k 1000" option is telling bowtie to report up to 1000 alignments for each read. Bowtie returns a sam file whose first 23 lines are header, with typical read-alignment line like this:
 ```bash
 >Lx2_CTATAC:958106:2>H2_TAATCG:235177:1 272     chr10   43533060        16      4M1I41M *       0       0       AAGCCCTACTTCCCTGACCGGGAAACGAACCCGGGCCGCGGCGGTG   *       AS:i:-23        XS:i:-20        XN:i:0  XM:i:3  XO:i:1  XG:i:1  NM:i:4  MD:Z:3T0G18T21  YT:Z:UU
 ```
@@ -56,9 +56,12 @@ We could use to convert to a bed file by, say:
 ```bash
 awk 'NR>23{print $3"\t"$4-1"\t"$4+length($10)}' All_Samples.concat.sam 
 ```
-but this ignores the fact that we occasionally have a gapped alignment. Here is a python script that parses the cigar sequence to take gaps into account (cigar parsing function taken from a :
+but this ignores the fact that we occasionally have a gapped alignment.
+The following Python script 
+Below is a python script that parses the cigar sequence to take gaps into account. The cigar parsing function taken from an online forum, perhaps stackoverflow. Bowtie reports the reverse complement of reads that align to the "-" strand, and this script undoes that as well. 
 ```python
 #! /usr/bin/python
+
 import sys, re, os, subprocess, collections
 from Bio.Seq import Seq
 from Bio import SeqIO
@@ -78,9 +81,7 @@ _ENCODE = dict((c,i) for (i,c) in enumerate(DECODE))
 def parse(cigar):
   """
   Parse CIGAR string and return a list of pysam-encoded tuples.
-
   MIDNSHP => 0123456
-
   >>> parse("3S17M8D4M9I3H")
   [(4, 3), (0, 17), (2, 8), (0, 4), (1, 9), (5, 3)]
   """
@@ -107,37 +108,83 @@ def findLength(seegar):
   return length
 ###*******************************************************************************
 if (len(sys.argv) < 2 ):
-  print("Prints 0-based bed file from 1-based sam file")
   print("Sample Call:")
-  print("Sample Call: python3 samToBed.py in.sam out.bed")
+  print("Sample Call: python3 samParser.py in.sam out.bed")
   sys.exit()
 
 fin = open(sys.argv[1],'r')
 fout = open(sys.argv[2], 'w')
 
+readDict = collections.defaultdict(str)
 while True:
-  line = fin.readline()
-  if not line:
+  read = fin.readline()
+  if not read:
     break  ## EOF
-  line = line.rstrip()
-  lineDat = line.split("\t")
-  chrom = lineDat[2]
-  start = int(lineDat[3]) - 1
-  cigar = lineDat[6]
+  read = read.rstrip()
+  readDat = read.split("\t")
+  seq =readDat[9]
+  if (int(readDat[1]) & 16) == 16:
+    seq=str(Seq(seq).reverse_complement())
+  readDict[seq]=collections.defaultdict(str)
+fin.seek(0)
+while True:
+  read = fin.readline()
+  if not read:
+    break  ## EOF
+  read = read.rstrip()
+  readDat = read.split("\t")
+  seq =readDat[9]
+  if (int(readDat[1]) & 16) == 16:
+    seq=str(Seq(seq).reverse_complement())
+    strand = "-"
+  else:
+    strand = "+"
+  readDict[seq]["counts"] = {"H1_GACGAC":0, "H2_TAATCG":0, "H3_TACAGC":0,"Lx1_CTAGCT":0, "Lx2_CTATAC":0, "Lx3_CTCAGA":0, "Total":0}
+  names = readDat[0].split(">")[1:]
+  for i in range(len(names)):
+    nameDat = names[i].split(":")
+    readDict[seq]["counts"][nameDat[0]] = nameDat[2]
+    readDict[seq]["counts"]["Total"] += int(nameDat[2])
+  start = int(readDat[3])-1
+  chrom = readDat[2]
+  cigar = readDat[5]
   seegar = parse(cigar)
   length = findLength(seegar)
-  end = start + length
-  seq = lineDat[9]
-  score = lineDat[11].split(":")[2]
-  if (int(lineDat[1]) & 16) == 0:
-    strand = "+"
-  else:
-    strand = "-"
-  fout.writelines('\t'.join([chrom, str(start), str(end), score, cigar, strand, seq, "\n"]))
+  end = start+length
+  datDict = collections.defaultdict(str)
+  for item in readDat:
+    itemList=item.split(":")
+    if len(itemList)>2:
+      datDict[itemList[0]]=itemList[2]
+  alignmentScore = datDict["AS"]
+  location = ':'.join([chrom, str(start), str(end)])
+  oldData = readDict[seq]["data"]
+  addData = '|'.join([location, strand, alignmentScore, cigar])
+  readDict[seq]["data"] = ';'.join([oldData,addData])
+
+for seq in readDict:
+  counts = ""
+  for k in sorted(readDict[seq]['counts'].keys()):
+    counts = ':'.join([counts,str(readDict[seq]['counts'][k])])
+  locations = readDict[seq]['data'].split(";")[1:]          ## locations[0] is empty
+  alignmentScores = []
+  for loc in locations:
+    locDat = loc.split("|")
+    alignmentScores.append(int(locDat[2]))
+  bestScore = max(alignmentScores)
+  nBestScores = sum([x==bestScore for x in alignmentScores])
+  for loc in locations:
+    locDat = loc.split("|")
+    if int(locDat[2]) == bestScore:
+      locationDat = locDat[0].split(":")
+      fout.writelines('\t'.join([locationDat[0], locationDat[1], locationDat[2], counts, locDat[2], locDat[1], seq, str(nBestScores), "\n"]))
 fin.close()
 fout.close()
 ```
-
+The output is a bed file which includes in the fourth field a ":"-separated list of read counts from each sample, and in the last field, the number of times that read aligned to the genome:
+```bash
+chr5    44353615        44353632        :0:0:0:0:1:0:1  0       -       TCAGTTCAATGGTTGGC       1000
+```
 
 I am interested in the error rate for the small RNA experiment. 
 
