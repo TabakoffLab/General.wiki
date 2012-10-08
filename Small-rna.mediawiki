@@ -16,10 +16,8 @@ if (len(sys.argv) < 2 ):
   print("Sample Call:")
   print("python3 geneRefFile genomeRefFile variantBedFile makeReferences")
   sys.exit()
-
 fin = open(sys.argv[1],'r')
 fout = open(sys.argv[2], 'w')
-
 seqDict = collections.defaultdict(str)
 while True:
   readName = fin.readline()
@@ -29,11 +27,9 @@ while True:
   readName = readName.rstrip()
   seq = seq.rstrip()
   seqDict[seq] = ''.join([seqDict[seq], readName])  ## thus the names are separated by  '>'
-
 for seq in seqDict:
   fout.writelines(''.join([seqDict[seq], "\n"]))
   fout.writelines(''.join([seq, "\n"]))
-
 fin.close()
 fout.close()
 ```
@@ -42,10 +38,106 @@ resulting in this kind of output:
 >Lx1_CTAGCT:4995:20>Lx2_CTATAC:26217:131>Lx3_CTCAGA:7223:23>H1_GACGAC:4978:27>H2_TAATCG:4781:16
 AAACGAGAACTTTGAA
 </pre>
-where sample BNLx1 had 20 reads, BNLx2 had 131 reads, etc. The fasta file was converted to a fastq file with good but not perfect score sequences:
+where sample BNLx1 had 20 reads, BNLx2 had 131 reads, etc. The fasta file was converted to a fastq file with good but not perfect score sequences, via something like this:
 ```bash
-awk '{getline seq; print "@"$0; print seq; print "+"; for (i=1; i<=length(seq); i++)rintf "D"; printf  "\n" }' All_Samples.concat.fa
+awk '{getline seq; print "@"$0; print seq; print "+"; for (i=1; i<=length(seq); i++)rintf "D"; printf  "\n" }' All_Samples.concat.fa > All_Samples.concat.fq
 ```
+Reads were then aligned to the reference genome using bowtie:
+```bash
+nohup bowtie2 --phred33 -p 20 -k 1000 --end-to-end --very-sensitive -x /data/helicos/reference/rn5/noRandom/rn5_No_Random -U All_Samples.concat.fq -S All_Samples.concat.sam
+#### very sensitive means: -D 20 -R 3 -N 0 -L 20 -i S,1,0.50
+## see bowtie2 manual for details
+```
+Bowtie returns a sam file whose first 23 lines are header, with typical read-alignment line like this:
+```bash
+>Lx2_CTATAC:958106:2>H2_TAATCG:235177:1 272     chr10   43533060        16      4M1I41M *       0       0       AAGCCCTACTTCCCTGACCGGGAAACGAACCCGGGCCGCGGCGGTG   *       AS:i:-23        XS:i:-20        XN:i:0  XM:i:3  XO:i:1  XG:i:1  NM:i:4  MD:Z:3T0G18T21  YT:Z:UU
+```
+We could use to convert to a bed file by, say:
+```bash
+awk 'NR>23{print $3"\t"$4-1"\t"$4+length($10)}' All_Samples.concat.sam 
+```
+but this ignores the fact that we occasionally have a gapped alignment. Here is a python script that parses the cigar sequence to take gaps into account (cigar parsing function taken from a :
+```python
+#! /usr/bin/python
+import sys, re, os, subprocess, collections
+from Bio.Seq import Seq
+from Bio import SeqIO
+from Bio.Alphabet import *
+################################
+################################
+##  parse sam file output for small rna data
+##  sam file has had header removed and does not include non-aligned reads:
+##  awk 'NR>23{if ($2!=4) print }' All_Samples.concat.sam > All_Aligned.concat.sam
+##################################################################################################
+# use this as a sequence to map an encoded operation to the appropriate
+# character
+DECODE = 'MIDNSHP'
+# this dictionary maps operations to their integer encodings
+_ENCODE = dict((c,i) for (i,c) in enumerate(DECODE))
+###*******************************************************************************
+def parse(cigar):
+  """
+  Parse CIGAR string and return a list of pysam-encoded tuples.
+
+  MIDNSHP => 0123456
+
+  >>> parse("3S17M8D4M9I3H")
+  [(4, 3), (0, 17), (2, 8), (0, 4), (1, 9), (5, 3)]
+  """
+  result = []
+  n = ''
+  for c in cigar:
+    if c.isdigit():
+      n += c
+    elif c in _ENCODE:
+      if n == '':
+        raise ValueError("end of CIGAR string reached, but an operator was expected")
+      result.append( (_ENCODE[c], int(n)) )
+      n = ''
+  return result
+###*******************************************************************************
+def findLength(seegar):
+  """
+  find length of alignment, given parsed cigar list
+  """
+  length = 0
+  for item in seegar:
+    if (item[0] == 0) | (item[0] == 2):
+      length = length + int(item[1])
+  return length
+###*******************************************************************************
+if (len(sys.argv) < 2 ):
+  print("Prints 0-based bed file from 1-based sam file")
+  print("Sample Call:")
+  print("Sample Call: python3 samToBed.py in.sam out.bed")
+  sys.exit()
+
+fin = open(sys.argv[1],'r')
+fout = open(sys.argv[2], 'w')
+
+while True:
+  line = fin.readline()
+  if not line:
+    break  ## EOF
+  line = line.rstrip()
+  lineDat = line.split("\t")
+  chrom = lineDat[2]
+  start = int(lineDat[3]) - 1
+  cigar = lineDat[6]
+  seegar = parse(cigar)
+  length = findLength(seegar)
+  end = start + length
+  seq = lineDat[9]
+  score = lineDat[11].split(":")[2]
+  if (int(lineDat[1]) & 16) == 0:
+    strand = "+"
+  else:
+    strand = "-"
+  fout.writelines('\t'.join([chrom, str(start), str(end), score, cigar, strand, seq, "\n"]))
+fin.close()
+fout.close()
+```
+
 
 I am interested in the error rate for the small RNA experiment. 
 
