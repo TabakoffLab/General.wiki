@@ -5,7 +5,7 @@ AAACGAGAACTTTGAA
 >H1_GACGAC:4979:17
 AAACGAGAACTTTGAAG
 </pre>
-This says that sequence number 4978 in the SHRH1 sample has sequence <pre>AAACGAGAACTTTGAA</pre> and is represented by 27 reads. The individual sample files were assembled into a single fasta file using this script:
+This says that sequence number 4978 in the SHRH1 sample has sequence AAACGAGAACTTTGAA and is represented by 27 reads. The individual sample files were assembled into a single fasta file using this script:
 ```python
 #! /usr/bin/python
 import sys, re, os, subprocess, collections
@@ -186,5 +186,4 @@ The output is a bed file which includes in the fourth field a ":"-separated list
 chr5    44353615        44353632        :0:0:0:0:1:0:1  0       -       TCAGTTCAATGGTTGGC       1000
 ```
 
-I am interested in the error rate for the small RNA experiment. 
 
