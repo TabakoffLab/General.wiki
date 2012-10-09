@@ -4,8 +4,8 @@ This page compiles different information about git or github
 
 ==Git Terminology==
 
-References for this section: 
-*[http://en.wikipedia.org/wiki/Revision_control Wikipedia Article on Revision Control]
+
+[http://en.wikipedia.org/wiki/Revision_control Wikipedia Article on Revision Control]
 
 
 ; Version Control System
