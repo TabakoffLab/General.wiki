@@ -6,6 +6,7 @@ This page compiles different information about git or github
 
 
 [http://en.wikipedia.org/wiki/Revision_control Wikipedia Article on Revision Control]
+
 [http://danielmiessler.com/study/git/ a Git Primer]
 
 ; Version Control System (VCS)
@@ -22,6 +23,8 @@ This page compiles different information about git or github
 : Blah Blah
 ; Branch
 : Blah Blah
+; Stash
+: stuff...
 
 ==Git Books==
 [[Pro Git Book|http://git-scm.com/book]]
@@ -37,6 +40,7 @@ This page compiles different information about git or github
 ==Git Workflows==
 
 [[Git Workflows]]
+
 
 
 ==Git Pages==
