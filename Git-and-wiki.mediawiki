@@ -26,6 +26,10 @@ This page compiles different information about git or github
 ; Stash
 : stuff...
 
+==Basic Git Concepts==
+
+[[18333fig0106-tn.png|frame]]
+
 ==Git Books==
 [[Pro Git Book|http://git-scm.com/book]]
 
