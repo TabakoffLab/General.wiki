@@ -9,7 +9,7 @@ This page compiles different information about git or github
 
 
 ; Version Control System
-: A version control system keeps track of changes in files by saving information about file versions.  A file version includes information about who made changes to the file and when the changes were made.  If a file is changed in error, a previous version of the file can be restored.
+: A version control system keeps track of changes in files by saving multiple versions of files.  A file version includes information about who made changes to the file and when the changes were made.  If a file is changed in error, a previous version of the file can be restored.
 ; Distributed Version Control System
 : Blah Blah
 ; Working Directory
