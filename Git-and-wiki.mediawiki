@@ -4,6 +4,11 @@ This page compiles different information about git or github
 
 ==Git Terminology==
 
+;;Working Directory: Blah Blah
+;;Commit: Blah Blah
+;;Index: Blah Blah
+;;Branch: Blah Blah
+
 ==Git Books==
 [[Pro Git Book|http://git-scm.com/book]]
 
