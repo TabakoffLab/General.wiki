@@ -6,14 +6,16 @@ This page compiles different information about git or github
 
 
 [http://en.wikipedia.org/wiki/Revision_control Wikipedia Article on Revision Control]
+[http://danielmiessler.com/study/git/ a Git Primer]
 
-
-; Version Control System
+; Version Control System (VCS)
 : A version control system keeps track of changes in files by saving multiple versions of files.  A file version includes information about who made changes to the file and when the changes were made.  If a file is changed in error, a previous version of the file can be restored.
-; Distributed Version Control System
-: Blah Blah
-; Working Directory
-: Blah Blah
+; Repository
+: A repository is a collection of files and directories - including history - that are controlled by a VCS.
+; Working Copy
+: A working copy or working directory is the local copy of a VCS repository.
+; Distributed Version Control System (DVCS)
+: A distributed version control system takes a peer to peer approach to version control.  Each peer has a local copy of the VCS repository, including all history.  Git is a distributed version control system.
 ; Commit
 : Blah Blah
 ; Index
