@@ -27,8 +27,8 @@ This page compiles different information about git or github
 : stuff...
 
 ==Basic Git Concepts==
+[[https://raw.github.com/TabakoffLab/General/master/WikiImages/SourceTree/18333fig0106-tn.png|frame]]
 
-[[18333fig0106-tn.png|frame]]
 
 ==Git Books==
 [[Pro Git Book|http://git-scm.com/book]]
