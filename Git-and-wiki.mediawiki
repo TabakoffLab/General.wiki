@@ -17,14 +17,11 @@ This page compiles different information about git or github
 : A working copy or working directory is the local copy of a VCS repository.
 ; Distributed Version Control System (DVCS)
 : A distributed version control system takes a peer to peer approach to version control.  Each peer has a local copy of the VCS repository, including all history.  Git is a distributed version control system.
-; Commit
-: Blah Blah
-; Index
-: Blah Blah
-; Branch
-: Blah Blah
-; Stash
-: stuff...
+; Commit or check in
+: A commit or check in writes changes in the staging area back to the repository
+; Staging Area
+: The staging area stores information about what will go into the next commit.  The staging area is sometimes called the index.
+
 
 ==Basic Git Concepts==
 [[https://raw.github.com/TabakoffLab/General/master/WikiImages/SimpleGitWorkflow/18333fig0106-tn.png|frame]]
