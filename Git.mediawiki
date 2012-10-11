@@ -55,7 +55,7 @@ This page compiles different information about git or github
 ###For a file that is shared, the process is more complicated.
 :::The easiest thing to do is to be sure that two people don't change a shared file at the same time.
 ##Moving changes on github to your local repository:
-### pull or resync with the github repository.
+::pull or resync with the github repository.
 #Don't panic
 ##If you're not confident about a particular action, copy your working directory on the file system to be sure you don't lose anything
 
