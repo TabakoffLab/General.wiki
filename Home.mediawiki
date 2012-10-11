@@ -16,7 +16,7 @@ Welcome to the General wiki!
 ====== PolyA mRNA======
 ====== Small RNA=======
 [[Small RNA]]
-======UHR======
+
 =====Helicos=====
 ==Tools==
 
