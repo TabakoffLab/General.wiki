@@ -1,8 +1,7 @@
 [[Home]]
-#Summary
+# Summary
 
-
-##Steps
+## Steps
 
 [[Trimming and Post-processing]]
 
