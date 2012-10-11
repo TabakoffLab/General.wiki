@@ -67,6 +67,8 @@ This page compiles different information about git or github
 
 ==Git Clients==
 
+[http://git-scm.com/downloads/guis List of git clients]
+
 [[Windows Client Overview]]
 
 [[SourceTree|SourceTree Git Client for Mac OS X]]
