@@ -14,6 +14,7 @@ Welcome to the General wiki!
 ======Total RNA=======
 [[Total RNA Illumina]]
 ====== PolyA mRNA======
+[[PolyA mRNA Illumina]]
 ====== Small RNA=======
 [[Small RNA]]
 
