@@ -1,6 +1,7 @@
 [[Home|Back to Home]]
 
-==Github Wikis==
+==Wiki==
+Our Wikis are hosted on github.
 
 Interesting link about github wikis: [[https://github.com/blog/699-making-github-more-open-git-backed-wikis]]
 
