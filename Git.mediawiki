@@ -26,6 +26,8 @@ This page compiles different information about git or github
 ==Basic Git Concepts==
 [[https://raw.github.com/TabakoffLab/General/master/WikiImages/SimpleGitWorkflow/18333fig0106-tn.png|frame]]
 
+
+[[https://raw.github.com/TabakoffLab/General/master/WikiImages/screenShotOfPSLfile.png|frame]]
 ==Git Best Practices==
 
 [http://sethrobertson.github.com/GitBestPractices/ Link about Git Best Practices]
