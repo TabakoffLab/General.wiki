@@ -18,7 +18,8 @@ Welcome to the General wiki!
 **[[Trimming and Post-processing]]
 **[[Error Rate and False Signals]]
 ====== Universal Human Reference=======
-
+*[[Total RNA Illumina]]
+*[[Strand-Specific Total RNA Illumina]]
 =====Helicos=====
 ==Tools==
 
