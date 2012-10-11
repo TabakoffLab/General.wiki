@@ -6,5 +6,5 @@
 #[[RNA Extraction Size Selection]]
 #[[Library Preparation-Small RNA]]
 #[[HiSeq 2000 Sequencing]]
-#[[Trimming and Post-processing]]
+#[[Trimming and Post-processing-Small RNA]]
 #[[Error Rate and False Signals]]
