@@ -9,9 +9,10 @@
 
 ===Extracting Specific Info from Complex Files Using awk===
 *Motivating Example: The Rat genome was updated and BLAT aligned the probes to the genome.  Need to extract probe identifier and location so a mask can be applied to the probes 
-:: Our data looks like:  NEED TO FIGURE OUT HOW TO UPLOAD PIC FROM DESKTOP
+:: Our data looks like: 
 
-  See Lauren's Computer, located @ C:\Users\kiemelel\Pictures\screenShotOfPSLfile.png
+[[https://raw.github.com/TabakoffLab/General/master/WikiImages/screenShotOfPSLfile.png|frame]]
+
 ::Using awk to create a bed file, want to get the chromosome, start position, stop position, probeset identifiers (probe ID, then x and y coordinated on array), and strand
    awk 'NR>5{split($14,a,";"); split(a[1],b,":"); split(a[2],c,":"); print $10"\t"$12"\t"$13"\t"b[3]"\t"c[1]"\t"c[2]"\t"$9}' output4.psl > output4.bed 
 
