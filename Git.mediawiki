@@ -40,7 +40,7 @@ This page compiles different information about git or github
 ##Do not store binaries and executables
 #Commit early and often
 ##Enter useful Commit Messages
-#By default, files will be considered to be owned by the person who initially added the file to the repository
+#By default, files will be considered to be owned by the person who initially added the file to the repository.
 #Communicate when changing/copying files owned by someone else.
 ##If you have an improvement, you might want to change the file in place.
 ###Discuss this with the original owner.
@@ -48,7 +48,7 @@ This page compiles different information about git or github
 ##If you want to modify the program, copy it to a new location.
 ###Let the original owner know.
 ###You are now the owner of the new file.
-#Keep your local repository sychronized with the repository on github
+#Keep your local repository synchronized with the repository on github.
 ##When you change a file that you own and that is not shared, push the file to github after committing.
 ##For a file that is shared, the process is more complicated.
 
