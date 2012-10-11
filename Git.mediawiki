@@ -43,11 +43,11 @@ This page compiles different information about git or github
 #By default, files will be considered to be owned by the person who initially added the file to the repository.
 #Communicate when changing/copying files owned by someone else.
 ##If you have an improvement, you might want to change the file in place.
-:::Discuss this with the original owner.
-:::This file is now considered to be "shared".
+::Discuss this with the original owner.
+::This file is now considered to be "shared".
 ##If you want to modify the program, copy it to a new location.
-:::Let the original owner know.
-:::You are now the owner of the new file.
+::Let the original owner know.
+::You are now the owner of the new file.
 #Keep your local repository synchronized with the repository on github.
 ##When you change a file that you own and that is not shared, push the file to github after committing.
 ##For a file that is shared, the process is more complicated.
