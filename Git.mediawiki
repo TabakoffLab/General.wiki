@@ -36,6 +36,7 @@ This page compiles different information about git or github
 ===Best Practices for other TabakoffLab Repositories===
 
 #Use git for programs only
+##The exception is that we also store some files used on the wiki in git
 ##Do not store data
 ##Do not store binaries and executables
 #Commit early and often
@@ -55,6 +56,8 @@ This page compiles different information about git or github
 :::The easiest thing to do is to be sure that two people don't change a shared file at the same time.
 ##Moving changes on github to your local repository:
 ### pull or resync with the github repository.
+#Don't panic
+##
  
 
 
