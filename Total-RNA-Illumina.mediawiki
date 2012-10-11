@@ -10,7 +10,7 @@ This page is for a specific experiment involving whole brain samples from the SH
 #Receive Sample Tissue
 #[[Total RNA Extraction]]
 #[[RiboZero Treatment]]
-#[[Library Preparation Total RNA]]
+#[[Library Preparation-Total RNA]]
 #[[HiSeq 2000 Sequencing]]
 ##Done by Jim Huntley 2 by 100 reads
 #[[Trimming Reads]]
