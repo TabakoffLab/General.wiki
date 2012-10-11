@@ -15,7 +15,7 @@ Welcome to the General wiki!
 *[[Total RNA Illumina]]
 *[[PolyA mRNA Illumina]]
 *[[Small RNA]]
-*[[Error Rate and False Signals]]
+#[[Error Rate and False Signals]]
 ====== Universal Human Reference=======
 
 =====Helicos=====
