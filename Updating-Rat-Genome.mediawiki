@@ -7,6 +7,14 @@
 ##Download and install BLAT
 ##Align probes to new genome
 ##Update masks
+###Identify probes that hit the genome once and only once (findPerfectMatches.R)
+###Use BEDtools to find overlap between SNPs and probes (intersectSNPsAndPerfectMatchedProbes.txt)
+###Reformat original PGF file (read in pgf file.txt)
+###Eliminate probes from temporary PGF file (Eliminate.Probes.R)
+###Create new PS files (Eliminate.Probes.R)
+###Create new MPS files (Eliminate.Probes.R, updatingFullTransFile.R, and creating new *.mps file.txt)
+###Reformat new PGF file (creating new PGF file.txt)
+
 #Normalize Rat Exon Array data using new mask
 #Calculate heritability
 #Calculate eQTL with genome-wide pvalues
