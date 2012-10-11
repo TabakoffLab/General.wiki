@@ -50,10 +50,11 @@ This page compiles different information about git or github
 ::You are the owner of the new file.
 #Keep your local repository synchronized with the repository on github.
 ##Moving local changes to github:
-###When you change a file that you own and that is not shared, push the file to github after committing.
+###When you change a file that you own and that is not shared, push (or resync) the file to github after committing.
 ###For a file that is shared, the process is more complicated.
 :::The easiest thing to do is to be sure that two people don't change a shared file at the same time.
 ##Moving changes on github to your local repository:
+### pull or resync with the github repository.
  
 
 
