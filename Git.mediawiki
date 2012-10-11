@@ -39,6 +39,8 @@ This page compiles different information about git or github
 ##Do not store data
 ##Do not store binaries and executables
 #Commit early and often
+##Enter useful Commit Messages
+
 
 
 ==Git Books==
