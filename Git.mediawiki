@@ -33,12 +33,13 @@ This page compiles different information about git or github
 
 ===PhenoGen Repository Best Practices===
 
-===Best Practices for other TabakoffLab Repositores===
+===Best Practices for other TabakoffLab Repositories===
 
 #Use git for programs only
 ##Do not store data
 ##Do not store binaries and executables
 #Commit early and often
+
 
 ==Git Books==
 [[Pro Git Book|http://git-scm.com/book]]
