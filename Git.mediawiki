@@ -40,7 +40,9 @@ This page compiles different information about git or github
 ##Do not store binaries and executables
 #Commit early and often
 ##Enter useful Commit Messages
-#Keep your local repository up to date
+#Communicate when changing "shared" files
+#By default, files will be considered to be owned by the person who initially added the file to the repository
+##
 
 
 
