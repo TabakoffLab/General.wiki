@@ -30,6 +30,12 @@ This page compiles different information about git or github
 
 [http://sethrobertson.github.com/GitBestPractices/ Link about Git Best Practices]
 
+#Commit early and often
+#Use git for storing programs only
+##Do not store data
+##Do not store binaries and executables
+
+
 ==Git Books==
 [[Pro Git Book|http://git-scm.com/book]]
 
