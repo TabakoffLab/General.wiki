@@ -12,10 +12,10 @@ Welcome to the General wiki!
 ====RNA-Seq====
 =====Illumina=====
 ======HXB Parentals======
-======= Total RNA=======
+======= Total RNA (A)=======
 [[Total RNA Illumina]]
-======= PolyA mRNA =======
-======= Small RNA ========
+======= PolyA mRNA (B) =======
+======= Small RNA (C) ========
 [[Small RNA]]
 ======UHR======
 =====Helicos=====
