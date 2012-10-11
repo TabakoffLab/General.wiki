@@ -40,9 +40,15 @@ This page compiles different information about git or github
 ##Do not store binaries and executables
 #Commit early and often
 ##Enter useful Commit Messages
-#Communicate when changing "shared" files
 #By default, files will be considered to be owned by the person who initially added the file to the repository
-##
+#Communicate when changing/copying files owned by someone else
+##If you have an improvement, you might want to change the file in place.
+###Discuss this with the original owner
+##If you want to modify the program, copy it to a new location.
+###Let the original owner know
+###You are now the owner of the new file 
+
+
 
 
 
