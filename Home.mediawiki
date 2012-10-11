@@ -11,7 +11,6 @@ Welcome to the General wiki!
 
 ====RNA-Seq====
 =====Illumina=====
-*HXB Parentals 
 ======Total RNA=======
 [[Total RNA Illumina]]
 ====== PolyA mRNA======
