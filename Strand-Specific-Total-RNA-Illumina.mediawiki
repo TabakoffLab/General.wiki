@@ -4,5 +4,5 @@
 
 ==Steps==
 #[[RiboZero Treatment]]
-#[[Library Preparation Strand Specific Total RNA]]
+#[[Library Preparation Strand-Specific Total RNA]]
 #[[HiSeq 2000 Sequencing]]
