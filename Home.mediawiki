@@ -15,6 +15,7 @@ Welcome to the General wiki!
 *[[Total RNA Illumina]]
 *[[PolyA mRNA Illumina]]
 *[[Small RNA]]
+**[[Trimming and Post-processing]]
 **[[Error Rate and False Signals]]
 ====== Universal Human Reference=======
 
