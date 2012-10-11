@@ -11,12 +11,13 @@ Welcome to the General wiki!
 
 ====RNA-Seq====
 
-=====Total RNA Illumina=====
+======Total RNA Illumina======
 
 [[Total RNA Illumina]]
 
-=====Small RNA=====
+======Small RNA======
 [[Small RNA]]
+=====Helicos=====
 ==Tools==
 
 ===Git===
