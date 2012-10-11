@@ -12,10 +12,10 @@ Welcome to the General wiki!
 ====RNA-Seq====
 =====Illumina=====
 ======HXB Parentals=======
-[[Total RNA Illumina]]
-[[PolyA mRNA Illumina]]
-[[Small RNA]]
-[[Error Rate and False Signals]]
+*[[Total RNA Illumina]]
+*[[PolyA mRNA Illumina]]
+*[[Small RNA]]
+*[[Error Rate and False Signals]]
 ====== Universal Human Reference=======
 
 =====Helicos=====
