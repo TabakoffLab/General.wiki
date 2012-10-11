@@ -19,10 +19,13 @@ Welcome to the General wiki!
 [[Small RNA]]
 ==Tools==
 
-===Git and Wiki===
+===Git===
 
-[[Git and Wiki|Information about Git including Git Clients and Wiki]]
+[[Git|Information about Git including Git Clients]]
 
+===Wiki===
+
+[[Wiki|Information about Wiki]]
 
 ===Gene Identifier Conversion Tools===
 
