@@ -14,7 +14,7 @@ Welcome to the General wiki!
 ======HXB Parentals=======
 [[Total RNA Illumina]]
 [[PolyA mRNA Illumina]]
-[[Small RNA]]
+[[Small RNA Illumina]]
 [[Error Rate and False Signals]]
 ====== Universal Human Reference=======
 
