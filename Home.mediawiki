@@ -10,8 +10,8 @@ Welcome to the General wiki!
 ====DNA-Seq====
 
 ====RNA-Seq====
-
-======Total RNA Illumina======
+=====Illumina=====
+======Total RNA======
 
 [[Total RNA Illumina]]
 
