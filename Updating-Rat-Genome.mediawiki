@@ -40,6 +40,8 @@
 ::took about 5 hours to align
 ::Too big to load into R
 ::Can view on Phenogen server using some [[Basic Linux/Unix commands]]
+**Update masks
+***Find the probes that need to be deleted: see file FindProbesToDelete.R, currently saved under LV computer only C:\Users\kiemelel\Documents\HXB\UpdateRatGenome
 
 
 To Be Continued...
