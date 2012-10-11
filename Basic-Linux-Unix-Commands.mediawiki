@@ -23,7 +23,7 @@
 # split(a[2], c, ":")  make an array called c by splitting array a column 2 by colon.  This leaves us with 2 columns, one for the x and one for the y coordinates of probe on the array
 # print $10"\t"...rest of code.  This combines the columns and extracted info we want into 1 file names output4.bed    
 
-==Determine How Many Rows Your File Has==
+===Determine How Many Rows Your File Has===
 
 *If it takes a long time to load data into program and just want to check if you have the correct number of rows use:
   wc -l filename.bed
