@@ -3,8 +3,8 @@
 ==Summary==
 ==Steps==
 #Received Samples
-#RNA Extraction Size Selection
-#Library Preparation Small RNA
+#[[RNA Extraction Size Selection]]
+#[[Library Preparation-Small RNA]]
 #[[HiSeq 2000 Sequencing]]
 #[[Trimming and Post-processing]]
 #[[Error Rate and False Signals]]
