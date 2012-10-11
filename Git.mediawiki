@@ -30,8 +30,10 @@ This page compiles different information about git or github
 
 [http://sethrobertson.github.com/GitBestPractices/ Link about Git Best Practices]
 
-The following is a list of best practices for the TabakoffLab repositories with the exception of PhenoGen.
 
+===PhenoGen Repository Best Practices===
+
+===Best Practices for other TabakoffLab Repositores===
 
 #Use git for programs only
 ##Do not store data
