@@ -10,9 +10,11 @@ we have Hd(X,Y) = 1 and Hd(X,Z) = Hd(Y,Z) = 2.
 
 Our small RNA experiment has over 3.6 million reads with sequence AAGCTGCCAGTTGAAGAACTGT, the sequence for the mature miRNA mir-22. Several other loci have read counts in the millions, and at least 50 loci have read counts over 100,000. If the base-wise sequencing error rate is 1%, errors occur uniformly across the read, and substitutions are equally likely (i.e. subbing a T for an A is as likely as subbing a G for an A, etc.),
 
+Skipping ahead, I wrote a script to find the Hamming distance between sequences of the same length.  
 
-
-
+```bash
+awk '{s=0; getline seq; split($0,a,">"); for (i=2; i<=length(a); i++) {split(a[i],b,":"); s=s+b[3];} print seq"\t"s}' All_Samples.concat.fa | sort -k1d,1 > All_Sequences_With_Counts.txt &
+```
 
 
 I would like to point out that the small RNA sequencing experiment yielded 9,370,574 distinct read sequences of length <math> \{ \leq 17 }\ </math> after adapter trimming but prior to aligning.  I am also trying to get math symbols to work in the wiki. 
