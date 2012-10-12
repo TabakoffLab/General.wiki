@@ -15,11 +15,7 @@ This page is for a specific experiment involving whole brain samples from the SH
 ##Done by Jim Huntley 2 by 100 reads
 #[[Trimming Reads]]
 
- s;dfkld;lkjdf
-
-<pre>
-dddda;lsdjkg;asldk
-</pre>
+ 
 
 Notes for Laura:  Numbers, roman numerals etc.
 Code in colors
