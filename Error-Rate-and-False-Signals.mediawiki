@@ -11,4 +11,4 @@ Our small RNA experiment has over 3.6 million reads with sequence AAGCTGCCAGTTGA
 
 
 
-I would like to point out that the small RNA sequencing experiment yielded 9,370,574 distinct read sequences of length <math>{\le}17</math> after adapter trimming but prior to aligning.   
+I would like to point out that the small RNA sequencing experiment yielded 9,370,574 distinct read sequences of length <math>\leq 17</math> after adapter trimming but prior to aligning.   
