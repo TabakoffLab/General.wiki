@@ -1,4 +1,4 @@
-[[Git and Wiki|Go back to Git and Wiki]]
+[[Wiki|Go back to Wiki]]
 
 General Information: [https://github.com/github/gollum github wiki information]
 
