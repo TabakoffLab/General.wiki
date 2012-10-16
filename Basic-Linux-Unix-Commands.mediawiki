@@ -32,5 +32,14 @@
 * wc stands for word count
 * - l stands for lines
 
+===Making Your Files Readable, Writable and Executable By Another User===
+
+  chmod a+rwx filename
+*chmod stands for change mode
+*a+ stands for all users
+*r read
+*w write
+*x executable 
+
 
 
