@@ -1,12 +1,12 @@
 [[Home|Back to Home]]
 
-==Wiki==
+
 
 Our Wikis are hosted on github.
 
 [https://github.com/blog/699-making-github-more-open-git-backed-wikis Interesting link about github wikis]
 
-===Editing Github Wikis===
+==Editing Github Wikis==
 
 You can edit github wikis in different ways:
 #AsciiDoc
