@@ -52,8 +52,9 @@
 :::Followed the outline above and updated code (saved on Lauren's desktop under: C:\Users\kiemelel\Documents\HXB\UpdateRatGenome\try20121012) 
 *Normalize Rat Exon Array Data
 ::Had problems accessing files under 2 different user names: see [[Basic Linux/Unix commands]] under Making Your Files Readable, Writable and Executable By Another User
-::Got an error (replace with actual picture): 
-[[https://raw.github.com/TabakoffLab/General/master/WikiImages/UpdateRatGenome/screenShotOfPSLfile.png]]
+::Got many errors: 
+[[https://raw.github.com/TabakoffLab/General/master/Genomics/UpdateGenomes/UpdatingRatGenome/Lauren's Attempt/normalizationError.png]]
+
 ::Ended up saving it to Tabastore file under Tabastore\Laura\BxH_HxB Rats\Exon Arrays\Brain\rn5\ 
 ::Laura ran it under her user name on phenogen server with no problems
 
