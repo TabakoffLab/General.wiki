@@ -1,3 +1,7 @@
+[[Wiki|Back to Wiki]]
+
+
+
 Can't seem to get math to work on github wiki.
 
 Experimenting with different formulas and editing.
