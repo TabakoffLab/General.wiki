@@ -157,4 +157,7 @@ Supposedly you can use any of these styles:
   bob->alice: Test response
 }}}
 
+==Math==
+
+<math>stuff</math>
 
