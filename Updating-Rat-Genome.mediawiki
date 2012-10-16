@@ -49,7 +49,11 @@
 ::Too big to load into R
 ::Can view on Phenogen server using some [[Basic Linux/Unix commands]]
 **Update masks
-***Find the probes that need to be deleted: see file FindProbesToDelete.R, currently saved under LV computer only C:\Users\kiemelel\Documents\HXB\UpdateRatGenome
+:::Followed the outline above and updated code (saved on Lauren's desktop under: C:\Users\kiemelel\Documents\HXB\UpdateRatGenome\try20121012) 
+*Normalize Rat Exon Array Data
+::Had problems accessing files under 2 different user names: see [[Basic Linux/Unix commands]] under Making Your Files Readable, Writable and Executable By Another User
+::Got an error: 
+
 
 
 To Be Continued...
