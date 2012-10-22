@@ -4,7 +4,10 @@ Welcome to the General wiki!
 
 ===Update Genomes===
 [[Updating Rat Genome|Steps to update Rat Genome]]
+===Array Technology===
+[[3' Arrays]]
 
+[[Exon Arrays]]
 ===Next Generation Sequencing===
 
 ====DNA-Seq====
