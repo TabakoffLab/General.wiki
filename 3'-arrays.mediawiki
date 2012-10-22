@@ -1,0 +1,6 @@
+[home]
+
+===3' Arrays===
+====Type of array used====
+:Affymetrix mouse whole genome oligonucleotide arrays that target the 3’ UTR of transcripts (GeneChip Mouse Genome 430 v2.0 Array, Affymetrix, Santa Clara, CA).  
+
