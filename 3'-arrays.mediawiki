@@ -1,4 +1,4 @@
-[home]
+[[home]]
 
 ===3' Arrays===
 ====Type of array used====
