@@ -1,0 +1,5 @@
+[[home]]
+
+===Exon Arrays===
+====Type of Arrays====
+We used 2 types of exon arrays, one for mice, the other for rats.  Both arrays enables two complementary levels of analysis—gene expression and alternative splicing.  (GeneChip® Rat Exon 1.0 ST Array and GeneChip® Mouse Exon 1.0 ST Array, Affymetrix, Santa Clara, CA).  
