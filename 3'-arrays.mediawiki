@@ -4,3 +4,8 @@
 ====Type of array used====
 :Affymetrix mouse whole genome oligonucleotide arrays that target the 3’ UTR of transcripts (GeneChip Mouse Genome 430 v2.0 Array, Affymetrix, Santa Clara, CA).  
 
+====Datasets Available====
+'''BXD Whole Brain''': We have the BXD whole brain dataset ran on these arrays
+
+====Projects====
+#'''BXD Paper''': Started off as Lauren V's thesis.  Paper in progress.  
