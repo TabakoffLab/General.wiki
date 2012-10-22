@@ -58,7 +58,7 @@
 ::Ended up saving it to Tabastore file under Tabastore\Laura\BxH_HxB Rats\Exon Arrays\Brain\rn5\ 
 ::Laura ran it under her user name on phenogen server with no problems
 
-To Be Continued...
+*Laura Saba beat me to calculating the heritability , eQTL with genome-wide and locus-specific pvalues and also generated LOD plots 
 
 
 
