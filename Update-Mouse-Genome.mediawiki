@@ -36,3 +36,6 @@ On phenogen, type:
  rsync -avzP rsync://hgdownload.cse.ucsc.edu/goldenPath/mm10/chromosomes/ .
 
 For more information, go to [http://hgdownload.cse.ucsc.edu/downloads.html#mouse|Ucsc Mouse Genome]
+
+===Download probe sequence information from Affymetrix===
+
