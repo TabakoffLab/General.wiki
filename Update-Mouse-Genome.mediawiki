@@ -1,4 +1,3 @@
-
 ==Overview of steps==
 
 Update Jax Imputed Database SNP Locations
@@ -26,12 +25,14 @@ Update Mouse Exon and 430 version 2 SNP Masks
 
 ==More Detail==
 
+===Sequence Information from UCSC===
+
 To get sequence information from UCSC: 
 
-For information, go to [http://hgdownload.cse.ucsc.edu/downloads.html#mouse|Ucsc Mouse Genome]
+
 
 On phenogen, type:
 
  rsync -avzP rsync://hgdownload.cse.ucsc.edu/goldenPath/mm10/chromosomes/ .
 
-
+For more information, go to [http://hgdownload.cse.ucsc.edu/downloads.html#mouse|Ucsc Mouse Genome]
