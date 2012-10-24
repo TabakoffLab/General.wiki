@@ -3,7 +3,11 @@ Welcome to the General wiki!
 ==Genomics==
 
 ===Update Genomes===
+
 [[Updating Rat Genome|Steps to update Rat Genome]]
+
+[[Updating Mouse Genome|Steps to update Mouse Genome]]
+
 ===Array Technology===
 [[3' Arrays]]
 
