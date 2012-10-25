@@ -39,6 +39,16 @@ For more information, go to [http://hgdownload.cse.ucsc.edu/downloads.html#mouse
 
 ===Download probe sequence information from Affymetrix===
 
+Go to [http://www.affymetrix.com/estore/index.jsp Affymetrix Web Site]
+
+Browse to 
+
+*Products 
+*Microarray Solutions
+*RNA Analysis Solutions
+*Whole-Transcript Expression Analysis & Profiling
+*GeneChip® Mouse Exon ST Array
+
 
 ===Download and install BLAT===
 
