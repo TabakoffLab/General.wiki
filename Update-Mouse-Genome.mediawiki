@@ -67,7 +67,7 @@ Download the file
 
 [http://genome.ucsc.edu/FAQ/FAQblat.html More information about BLAT]
 
-====Blat Source Files====
+====Blat Source Files: the hard way====
 
 Download the file blatSrc35.zip and copy to phenogen.
 
@@ -93,7 +93,7 @@ Here is the directory I created:
 
 Next run the make file.  This produces many errors, one after the other.  When I fix one of these errors, the next one pops up.  I'm guessing there is an easier way.
 
-====Download Blat Executables====
+====Download Blat Executables: the easy way====
 
 [http://hgdownload.cse.ucsc.edu/admin/exe/ Download Link for Blat executables]
 
