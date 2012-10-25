@@ -71,6 +71,19 @@ Download the file blatSrc35.zip and copy to phenogen.
 
  unzip blatSrc35.zip
 
+In the blatSrc directory, there is a file called README.  Read it!  The following steps come from this file.
+
+Look at the environment variable MACHTYPE.  On phenogen it is:
+
+ MACHTYPE=x86_64-redhat-linux-gnu
+
+Under the blatSrc directory, create a subdirectory bin.  Under bin, create a subdirectory with the name $MACHTYPE
+
+The directory that I created is:
+
+ /data/clemensl/mm10/BLAT/blatSrc/bin/x86_64-redhat-linux-gnu
+
+
 ===Align probes to new genome===
 
  blat -stepSize=5 -minScore=20 -minIdentity=1 -repMatch=2253 MoEx-1_0-st-v1.mm5.probeset.fa ??? blatOutput.psl 
