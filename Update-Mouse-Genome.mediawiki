@@ -47,6 +47,9 @@ Browse to
 *Microarray Solutions
 *RNA Analysis Solutions
 *Whole-Transcript Expression Analysis & Profiling
+*Arrays
+*Cartridges 
+*Mouse
 *GeneChip® Mouse Exon ST Array
 
 
