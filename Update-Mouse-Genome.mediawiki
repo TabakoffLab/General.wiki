@@ -1,6 +1,7 @@
 ==Overview of steps==
 
 Update Jax Imputed Database SNP Locations
+
 Update Sanger Institute C57BL/6J and DBA/2J SNP locations
 
 Update Mouse Exon and 430 version 2 SNP Masks
