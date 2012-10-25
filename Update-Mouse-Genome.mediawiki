@@ -5,6 +5,11 @@ Update Jax Imputed Database SNP Locations
 *Limiting Jax Markers.R imports data and limits SNPs based on confidence and information
 
 Update Sanger Institute C57BL/6J and DBA/2J SNP locations
+*Here is the link to their latest version of SNPs [ftp://ftp-mouse.sanger.ac.uk/current_snps/ Mouse Genome Project]
+*I haven't dealt with their new format of SNPs
+
+Update locations of BXD SNPs from the Wellcome Trust-CTC (for PhenoGen and eQTL - not mask)
+*Data for the mm37 build can be download from here [http://gscan.well.ox.ac.uk/gsBleadingEdge/mouse.snp.selector.cgi Mouse SNP Selector]
 
 Update Mouse Exon and 430 version 2 SNP Masks
 
