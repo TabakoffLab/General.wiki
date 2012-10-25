@@ -39,6 +39,9 @@ For more information, go to [http://hgdownload.cse.ucsc.edu/downloads.html#mouse
 
 ===Download probe sequence information from Affymetrix===
 
+
 ===Download and install BLAT===
+
+[http://users.soe.ucsc.edu/~kent/src/ Link to download BLAT]
 
 ===Align probes to new genome===
