@@ -52,6 +52,13 @@ Browse to
 *Mouse
 *GeneChip® Mouse Exon ST Array
 
+Click on the Technical Documentation tab.
+
+Browse down to Sequence Files and click on MoEx-1_0-st-v1 Probe Sequences, FASTA format (162 MB 03/19/08) .
+
+Download the file 
+
+ MoEx-1_0-st-v1.mm5.probeset.fa.zip
 
 ===Download and install BLAT===
 
