@@ -102,4 +102,13 @@ For the phenogen server, click on Linux.x86_64.  Then click on blat.  Click on b
 
 ===Align probes to new genome===
 
- blat -stepSize=5 -minScore=20 -minIdentity=1 -repMatch=2253 MoEx-1_0-st-v1.mm5.probeset.fa ??? blatOutput.psl 
+Run BLAT chromosome by chromosome.  I have a file called runBLAT.sh which runs them all.  This file is in the directory 
+
+<pre>
+
+/data/clemensl/mm10/BLAT/blat -stepSize=5 -minScore=20 -minIdentity=1 -repMatch=2253 
+/data/clemensl/mm10/AffyDownloads/MoEx-1_0-st-v1.mm5.probeset.fa 
+/data/clemensl/mm10/ucscDownload/chr10.fa 
+/data/clemensl/mm10/blatOutput/output_chr10.ps1
+
+</pre>
