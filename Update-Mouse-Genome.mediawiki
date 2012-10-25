@@ -65,10 +65,12 @@ Download the file
 
 [http://users.soe.ucsc.edu/~kent/src/ Link to download BLAT]
 
+[http://genome.ucsc.edu/FAQ/FAQblat.html More information about BLAT]
+
 Download the file blatSrc35.zip and copy to phenogen.
 
  unzip blatSrc35.zip
 
 ===Align probes to new genome===
 
- blat -stepSize=5 -minScore=20 -minIdentity=1 -repMatch=2253 MoEx-1_0-st-v1.mm5.probeset.fa /data/helicos/reference/rn5/noRandom/rn5_No_Random.fa output4.psl 
+ blat -stepSize=5 -minScore=20 -minIdentity=1 -repMatch=2253 MoEx-1_0-st-v1.mm5.probeset.fa ??? blatOutput.psl 
