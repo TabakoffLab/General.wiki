@@ -1,6 +1,8 @@
 ==Overview of steps==
 
 Update Jax Imputed Database SNP Locations
+*Jax markers can be found here [http://cgd.jax.org/datasets/popgen/imputed.shtml Center for Genome Dynamics]
+*Limiting Jax Markers.R imports data and limits SNPs based on confidence and information
 
 Update Sanger Institute C57BL/6J and DBA/2J SNP locations
 
