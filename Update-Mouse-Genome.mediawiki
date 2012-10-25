@@ -63,9 +63,11 @@ Download the file
 
 ===Download and install BLAT===
 
-[http://users.soe.ucsc.edu/~kent/src/ Link to download BLAT]
+[http://users.soe.ucsc.edu/~kent/src/ Link to download BLAT Source Files]
 
 [http://genome.ucsc.edu/FAQ/FAQblat.html More information about BLAT]
+
+====Blat Source Files====
 
 Download the file blatSrc35.zip and copy to phenogen.
 
@@ -88,6 +90,15 @@ Also create a directory in the lib sub-directory of blatSrc which is called $MAC
 Here is the directory I created:
 
  /data/clemensl/mm10/BLAT/blatSrc/lib/x86_64-redhat-linux-gnu
+
+Next run the make file.  This produces many errors, one after the other.  When I fix one of these errors, the next one pops up.  I'm guessing there is an easier way.
+
+====Download Blat Executables====
+
+[http://hgdownload.cse.ucsc.edu/admin/exe/ Download Link for Blat executables]
+
+For the phenogen server, click on Linux.x86_64.  Then click on blat.  Click on blat again and save the file.
+
 
 ===Align probes to new genome===
 
