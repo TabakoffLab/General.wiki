@@ -102,7 +102,7 @@ For the phenogen server, click on Linux.x86_64.  Then click on blat.  Click on b
 
 ===Align probes to new genome===
 
-Run BLAT chromosome by chromosome.  I have a file called runBLAT.sh which runs them all.  This file is in the directory 
+Run BLAT chromosome by chromosome.  I have a file called runBLAT.sh which runs them all.  This file is in the directory /data/clemensl/mm10/BLAT
 
 <pre>
 
