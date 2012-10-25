@@ -67,9 +67,9 @@ Browse down to Sequence Files and click on MoEx-1_0-st-v1 Probe Sequences, FASTA
 Download the file 
 
  MoEx-1_0-st-v1.probe.fa.zip
-
+<blockquote>
 Be sure that you download the file for probes and not for probesets, because 
-
+</blockquote>
 :You want to be able to eliminate individual probes and not entire probesets if it isn’t necessary.  (Laura Saba)
 
 ===Download and install BLAT===
@@ -118,7 +118,7 @@ Run BLAT chromosome by chromosome.  I have a file called runBLAT.sh which runs t
 <pre>
 
 /data/clemensl/mm10/BLAT/blat -stepSize=5 -minScore=20 -minIdentity=1 -repMatch=2253 
-/data/clemensl/mm10/AffyDownloads/MoEx-1_0-st-v1.mm5.probeset.fa 
+/data/clemensl/mm10/AffyDownloads/MoEx-1_0-st-v1.probe.fa 
 /data/clemensl/mm10/ucscDownload/chr10.fa 
 /data/clemensl/mm10/blatOutput/output_chr10.ps1
 
