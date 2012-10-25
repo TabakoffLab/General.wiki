@@ -63,11 +63,11 @@ Download the file
 
 ===Download and install BLAT===
 
-[http://users.soe.ucsc.edu/~kent/src/ Link to download BLAT Source Files]
-
 [http://genome.ucsc.edu/FAQ/FAQblat.html More information about BLAT]
 
 ====The hard way: Download Blat Source Files====
+
+[http://users.soe.ucsc.edu/~kent/src/ Link to download BLAT Source Files]
 
 Download the file blatSrc35.zip and copy to phenogen.
 
