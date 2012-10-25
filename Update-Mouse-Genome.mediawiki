@@ -83,6 +83,11 @@ The directory that I created is:
 
  /data/clemensl/mm10/BLAT/blatSrc/bin/x86_64-redhat-linux-gnu
 
+Also create a directory in the lib sub-directory of blatSrc which is called $MACHTYPE.
+
+Here is the directory I created:
+
+ /data/clemensl/mm10/BLAT/blatSrc/lib/x86_64-redhat-linux-gnu
 
 ===Align probes to new genome===
 
