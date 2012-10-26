@@ -8,17 +8,38 @@ Z = CBA
 
 we have Hd(X,Y) = 1 and Hd(X,Z) = Hd(Y,Z) = 2. 
 
-Our small RNA experiment has over 3.6 million reads with the 22-nucleotide sequence AAGCTGCCAGTTGAAGAACTGT, the sequence for the mature miRNA mir-22. Several other loci have read counts in the millions, and at least 50 loci have read counts over 100,000. Assume that the base-wise sequencing error rate is 1% (a number that has been previously reported as an error rate for this type of data [citation needed!]), that errors occur uniformly across the read, and that specific nucleotide substitutions are equally likely. There are 66 possible 1-error read sequences, so we can expect about (3.6E6/b(0,22,.01))*b(1,22,.01)/66 ~= 12,000 1-error reads of each type. Here b(a,b,p) is the binomial probability for exactly a out of b hits, with probability p. 
+Our small RNA experiment has over 3.6 million reads with the 22-nucleotide sequence AAGCTGCCAGTTGAAGAACTGT, the sequence for the mature miRNA mir-22. Several other loci have read counts in the millions, and at least 50 loci have read counts over 100,000. Assume that the base-wise sequencing error rate is 1% (a number that has been previously reported as an error rate for this type of data [citation needed!]), that errors occur uniformly across the read, and that specific nucleotide substitutions are equally likely. There are 66 possible 1-error read sequences, so we can expect about (3.6E6/b(0,22,.01))*b(1,22,.01)/66 ~= 12,000 1-error reads of each type. Here b(a,b,p) is the binomial probability for exactly a out of b hits, with probability p. By the way, I think the true base error rate is considerably less than 0.01. 
+
+The image below shows reads that aligned to the genome uniquely but not perfectly - note that all but one mismatch in the second place. 
+
+[[https://raw.github.com/TabakoffLab/General/master/WikiImages/RNASeqImages/SpuriousReads.png]]
+
+In a lab meeting in July 2012, I argued that the reads in the above window are actually mis-sequenced reads that were expressed by the mir-26a gene. The point being that reads with sequencing errors can give rise to false positives for expressed loci and give misleading information about post-transcriptional modification. 
+
+==How Many Aligned Reads?==
+
+I come up with 96,330,384 raw reads. Alignment was set to allow
+
+90,074,675 reads that aligned to 1000 or fewer genomic locations. They aligned to 24,241,592 genomic locations (counting all the duplicates, of course
+```bash
+head All_Aligned.sorted.BestScores.bed                                                              
+chr1    1462    1480    :0:0:0:0:1:0:1  0       -       TTTGACAGGAGGAATTCT      160
+chr1    1522    1538    :0:0:0:0:1:0:1  0       -       CAGTCTCTGAATGGAC        27
+chr1    1675    1695    :0:0:0:0:1:0:1  0       -       CAATGGTTGGCTGCAAACAT    86
+chr1    1684    1701    :0:0:0:0:1:0:1  0       -       TCAGTTCAATGGTTGGC       1000
+```
+==A Plan==
+1. Merge best score intervals (those intervals defined by 
 
 
+==Distance==
 
-[[https://raw.github.com/TabakoffLab/General/master/WikiImages/RNASeqImages/SpuriousReads.png|200px]]
-
-Skipping ahead, I wrote a script to find the Hamming distance between sequences of the same length.  
+I wrote a script to find the Hamming distance between sequences of the same length. In the initial form, it needs the raw sequences and the counts for each sequence, which I obtain from the concatenated fasta file (previously described? ask me about it) as follows:
 
 ```bash
 awk '{s=0; getline seq; split($0,a,">"); for (i=2; i<=length(a); i++) {split(a[i],b,":"); s=s+b[3];} print seq"\t"s}' All_Samples.concat.fa | sort -k1d,1 > All_Sequences_With_Counts.txt &
 ```
+
 
 
 I would like to point out that the small RNA sequencing experiment yielded 9,370,574 distinct read sequences of length <math> \{ \leq 17 }\ </math> after adapter trimming but prior to aligning.  I am also trying to get math symbols to work in the wiki. 
