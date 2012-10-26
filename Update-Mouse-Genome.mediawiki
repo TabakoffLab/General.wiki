@@ -52,6 +52,27 @@ Under each category there is a file for each chromosome.  The first two categori
 
 ====Sanger====
 
+Download from [ftp://ftp-mouse.sanger.ac.uk/current_snps/ Mouse Genome Project]
+
+The file names are:
+<pre>
+20111102-indels-all.annotated.vcf.gz 
+20111102-indels-all.annotated.vcf.gz.tbi
+20111102-indels-all.vcf.gz
+20111102-indels-all.vcf.gz.tbi
+20111102-snps-all.annotated.vcf.gz
+20111102-snps-all.annotated.vcf.gz.tbi
+20111102-snps-all.vcf.gz
+20111102-snps-all.vcf.gz.tbi
+README
+</pre>
+
+I have downloaded all of these files except two which are large and are taking a long time:
+
+ 20111102-snps-all.vcf.gz is 3.5 GB
+ 20111102-snps-all.annotated.vcf.gz is 3.6 GB
+
+
 ====Wellcome Trust CTC====
 
 WTCHG stands for Wellcome Trust Center for Human Genetics
