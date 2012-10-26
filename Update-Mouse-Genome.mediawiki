@@ -79,7 +79,7 @@ Here is a sample of what the output looks like.  In this example I hid the two c
 | align="center" style="background:#f0f0f0;"|'''129S1/SvImJ'''
 | align="center" style="background:#f0f0f0;"|'''129S6/SvEvTac'''
 |-
-| rs3661828||6||3416869||0||TT||TT||TT||TT||TT||TT||TT||TT||TT
+| rs3661828|6|3416869|0|TT|TT|TT|TT|TT|TT|TT|TT|TT
 |-
 | rs13478602||6||3797192||0||CC||AA||AA||AA||AA||AA||AA||AA||AA
 |-
