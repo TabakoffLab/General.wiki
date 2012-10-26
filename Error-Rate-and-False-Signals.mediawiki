@@ -12,7 +12,7 @@ Our small RNA experiment has over 3.6 million reads with the 22-nucleotide seque
 
 
 
-[[https://raw.github.com/TabakoffLab/General/master/WikiImages/RNASeqImages/SpuriousReads.png|300px]]
+[[https://raw.github.com/TabakoffLab/General/master/WikiImages/RNASeqImages/SpuriousReads.png|200px]]
 
 Skipping ahead, I wrote a script to find the Hamming distance between sequences of the same length.  
 
