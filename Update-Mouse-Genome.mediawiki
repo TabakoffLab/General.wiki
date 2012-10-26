@@ -37,6 +37,11 @@ Update Mouse Exon and 430 version 2 SNP Masks
 
 ====Jax====
 
+Go to [http://cgd.jax.org/datasets/popgen/imputed.shtml Center for Genome Dynamics].
+
+
+====Sanger====
+
 ====Wellcome Trust CTC====
 
 WTCHG stands for Wellcome Trust Center for Human Genetics
