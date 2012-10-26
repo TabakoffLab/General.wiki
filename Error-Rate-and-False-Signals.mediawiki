@@ -10,7 +10,7 @@ we have Hd(X,Y) = 1 and Hd(X,Z) = Hd(Y,Z) = 2.
 
 Our small RNA experiment has over 3.6 million reads with the 22-nucleotide sequence AAGCTGCCAGTTGAAGAACTGT, the sequence for the mature miRNA mir-22. Several other loci have read counts in the millions, and at least 50 loci have read counts over 100,000. Assume that the base-wise sequencing error rate is 1% (a number that has been previously reported as an error rate for this type of data [citation needed!]), that errors occur uniformly across the read, and that specific nucleotide substitutions are equally likely. There are 66 possible 1-error read sequences, so we can expect about (3.6E6/b(0,22,.01))*b(1,22,.01)/66 ~= 12,000 1-error reads of each type. Here b(a,b,p) is the binomial probability for exactly a out of b hits, with probability p. 
 
-
+[[https://raw.github.com/TabakoffLab/General/master/WikiImages/RNASeqImages/SpuriousReads.png]]
 
 Skipping ahead, I wrote a script to find the Hamming distance between sequences of the same length.  
 
