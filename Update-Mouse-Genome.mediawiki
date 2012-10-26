@@ -42,11 +42,11 @@ Go to [http://cgd.jax.org/datasets/popgen/imputed.shtml Center for Genome Dynami
 There are three categories:
 
 #SNP Genotype Data (Mouse Genome Build 37)
-:Upper case letters indicate experimental genotypes; lower case letters indicate imputed genotypes.
+##Upper case letters indicate experimental genotypes; lower case letters indicate imputed genotypes.
 #SNP Confidence Scores for all (Mouse Genome Build 37)
-:For every genotype, imputed and experimental, a confidence score is computed as the posterior probability under the trained HMM.
+##For every genotype, imputed and experimental, a confidence score is computed as the posterior probability under the trained HMM.
 #SNP Genotype Confidence Scores (Mouse Genome Build 37)
-:For the imputed genotypes only
+##For the imputed genotypes only
 
 Under each category there is a file for each chromosome.  The first two categories have a file called duplicate SNPs.  I downloaded all of these files.
 
@@ -63,6 +63,7 @@ Go to [http://gscan.well.ox.ac.uk/gsBleadingEdge/mouse.snp.selector.cgi Mouse SN
 Select Mus musculus 37 and all strains.  I ran one chromosome at a time since when I tried all chromosomes it seemed to take a long time.  Might have been quicker in the long run.
 
 I selected the following:
+
 *View only SNPs polymorphic between the selected strains
 *View only SNPs in the WT-CTC set
 *View Graphic as well as text
@@ -73,6 +74,7 @@ I selected the following:
 
 
 I did not select these:
+
 *Exclude SNP if it is heterozygote for one or more selected strain
 *Exclude SNP if it has missing genotypes for one or more selected strain
 *Print homozygotes with one character, heterozygotes separated by a /
