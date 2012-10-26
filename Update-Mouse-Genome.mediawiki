@@ -79,13 +79,13 @@ Here is a sample of what the output looks like.  In this example I hid the two c
 | align="center" style="background:#f0f0f0;"|'''129S1/SvImJ'''
 | align="center" style="background:#f0f0f0;"|'''129S6/SvEvTac'''
 |-
-| rs3661828|| 6 ||3416869||0||TT||TT||TT||TT||TT||TT||TT||TT||TT
+| rs3661828 || 6 || 3416869 || 0 || TT || TT || TT || TT || TT || TT || TT || TT || TT
 |-
-| rs13478602||6||3797192||0||CC||AA||AA||AA||AA||AA||AA||AA||AA
+| rs13478602|| 6 ||3797192|| 0 ||CC||AA||AA||AA||AA||AA||AA||AA||AA
 |-
-| rs6180149||6||4107748||0||AA||AA||AA||AA||AA||AA||AA||AA||AA
+| rs6180149|| 6 ||4107748||0||AA||AA||AA||AA||AA||AA||AA||AA||AA
 |-
-| rs13478605||6||4409445||0||GG||CC||GG||GG||GG||GG||GG||CC||CC
+| rs13478605|| 6 ||4409445||0||GG||CC||GG||GG||GG||GG||GG||CC||CC
 |-
 | rs6172481||6||4608029||0||CC||CC||CC||CC||CC||CC||CC||CC||CC
 |-
