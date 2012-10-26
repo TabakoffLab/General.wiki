@@ -39,6 +39,16 @@ Update Mouse Exon and 430 version 2 SNP Masks
 
 Go to [http://cgd.jax.org/datasets/popgen/imputed.shtml Center for Genome Dynamics].
 
+There are three categories:
+
+#SNP Genotype Data (Mouse Genome Build 37)
+:Upper case letters indicate experimental genotypes; lower case letters indicate imputed genotypes.
+#SNP Confidence Scores for all (Mouse Genome Build 37)
+:For every genotype, imputed and experimental, a confidence score is computed as the posterior probability under the trained HMM.
+#SNP Genotype Confidence Scores (Mouse Genome Build 37)
+:For the imputed genotypes only
+
+Under each category there is a file for each chromosome.  The first two categories have a file called duplicate SNPs.  I downloaded all of these files.
 
 ====Sanger====
 
