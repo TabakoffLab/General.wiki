@@ -29,8 +29,9 @@ chr1    1675    1695    :0:0:0:0:1:0:1  0       -       CAATGGTTGGCTGCAAACAT    
 chr1    1684    1701    :0:0:0:0:1:0:1  0       -       TCAGTTCAATGGTTGGC       1000
 ```
 ==A Plan==
-1. Merge best score intervals (those intervals defined by 
-
+1. Merge best score intervals (those intervals defined by all best alignments of reads)
+2. get the read counts for all reads 
+3. remove those with low rpkm
 
 ==Distance==
 
