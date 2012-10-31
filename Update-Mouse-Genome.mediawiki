@@ -74,6 +74,10 @@ I have downloaded all of these files except two which are large and are taking a
 
 Finished downloading all Sanger files
 
+The sanger files are in vcf format.  
+
+[http://vcftools.sourceforge.net/ Download vcf tools]
+
 
 ====Wellcome Trust CTC====
 
