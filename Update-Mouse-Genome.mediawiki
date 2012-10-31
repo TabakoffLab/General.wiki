@@ -72,6 +72,8 @@ I have downloaded all of these files except two which are large and are taking a
  20111102-snps-all.vcf.gz is 3.5 GB
  20111102-snps-all.annotated.vcf.gz is 3.6 GB
 
+Finished downloading all Sanger files
+
 
 ====Wellcome Trust CTC====
 
