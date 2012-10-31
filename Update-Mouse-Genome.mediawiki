@@ -78,11 +78,10 @@ The sanger files are in vcf format.
 
 [http://vcftools.sourceforge.net/ Download vcf tools]
 
-Writing just a few notes for now.  
+Writing just a few notes for now.  More detail later.
 
 See this page: [http://vcftools.sourceforge.net/docs.html]
 
-It says to run test.t in the perl directory.  I had to go to cpan to get Test::Most .
 
 
 
@@ -97,6 +96,11 @@ The tools can be tested by running the script
 /path/to/your/installation/perl/test.t
 
 </pre>
+
+To get test.t to work I had to go to cpan for Test::Most
+
+Then there were 63 tests and they all came out okay.
+
 
 ====Wellcome Trust CTC====
 
