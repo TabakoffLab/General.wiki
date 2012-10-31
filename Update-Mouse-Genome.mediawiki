@@ -102,6 +102,8 @@ To get test.t to work I had to go to cpan for Test::Most
 Then there were 63 tests and they all came out okay.
 
 
+Need this:  [http://sourceforge.net/projects/samtools/files/tabix/]
+
 ====Wellcome Trust CTC====
 
 WTCHG stands for Wellcome Trust Center for Human Genetics
