@@ -16,8 +16,20 @@ Download and un-archive vcftools from here:
 There are two types of tools included with vcftools.  There are perl scripts in the perl subdirectory:
 
 <pre>
-Vcf.pm			fill-an-ac		tab-to-vcf		vcf-compare		vcf-convert		vcf-indel-stats		vcf-phased-join		vcf-sort		
-vcf-to-tab              FaSlice.pm		VcfStats.pm		fill-fs			test.t			vcf-concat		vcf-fix-newlines	vcf-isec		vcf-query		vcf-stats		vcf-validator           fill-aa			fill-ref-md5		vcf-annotate		vcf-consensus		vcf-fix-ploidy		vcf-merge		vcf-shuffle-cols	vcf-subset
+Vcf.pm			fill-an-ac		
+tab-to-vcf		vcf-compare		
+vcf-convert		vcf-indel-stats		
+vcf-phased-join		vcf-sort		
+vcf-to-tab              FaSlice.pm		
+VcfStats.pm		fill-fs			
+test.t			vcf-concat		
+vcf-fix-newlines	vcf-isec		
+vcf-query		vcf-stats		
+vcf-validator           fill-aa			
+fill-ref-md5		vcf-annotate		
+vcf-consensus		vcf-fix-ploidy		
+vcf-merge		vcf-shuffle-cols	
+vcf-subset
 </pre>
 
 There is also a binary called vcftools, but you have to build the vcftools binary.
@@ -51,3 +63,17 @@ cpan Test::Most
 test.t runs 63 tests and they all came out okay.
 
 ==run vcftools==
+
+I first tried running vcftools 
+
+<pre>
+./vcftools --gzvcf /Users/clemensl/SangerDownloads/20111102-snps-all.vcf.gz --chr 19 --plink
+</pre>
+
+I got this error:
+
+<pre>
+Error:VCF version must be v4.0 or v4.1:
+You are using version VCFv3.3
+</pre>
+
