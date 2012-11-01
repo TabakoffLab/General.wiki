@@ -13,6 +13,8 @@ Download vcftools and documentation from here:
 
 ==Install tabix==
 
+Download tabix from the link above. Both bgzip and tabix must be in directories that are listed in the PATH environment variable.
+
 The tabix file downloaded will be named something like:
 <pre>
 tabix-0.2.6.tar.bz2
@@ -25,6 +27,18 @@ make
 </pre>
 
 This will create the tabix and bgzip executables and other files.
+
+Both bgzip and tabix must be in directories that are listed in the PATH environment variable.  So add a line like this:
+
+<pre>
+PATH=$PATH:/Users/clemensl/vcfTools/tabix-0.2.6
+</pre>
+
+to the .bash_profile file in your home directory.  After that type
+
+<pre>
+source .bash_profile
+</pre>
 
 ==Install vcftools==
 
@@ -56,9 +70,9 @@ vcf-merge		vcf-shuffle-cols
 vcf-subset
 </pre>
 
-There is also a binary called vcftools, but you have to build the vcftools binary.
 
-Build the vcftools executable by typing 
+
+Build the vcftools executables by typing 
 <pre>
  make 
 </pre>
