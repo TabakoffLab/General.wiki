@@ -42,6 +42,7 @@ source .bash_profile
 
 ==Install vcftools==
 
+===Binaries===
 The file downloaded with vcf tools will be named something like:
 
 <pre>
@@ -51,26 +52,7 @@ vcftools_0.1.9.tar.gz
 Unarchive by double clicking on the file.
 
 
-There are two types of tools included with vcftools.  There are perl scripts in the perl subdirectory:
-
-<pre>
-Vcf.pm			fill-an-ac		
-tab-to-vcf		vcf-compare		
-vcf-convert		vcf-indel-stats		
-vcf-phased-join		vcf-sort		
-vcf-to-tab              FaSlice.pm		
-VcfStats.pm		fill-fs			
-test.t			vcf-concat		
-vcf-fix-newlines	vcf-isec		
-vcf-query		vcf-stats		
-vcf-validator           fill-aa			
-fill-ref-md5		vcf-annotate		
-vcf-consensus		vcf-fix-ploidy		
-vcf-merge		vcf-shuffle-cols	
-vcf-subset
-</pre>
-
-
+There are two types of tools included with vcftools.  
 
 Build the vcftools executables by typing 
 <pre>
@@ -90,6 +72,29 @@ vcf-convert	vcf-merge
 vcf-sort	vcf-subset	
 vcf-validator
 </pre>
+
+===vcf perl scripts===
+
+There are perl scripts in the perl subdirectory:
+
+<pre>
+Vcf.pm			fill-an-ac		
+tab-to-vcf		vcf-compare		
+vcf-convert		vcf-indel-stats		
+vcf-phased-join		vcf-sort		
+vcf-to-tab              FaSlice.pm		
+VcfStats.pm		fill-fs			
+test.t			vcf-concat		
+vcf-fix-newlines	vcf-isec		
+vcf-query		vcf-stats		
+vcf-validator           fill-aa			
+fill-ref-md5		vcf-annotate		
+vcf-consensus		vcf-fix-ploidy		
+vcf-merge		vcf-shuffle-cols	
+vcf-subset
+</pre>
+
+
 
 The Perl scripts require that VCF files are compressed by bgzip and indexed by tabix.  Download tabix from the link above. Both bgzip and tabix must be in directories that are listed in the PATH environment variable. For running the Perl scripts, the PERL5LIB environment variable must be set to include the Vcf.pm module
 
