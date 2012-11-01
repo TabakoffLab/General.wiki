@@ -146,7 +146,7 @@ tabix -h /Users/clemensl/SangerDownloads/snps/20111102-snps-all.vcf.gz 1:5000000
 </pre>
 
 ==Running vcftools==
-I first tried running vcftools using the following command which should write out everything on chromosome 19 to  ped and map files in the plink format.
+I first tried running vcftools using the following command which should write out everything on chromosome 19 to  .ped and .map files in the plink format.
 
 <pre>
 ./vcftools --gzvcf /Users/clemensl/SangerDownloads/20111102-snps-all.vcf.gz --chr 19 --plink
@@ -159,3 +159,14 @@ Error:VCF version must be v4.0 or v4.1:
 You are using version VCFv3.3
 </pre>
 
+So it seems the perl scripts run on earlier versions but the vcftools do not.
+
+So I unarchived one of the vcf.gz files to create a vcf file.  Then I ran this:
+
+<pre>
+cat /Users/clemensl/SangerDownloads/experiment/20111102-indels-all.vcf |./vcf-convert > /Users/clemensl/SangerDownloads/experiment/snps-all-new.vcf
+</pre>
+
+This took hours to run, but it did finish.
+
+bgzip /Users/clemensl/SangerDownloads/experiment/snps-all-new.vcf
