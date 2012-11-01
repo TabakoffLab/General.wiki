@@ -64,23 +64,34 @@ cpan Test::Most
 
 test.t runs 63 tests and they all came out okay.
 
-==run vcftools==
+==Using Tabix==
 
-I first tried running vcftools using the following command which should write out everything on chromosome 19 to  ped and map files in the plink format.
-
-<pre>
-./vcftools --gzvcf /Users/clemensl/SangerDownloads/20111102-snps-all.vcf.gz --chr 19 --plink
-</pre>
-
-I got this error:
+To get help on tabix, type 
 
 <pre>
-Error:VCF version must be v4.0 or v4.1:
-You are using version VCFv3.3
+tabix -h
+
+Program: tabix (TAB-delimited file InderXer)
+Version: 0.2.5 (r1005)
+
+Usage:   tabix <in.tab.bgz> [region1 [region2 [...]]]
+
+Options: -p STR     preset: gff, bed, sam, vcf, psltbl [gff]
+         -s INT     sequence name column [1]
+         -b INT     start column [4]
+         -e INT     end column; can be identical to '-b' [5]
+         -S INT     skip first INT lines [0]
+         -c CHAR    symbol for comment/meta lines [#]
+         -r FILE    replace the header with the content of FILE [null]
+         -B         region1 is a BED file (entire file will be read)
+         -0         zero-based coordinate
+         -h         print also the header lines
+         -H         print only the header lines
+         -l         list chromosome names
+         -f         force to overwrite the index
+
 </pre>
-
-You can see by using tabix that the files downloaded from Sanger are version 3.3.
-
+To see the vcf file header, use the -H option.
 <pre>
 tabix -H /Users/clemensl/SangerDownloads/snps/20111102-snps-all.vcf.gz
 ##fileformat=VCFv3.3
@@ -96,3 +107,55 @@ tabix -H /Users/clemensl/SangerDownloads/snps/20111102-snps-all.vcf.gz
 #CHROM	POS	ID	REF	ALT	QUAL	FILTER	INFO	FORMAT	129P2	129S1	129S5	AKR	A_J	BALB	C3H	C57BL	CAST	CBA	DBA	LP_J	NOD	NZO	PWK	SPRET	WSB
 
 </pre>
+You can see by using tabix that the files downloaded from Sanger are version 3.3. 
+
+
+Then I tried using tabix to write out some information from the file, but I got an error about the index file.  (The index files end in vcf.gz.tbi)
+
+<pre>
+tabix -h /Users/clemensl/SangerDownloads/snps/20111102-snps-all.vcf.gz 1:5000000-5000100
+[tabix] the index file either does not exist or is older than the vcf file. Please reindex.
+</pre>
+
+Then I re-indexed using this command:
+
+<pre>
+tabix -p vcf 20111102-indels-all.vcf.gz
+</pre>
+
+Then I got output using the tabix -h command above.
+
+<pre>
+
+tabix -h /Users/clemensl/SangerDownloads/snps/20111102-snps-all.vcf.gz 1:5000000-5000100
+##fileformat=VCFv3.3
+##FORMAT=DP,1,Integer,"Read Depth"
+##FORMAT=GQ,1,Integer,"Genotype Quality"
+##FORMAT=GT,1,String,"Genotype"
+##INFO=DP,1,Integer,"Total Depth"
+##FORMAT=MQ,1,Integer,"Mapping Quality"
+##FORMAT=HCG,1,Integer,"High Confidence Genotype. Can be 1(yes) or 0(no) for nonref alleles. It is always -1 for ref homs."
+##FORMAT=ATG,1,Integer,"Above Threshold Genotype. Can be 1 (SNP) or 0 (Wildtype Reference) for genotypes above threshold, or -8 (missing), -7 (heterozygous), -6 (SNP with mapping or genotype quality < 40), -5 (SNP with read depth > 150), -4 (SNP HCG but within 5 bp of a short period [7] simple repeat), -3 (SNP HCG but within 15 bp of an indel), -2 (SNP not HCG), -1 (Wildtype with mapping / genotype quality < 40 or read Depth > 150)"
+##INFO=AC,-1,Integer,"Allele count in genotypes"
+##INFO=AN,1,Integer,"Total number of alleles in called genotypes"
+#CHROM	POS	ID	REF	ALT	QUAL	FILTER	INFO	FORMAT	129P2	129S1	129S5	AKR	A_J	BALB	C3H	C57BL	CAST	CBA	DBA	LP_J	NOD	NZO	PWK	SPRET	WSB
+1	5000060	.	C	T	-1	.	AC=4;AN=34	GT:ATG:MQ:HCG:GQ:DP	0/0:0:60:-1:209:57	0/0:0:60:-1:97:20	0/0:0:59:-1:97:20	0/0:0:60:-1:185:49	0/0:0:60:-1:124:29	0/0:0:60:-1:91:18	0/0:0:60:-1:106:23	0/0:0:59:-1:127:30	0/0:0:59:-1:91:25	0/0:0:60:-1:71:21	1/1:1:59:1:133:32	0/0:0:59:-1:115:26	0/0:0:57:-1:130:31	0/0:0:60:-1:88:17	1/1:1:59:1:93:28	0/0:0:58:-1:121:28	0/0:0:60:-1:97:20
+1	5000087	.	A	C	-1	.	AC=2;AN=34	GT:ATG:MQ:HCG:GQ:DP	0/0:0:60:-1:197:53	0/0:0:60:-1:85:16	0/0:0:60:-1:88:17	0/0:0:60:-1:200:54	0/0:0:60:-1:133:32	0/0:0:60:-1:91:18	0/0:0:60:-1:130:31	0/0:0:60:-1:90:29	0/0:0:60:-1:100:21	0/0:0:60:-1:115:26	0/0:0:60:-1:127:30	0/0:0:59:-1:130:32	0/0:0:59:-1:106:23	0/0:0:60:-1:91:18	0/0:0:59:-1:118:27	0/0:0:60:-1:133:32	1/1:1:60:1:82:15
+1	5000100	.	A	G	-1	.	AC=2;AN=34	GT:ATG:MQ:HCG:GQ:DP	0/0:0:60:-1:203:55	0/0:0:60:-1:94:19	0/0:0:60:-1:97:20	0/0:0:60:-1:186:62	0/0:0:60:-1:130:31	0/0:0:60:-1:97:20	0/0:0:60:-1:97:28	0/0:0:60:-1:130:31	0/0:0:60:-1:100:21	0/0:0:60:-1:90:29	0/0:0:60:-1:139:34	0/0:0:60:-1:104:34	0/0:0:59:-1:103:22	0/0:0:59:-1:66:19	0/0:0:58:-1:112:25	1/1:1:60:1:148:37	0/0:0:60:-1:85:16
+
+</pre>
+
+==Running vcftools==
+I first tried running vcftools using the following command which should write out everything on chromosome 19 to  ped and map files in the plink format.
+
+<pre>
+./vcftools --gzvcf /Users/clemensl/SangerDownloads/20111102-snps-all.vcf.gz --chr 19 --plink
+</pre>
+
+I got this error:
+
+<pre>
+Error:VCF version must be v4.0 or v4.1:
+You are using version VCFv3.3
+</pre>
+
