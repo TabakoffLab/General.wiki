@@ -169,4 +169,7 @@ cat /Users/clemensl/SangerDownloads/experiment/20111102-indels-all.vcf |./vcf-co
 
 This took hours to run, but it did finish.
 
+Then zip and index again:
+<pre>
 bgzip /Users/clemensl/SangerDownloads/experiment/snps-all-new.vcf
+</pre>
