@@ -3,8 +3,11 @@
 
 This page is to define terms that may be used by this team.
 
-; tam: Tissue Augmented Modeling
-; sam: Species Augmented Modeling
+
+; GWAS: Genome wide associative studies
+; GTEx: NIH Genotype-Tissue Expression
+; tam: Tissue augmented modeling
+; sam: Species augmented modeling
 
 
 
