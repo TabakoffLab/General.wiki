@@ -11,6 +11,21 @@ Download vcftools and documentation from here:
 
 [http://sourceforge.net/projects/samtools/files/tabix/ Download Tabix]
 
+==Install tabix==
+
+The tabix file downloaded will be named something like:
+<pre>
+tabix-0.2.6.tar.bz2
+</pre>
+
+Unarchive the file by double clicking on it.  Go to the tabix-0.2.6 sub-directory and type
+
+<pre>
+make
+</pre>
+
+This will create the tabix and bgzip executables and other files.
+
 ==Install vcftools==
 
 The file downloaded with vcf tools will be named something like:
