@@ -42,6 +42,8 @@ source .bash_profile
 
 ==Install vcftools==
 
+There are two types of tools included with vcftools, binaries and perl scripts.
+
 ===Binaries===
 The file downloaded with vcf tools will be named something like:
 
@@ -49,10 +51,7 @@ The file downloaded with vcf tools will be named something like:
 vcftools_0.1.9.tar.gz
 </pre>
 
-Unarchive by double clicking on the file.
-
-
-There are two types of tools included with vcftools.  
+Unarchive by double clicking on the file. 
 
 Build the vcftools executables by typing 
 <pre>
@@ -73,7 +72,7 @@ vcf-sort	vcf-subset
 vcf-validator
 </pre>
 
-===vcf perl scripts===
+===perl scripts===
 
 There are perl scripts in the perl subdirectory:
 
