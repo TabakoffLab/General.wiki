@@ -42,6 +42,18 @@ Build the vcftools executable by typing
 </pre>
 in the vcftools folder. 
 
+Here are the tools that are created in the bin subdirectory:
+
+<pre>
+fill-an-ac	vcf-annotate	
+vcf-concat	vcf-isec	
+vcf-query	vcf-stats	
+vcf-to-tab	vcftools
+fill-aa		vcf-compare	
+vcf-convert	vcf-merge	
+vcf-sort	vcf-subset	
+vcf-validator
+</pre>
 
 The Perl scripts require that VCF files are compressed by bgzip and indexed by tabix.  Download tabix from the link above. Both bgzip and tabix must be in directories that are listed in the PATH environment variable. For running the Perl scripts, the PERL5LIB environment variable must be set to include the Vcf.pm module
 
