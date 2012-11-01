@@ -13,11 +13,14 @@ Download vcftools and documentation from here:
 
 ==Install vcftools==
 
-Unarchive the vcftools file that was downloaded.  The file will be named something like:
+The file downloaded with vcf tools will be named something like:
 
 <pre>
 vcftools_0.1.9.tar.gz
 </pre>
+
+Unarchive by double clicking on the file.
+
 
 There are two types of tools included with vcftools.  There are perl scripts in the perl subdirectory:
 
