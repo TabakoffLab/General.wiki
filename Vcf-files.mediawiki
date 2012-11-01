@@ -135,7 +135,7 @@ Then I re-indexed using this command:
 tabix -p vcf 20111102-snps-all.vcf.gz
 </pre>
 
-Then I got output using the tabix -h command above.
+After this, the tabix -h command was successful:
 
 <pre>
 
