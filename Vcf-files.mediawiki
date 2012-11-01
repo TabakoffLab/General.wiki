@@ -173,7 +173,7 @@ You are using version VCFv3.3
 
 So it seems the perl scripts run on earlier versions but the vcftools do not.
 
-So I unarchived one of the vcf.gz files to create a vcf file.  Then I ran this:
+So I unarchived one of the vcf.gz files to create a vcf file, just by double clicking.  Then I ran this:
 
 <pre>
 cat /Users/clemensl/SangerDownloads/experiment/20111102-indels-all.vcf |./vcf-convert > /Users/clemensl/SangerDownloads/experiment/snps-all-new.vcf
