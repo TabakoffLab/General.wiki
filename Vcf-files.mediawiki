@@ -1,7 +1,7 @@
 [[Update Mouse Genome|Back to Update Mouse Genome]]
 
 
-[[vcf files|Link to more information about vcf files]]
+
 
 [http://vcftools.sourceforge.net/ Download vcf tools]
 
