@@ -76,6 +76,8 @@ Finished downloading all Sanger files
 
 The sanger files are in vcf format.  
 
+[[vcf files|Link to more information about vcf files]]
+
 [http://vcftools.sourceforge.net/ Download vcf tools]
 
 Writing just a few notes for now.  More detail later.
