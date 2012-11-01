@@ -7,9 +7,9 @@ Download and un-archive vcftools from here:
 
 [http://vcftools.sourceforge.net/ Link to download vcf tools]
 
-[http://vcftools.sourceforge.net/docs.html|Documentation for vcf tools]
+[http://vcftools.sourceforge.net/docs.html Documentation for vcf tools]
 
-[http://sourceforge.net/projects/samtools/files/tabix/ |Download Tabix]
+[http://sourceforge.net/projects/samtools/files/tabix/ Download Tabix]
 
 ==Install vcftools==
 
