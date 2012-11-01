@@ -1,1 +1,10 @@
 [[Home|Back to Home]]
+
+
+This page is to define terms that may be used by this team.
+
+; tam: Tissue Augmented Modeling
+; sam: Species Augmented Modeling
+
+
+
