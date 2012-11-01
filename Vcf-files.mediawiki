@@ -3,7 +3,7 @@
 
 ==Download tools and documentation==
 
-Download and un-archive vcftools from here:
+Download vcftools from here:
 
 [http://vcftools.sourceforge.net/ Link to download vcf tools]
 
@@ -12,6 +12,8 @@ Download and un-archive vcftools from here:
 [http://sourceforge.net/projects/samtools/files/tabix/ Download Tabix]
 
 ==Install vcftools==
+
+Unarchive the vcftools download
 
 There are two types of tools included with vcftools.  There are perl scripts in the perl subdirectory:
 
