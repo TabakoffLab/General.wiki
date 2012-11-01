@@ -1,32 +1,53 @@
 [[Update Mouse Genome|Back to Update Mouse Genome]]
 
 
+==Download tools and documentation==
 
+Download and un-archive vcftools from here:
 
-[http://vcftools.sourceforge.net/ Download vcf tools]
+[http://vcftools.sourceforge.net/ Link to download vcf tools]
 
-Writing just a few notes for now.  More detail later.
+[http://vcftools.sourceforge.net/docs.html|Documentation for vcf tools]
 
-See this page: [http://vcftools.sourceforge.net/docs.html]
+[http://sourceforge.net/projects/samtools/files/tabix/|Download Tabix]
 
+==Install vcftools==
 
-
+There are two types of tools included with vcftools.  There are perl scripts in the perl subdirectory:
 
 <pre>
- To build the vcftools executable, type "make" in the vcftools folder.
-
-The Perl scripts require that VCF files are compressed by bgzip and indexed by tabix (both tools are part of the tabix package, available for download here). Both tools must be in directories that are listed in the PATH environment variable. For running the Perl scripts, the PERL5LIB environment variable must be set to include the Vcf.pm module
-
-export PERL5LIB=/path/to/your/installation/perl
-The tools can be tested by running the script
-
-/path/to/your/installation/perl/test.t
-
+Vcf.pm			fill-an-ac		tab-to-vcf		vcf-compare		vcf-convert		vcf-indel-stats		vcf-phased-join		vcf-sort		
+vcf-to-tab              FaSlice.pm		VcfStats.pm		fill-fs			test.t			vcf-concat		vcf-fix-newlines	vcf-isec		vcf-query		vcf-stats		vcf-validator           fill-aa			fill-ref-md5		vcf-annotate		vcf-consensus		vcf-fix-ploidy		vcf-merge		vcf-shuffle-cols	vcf-subset
 </pre>
 
-To get test.t to work I had to go to cpan for Test::Most
+There is also a binary called vcftools, but you have to build the vcftools binary.
 
-Then there were 63 tests and they all came out okay.
+Build the vcftools executable by typing 
+<pre>
+ make 
+</pre>
+in the vcftools folder. 
 
 
-Need this:  [http://sourceforge.net/projects/samtools/files/tabix/]
+The Perl scripts require that VCF files are compressed by bgzip and indexed by tabix.  Download tabix from the link above. Both bgzip and tabix must be in directories that are listed in the PATH environment variable. For running the Perl scripts, the PERL5LIB environment variable must be set to include the Vcf.pm module
+
+<pre>
+export PERL5LIB=/path/to/your/installation/perl
+</pre>
+
+The perl scripts can be tested by running the script
+
+<pre>
+./perl/test.t
+</pre>
+
+To get test.t to work I had to go to cpan for Test::Most.  At the command line type:
+
+<pre>
+cpan Test::Most
+</pre>
+
+
+test.t runs 63 tests and they all came out okay.
+
+==run vcftools==
