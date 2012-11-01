@@ -48,3 +48,6 @@ Welcome to the General wiki!
 
 ===Basic Linux/Unix Commands===
 [[Basic Linux Unix Commands]]
+
+==Glossary==
+[[Glossary]]
