@@ -132,7 +132,7 @@ tabix -h /Users/clemensl/SangerDownloads/snps/20111102-snps-all.vcf.gz 1:5000000
 Then I re-indexed using this command:
 
 <pre>
-tabix -p vcf 20111102-indels-all.vcf.gz
+tabix -p vcf 20111102-snps-all.vcf.gz
 </pre>
 
 Then I got output using the tabix -h command above.
