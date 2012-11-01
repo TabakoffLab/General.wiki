@@ -1,0 +1,32 @@
+[[|Back to ]]
+
+
+[[vcf files|Link to more information about vcf files]]
+
+[http://vcftools.sourceforge.net/ Download vcf tools]
+
+Writing just a few notes for now.  More detail later.
+
+See this page: [http://vcftools.sourceforge.net/docs.html]
+
+
+
+
+<pre>
+ To build the vcftools executable, type "make" in the vcftools folder.
+
+The Perl scripts require that VCF files are compressed by bgzip and indexed by tabix (both tools are part of the tabix package, available for download here). Both tools must be in directories that are listed in the PATH environment variable. For running the Perl scripts, the PERL5LIB environment variable must be set to include the Vcf.pm module
+
+export PERL5LIB=/path/to/your/installation/perl
+The tools can be tested by running the script
+
+/path/to/your/installation/perl/test.t
+
+</pre>
+
+To get test.t to work I had to go to cpan for Test::Most
+
+Then there were 63 tests and they all came out okay.
+
+
+Need this:  [http://sourceforge.net/projects/samtools/files/tabix/]
