@@ -140,44 +140,44 @@ BXD59 - BXD81
 BXD83 - BXD100	
 </pre>
 
-Here is a sample of what the output looks like.  In this example I hid the two columns with flanking sequences.
+Here is a sample of what the output looks like. 
 
 {|
 | align="center" style="background:#f0f0f0;"|'''SNP'''
 | align="center" style="background:#f0f0f0;"|'''chr'''
 | align="center" style="background:#f0f0f0;"|'''bp_pos'''
 | align="center" style="background:#f0f0f0;"|'''cM'''
-| align="center" style="background:#f0f0f0;"|'''10'''
-| align="center" style="background:#f0f0f0;"|'''101'''
-| align="center" style="background:#f0f0f0;"|'''113'''
-| align="center" style="background:#f0f0f0;"|'''11378'''
-| align="center" style="background:#f0f0f0;"|'''115'''
-| align="center" style="background:#f0f0f0;"|'''116'''
-| align="center" style="background:#f0f0f0;"|'''1206'''
-| align="center" style="background:#f0f0f0;"|'''129S1/SvImJ'''
-| align="center" style="background:#f0f0f0;"|'''129S6/SvEvTac'''
+| align="center" style="background:#f0f0f0;"|'''BXD-1/TyJ'''
+| align="center" style="background:#f0f0f0;"|'''BXD-11/TyJ'''
+| align="center" style="background:#f0f0f0;"|'''BXD-12/TyJ'''
+| align="center" style="background:#f0f0f0;"|'''BXD-13/TyJ'''
+| align="center" style="background:#f0f0f0;"|'''BXD-14/TyJ'''
 |-
-| rs3661828 || 6 || 3416869 || 0 || TT || TT || TT || TT || TT || TT || TT || TT || TT
+| rs13483712||X||9129479||0||AA||AA||AA||AA||AA
 |-
-| rs13478602 || 6 || 3797192 || 0 || CC || AA || AA || AA || AA || AA || AA || AA || AA
+| CEL-X_8004370||X||9248708||0||AA||AA||AA||AA||AA
 |-
-| rs6180149 || 6 || 4107748 || 0 || AA || AA || AA || AA || AA || AA || AA || AA || AA
+| CEL-X_8185552||X||9430956||0||TT||TT||TT||TT||TT
 |-
-| rs13478605 || 6 || 4409445 || 0 || GG || CC || GG || GG || GG || GG || GG || CC || CC
+| CEL-X_8334947||X||9580351||0||AA||AA||AA||AA||AA
 |-
-| rs6172481 || 6 || 4608029 || 0 || CC || CC || CC || CC || CC || CC || CC || CC || CC
+| CEL-X_8498891||X||9744295||0||AA||AA||AA||AA||AA
 |-
-| rs6273123 || 6 || 4763501 || 0 || CC || GG || GG || GG || GG || GG || GG || GG || GG
+| rs13483716||X||10022275||0||TT||TT||TT||TT||TT
 |-
-| rs13478607 || 6 || 5078914 || 0 || AA || GG || GG || GG || GG || GG || GG || GG || GG
+| CEL-X_9031623||X||10277027||0||GG||GG||GG||GG||GG
 |-
-| rs13478608 || 6 || 5219015 || 0 || AA || AA || AA || AA || AA || AA || AA || AA || AA
+| rs13483724||X||33548079||0||CC||CC||CC||CC||CC
 |-
-| rs4225658 || 6 || 5382039 || 0 || TT || TT || TT || TT || TT || TT || TT || TT || TT
+| gnfX.023.543||X||36252885||0||CC||CC||CC||CC||CC
 |-
-| rs13478609 || 6 || 5519460 || 0 || CC || TT || CC || TT || CC || CC || TT || TT || TT
+| gnfX.026.801||X||39577866||0|| AA || AA || AA || AA || AA
 |-
-| rs13478610 || 6 || 5743621 || 0 || CC || TT || CC || TT || CC || CC || TT || TT || TT
+| rs13483731 || X || 39806023 || 0 || TT || TT || TT || TT || TT
+|-
+| rs13483736 || X || 44681822 || 0 || AA || AA || AA || AA || AA
+|-
+| rs13483737 || X || 45229946 || 0 || TT || TT || TT || TT || TT
 |}
 
 ===Download sequence information from UCSC===
