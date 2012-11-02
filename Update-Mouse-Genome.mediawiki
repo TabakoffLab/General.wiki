@@ -52,7 +52,12 @@ Under each category there is a file for each chromosome.  The first two categori
 
 After this, unzip the files and run a program called GetJaxMarkerSet.R which is modified from a program by Laura Saba
 
-This part is complete.
+I completed this for chromosome 1, but I need to run it on all chromosomes which will take some time.
+<pre>
+marker.set(numChr = c(1:1))
+Time to complete Chr  1  data:  255.759 
+43553 total markers so far! 
+</pre>
 
 ====Sanger====
 
