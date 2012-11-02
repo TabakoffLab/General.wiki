@@ -265,6 +265,57 @@ Versions of zlib >= 1.2.4 will be *much* faster when reading zipped VCF files.
 Reading Index file.
 Building new index file.
 	Scanning Chromosome: 1
+	Scanning Chromosome: 2
+	Scanning Chromosome: 3
+	Scanning Chromosome: 4
+	Scanning Chromosome: 5
+	Scanning Chromosome: 6
+	Scanning Chromosome: 7
+	Scanning Chromosome: 8
+	Scanning Chromosome: 9
+	Scanning Chromosome: 10
+	Scanning Chromosome: 11
+	Scanning Chromosome: 12
+	Scanning Chromosome: 13
+	Scanning Chromosome: 14
+	Scanning Chromosome: 15
+	Scanning Chromosome: 16
+	Scanning Chromosome: 17
+	Scanning Chromosome: 18
+	Scanning Chromosome: 19
+	Scanning Chromosome: X
+Writing Index file.
+File contains 65243635 entries and 17 individuals.
+Filtering by chromosome.
+	Chromosome: 1
+	Chromosome: 2
+	Chromosome: 3
+	Chromosome: 4
+	Chromosome: 5
+	Chromosome: 6
+	Chromosome: 7
+	Chromosome: 8
+	Chromosome: 9
+	Chromosome: 10
+	Chromosome: 11
+	Chromosome: 12
+	Chromosome: 13
+	Chromosome: 14
+	Chromosome: 15
+	Chromosome: 16
+	Chromosome: 17
+	Chromosome: 18
+	Chromosome: 19
+	Chromosome: X
+Skipping Remainder.
+Keeping 1566622 entries on specified chromosomes.
+Applying Required Filters.
+After filtering, kept 17 out of 17 Individuals
+After filtering, kept 1566622 out of a possible 1566622 Sites
+Writing PLINK PED file ... 
+	PLINK: Only outputting biallelic loci.
+Writing PLINK MAP file ... Done.
+Run Time = 8132.00 seconds
 
 </pre>
 
