@@ -72,7 +72,7 @@ vcf-sort	vcf-subset
 vcf-validator
 </pre>
 
-===perl scripts===
+===Perl scripts===
 
 There are perl scripts in the perl subdirectory:
 
