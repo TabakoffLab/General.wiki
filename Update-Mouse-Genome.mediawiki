@@ -95,9 +95,9 @@ WTCTC stands for Wellcome Trust Complex Trait Consortium
 
 Go to [http://gscan.well.ox.ac.uk/gsBleadingEdge/mouse.snp.selector.cgi Mouse SNP Selector].
 
-Select Mus musculus 37
-Select these strains: C57BL/6J and DBA/2J and all strains starting with BXD
-Select all chromosomes. 
+*Select Mus musculus 37
+*Select these strains: C57BL/6J and DBA/2J and all strains starting with BXD
+*Select all chromosomes. 
 
 Select the following:
 
