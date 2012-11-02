@@ -95,21 +95,22 @@ WTCTC stands for Wellcome Trust Complex Trait Consortium
 
 Go to [http://gscan.well.ox.ac.uk/gsBleadingEdge/mouse.snp.selector.cgi Mouse SNP Selector].
 
-Select Mus musculus 37 and all strains.  I ran one chromosome at a time since when I tried all chromosomes it seemed to take a long time.  Might have been quicker in the long run.
+Select Mus musculus 37
+Select these strains: C57BL/6J and DBA/2J and all strains starting with BXD
+Select all chromosomes. 
 
-I selected the following:
+Select the following:
 
 *View only SNPs polymorphic between the selected strains
 *View only SNPs in the WT-CTC set
+*Include strain distribution pattern (SDP) coded as a string of 1's and 2's
+
+Do not select these:
+
 *View Graphic as well as text
 *Include SNP flanking sequence
 *Exclude SNP if it is heterozygote for one or more selected strain
 *Exclude SNP if it has missing genotypes for one or more selected strain
-*Include strain distribution pattern (SDP) coded as a string of 1's and 2's
-
-
-I did not select these:
-
 *Exclude SNP if it is heterozygote for one or more selected strain
 *Exclude SNP if it has missing genotypes for one or more selected strain
 *Print homozygotes with one character, heterozygotes separated by a /
