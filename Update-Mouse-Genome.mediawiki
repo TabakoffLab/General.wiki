@@ -138,7 +138,7 @@ BXD43 - BXD45
 BXD48 - BXD56	
 BXD59 - BXD81	
 BXD83 - BXD100	
-<pre>
+</pre>
 
 Here is a sample of what the output looks like.  In this example I hid the two columns with flanking sequences.
 
