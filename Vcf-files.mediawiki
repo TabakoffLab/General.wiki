@@ -229,3 +229,21 @@ Then zip and index again:
 bgzip /Users/clemensl/SangerDownloads/experiment/snps-all-new.vcf
 tabix -p vcf /Users/clemensl/SangerDownloads/experiment/snps-all-new.vcf.gz
 </pre>
+
+Now the version is 4.1:
+
+<pre>
+tabix -H snps-all-new.vcf.gz
+##fileformat=VCFv4.1
+##FORMAT=<ID=DP,Number=1,Type=Integer,Description="Read Depth">
+##FORMAT=<ID=GQ,Number=1,Type=Integer,Description="Genotype Quality">
+##FORMAT=<ID=GT,Number=1,Type=String,Description="Genotype">
+##INFO=<ID=DP,Number=1,Type=Integer,Description="Total Depth">
+##FORMAT=<ID=MQ,Number=1,Type=Integer,Description="Mapping Quality">
+##FORMAT=<ID=HCG,Number=1,Type=Integer,Description="High Confidence Genotype. Can be 1(yes) or 0(no) for nonref alleles. It is always -1 for ref homs.">
+##FORMAT=<ID=ATG,Number=1,Type=Integer,Description="Above Threshold Genotype. Can be 1 (SNP) or 0 (Wildtype Reference) for genotypes above threshold, or -8 (missing), -7 (heterozygous), -6 (SNP with mapping or genotype quality < 40), -5 (SNP with read depth > 150), -4 (SNP HCG but within 5 bp of a short period [7] simple repeat), -3 (SNP HCG but within 15 bp of an indel), -2 (SNP not HCG), -1 (Wildtype with mapping / genotype quality < 40 or read Depth > 150)">
+##INFO=<ID=AC,Number=.,Type=Integer,Description="Allele count in genotypes">
+##INFO=<ID=AN,Number=1,Type=Integer,Description="Total number of alleles in called genotypes">
+#CHROM	POS	ID	REF	ALT	QUAL	FILTER	INFO	FORMAT	129P2	129S1	129S5	AKR	A_J	BALB	C3H	C57BL	CAST	CBA	DBA	LP_J	NOD	NZO	PWK	SPRET	WSB
+
+</pre>
