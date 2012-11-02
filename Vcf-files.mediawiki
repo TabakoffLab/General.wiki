@@ -281,3 +281,10 @@ Unarchive by double clicking.  Then look at the top of the file Makefile.in whic
 <pre>
 ./configure; make test
 </pre>
+
+You should get two messages saying tests are successful.
+
+<pre>
+		*** zlib test OK ***
+		*** zlib shared test OK ***
+</pre>
