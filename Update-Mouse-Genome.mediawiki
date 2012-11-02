@@ -247,7 +247,7 @@ The first part is complete, but I have questions about the second part.
 
 ====Use BEDtools to find overlap between SNPs and probes (intersectSNPsAndPerfectMatchedProbes.txt)====
 
-For this step, download BEDtools [http://code.google.com/p/bedtools/downloads/list |Download BEDtools] and run the following from the command line:
+For this step, download BEDtools [http://code.google.com/p/bedtools/downloads/list Download BEDtools] and run the following from the command line:
 
 <pre>
 intersectBed -a perfectMatches.txt -b combinedSNPs.BED -c >snpsInProbes.txt
