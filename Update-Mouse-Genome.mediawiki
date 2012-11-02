@@ -153,25 +153,25 @@ Here is a sample of what the output looks like.
 | align="center" style="background:#f0f0f0;"|'''BXD-13/TyJ'''
 | align="center" style="background:#f0f0f0;"|'''BXD-14/TyJ'''
 |-
-| rs13483712||X||9129479||0||AA||AA||AA||AA||AA
+| rs13483712|| X || 9129479 || 0 || AA || AA || AA || AA || AA
 |-
-| CEL-X_8004370||X||9248708||0||AA||AA||AA||AA||AA
+| CEL-X_8004370|| X || 9248708 || 0 || AA || AA || AA || AA || AA
 |-
-| CEL-X_8185552||X||9430956||0||TT||TT||TT||TT||TT
+| CEL-X_8185552|| X || 9430956 ||0||TT||TT||TT||TT||TT
 |-
-| CEL-X_8334947||X||9580351||0||AA||AA||AA||AA||AA
+| CEL-X_8334947|| X || 9580351 ||0||AA||AA||AA||AA||AA
 |-
-| CEL-X_8498891||X||9744295||0||AA||AA||AA||AA||AA
+| CEL-X_8498891|| X || 9744295 ||0||AA||AA||AA||AA||AA
 |-
-| rs13483716||X||10022275||0||TT||TT||TT||TT||TT
+| rs13483716|| X || 10022275 ||0||TT||TT||TT||TT||TT
 |-
-| CEL-X_9031623||X||10277027||0||GG||GG||GG||GG||GG
+| CEL-X_9031623|| X || 10277027 ||0||GG||GG||GG||GG||GG
 |-
-| rs13483724||X||33548079||0||CC||CC||CC||CC||CC
+| rs13483724|| X || 33548079 || 0 || CC || CC || CC || CC || CC
 |-
-| gnfX.023.543||X||36252885||0||CC||CC||CC||CC||CC
+| gnfX.023.543|| X || 36252885 || 0 || CC || CC || CC || CC || CC
 |-
-| gnfX.026.801||X||39577866||0|| AA || AA || AA || AA || AA
+| gnfX.026.801|| X || 39577866 || 0 || AA || AA || AA || AA || AA
 |-
 | rs13483731 || X || 39806023 || 0 || TT || TT || TT || TT || TT
 |-
