@@ -273,3 +273,10 @@ This is complete. Used a python script readInPGFfile.py modified from Laura Saba
 ====Create new MPS files (Eliminate.Probes.R, updatingFullTransFile.R, and creating new *.mps file.txt)====
 
 ====Reformat new PGF file (creating new PGF file.txt)>>====
+
+
+===Normalize Rat Exon Array data using new mask===
+===Calculate heritability===
+===Calculate eQTL with genome-wide pvalues===
+===Calculate eQTL with locus-specific pvalues===
+===Generate LOD plots===
