@@ -267,3 +267,17 @@ Building new index file.
 	Scanning Chromosome: 1
 
 </pre>
+
+==Update zlib==
+
+Go to [http://www.zlib.net/ Download zlib]
+The file you get will be named something like this:
+<pre>
+zlib-1.2.7.tar.gz
+</pre>
+
+Unarchive by double clicking.  Then look at the top of the file Makefile.in which explains how to install.
+
+<pre>
+./configure; make test
+</pre>
