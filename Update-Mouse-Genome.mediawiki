@@ -50,6 +50,10 @@ There are three categories:
 
 Under each category there is a file for each chromosome.  The first two categories have an additional file called duplicate SNPs.  I downloaded all of these files.
 
+After this, unzip the files and run a program called GetJaxMarkerSet.R which is modified from a program by Laura Saba
+
+This part is complete.
+
 ====Sanger====
 
 Download from [ftp://ftp-mouse.sanger.ac.uk/current_snps/ Mouse Genome Project]
