@@ -115,6 +115,31 @@ Do not select these:
 *Exclude SNP if it has missing genotypes for one or more selected strain
 *Print homozygotes with one character, heterozygotes separated by a /
 
+The selected strains are these:
+<pre>
+C57BL/6J	
+DBA/2J
+
+BXD-1/TyJ - BXD-2/TyJ	
+BXD5/TyJ
+BXD-6/TyJ
+BXD-8/TyJ - BXD-9/TyJ
+BXD-11/TyJ - BXD-16/TyJ	
+BXD-18/TyJ - BXD-25/TyJ	
+BXD-27/TyJ - BXD-34/TyJ	
+BXD-35/Ty	
+BXD-36/TyJ	
+BXD-37/Ty	
+BXD-38/TyJ - BXD-40/TyJ	
+BXD-41/Ty	
+BXD-42/TyJ
+	
+BXD43 - BXD45	
+BXD48 - BXD56	
+BXD59 - BXD81	
+BXD83 - BXD100	
+<pre>
+
 Here is a sample of what the output looks like.  In this example I hid the two columns with flanking sequences.
 
 {|
