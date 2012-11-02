@@ -227,4 +227,5 @@ This took hours to run, but it did finish.
 Then zip and index again:
 <pre>
 bgzip /Users/clemensl/SangerDownloads/experiment/snps-all-new.vcf
+tabix -p vcf /Users/clemensl/SangerDownloads/experiment/snps-all-new.vcf.gz
 </pre>
