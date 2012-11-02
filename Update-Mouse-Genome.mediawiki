@@ -76,7 +76,7 @@ Finished downloading all Sanger files
 
 The sanger files are in vcf format.  
 
-[[vcf files|Link to more information about vcf files]]
+[[vcf files|Link to wiki page with more information about vcf files]]
 
 ====Wellcome Trust CTC====
 
