@@ -1,0 +1,277 @@
+[[Update mouse genome|Go back to update mouse genome page]]
+
+==More Detail==
+
+===SNPS===
+
+====Jax====
+
+Go to [http://cgd.jax.org/datasets/popgen/imputed.shtml Center for Genome Dynamics].
+
+There are three categories:
+
+*SNP Genotype Data (Mouse Genome Build 37)
+**Upper case letters indicate experimental genotypes; lower case letters indicate imputed genotypes.
+*SNP Confidence Scores for all (Mouse Genome Build 37)
+**For every genotype, imputed and experimental, a confidence score is computed as the posterior probability under the trained HMM.
+*SNP Genotype Confidence Scores (Mouse Genome Build 37)
+**For the imputed genotypes only
+
+Under each category there is a file for each chromosome.  The first two categories have an additional file called duplicate SNPs.  I downloaded all of these files.
+
+After this, unzip the files and run a program called GetJaxMarkerSet.R which is modified from a program by Laura Saba
+
+I completed this for chromosome 1, but I need to run it on all chromosomes which will take some time.
+<pre>
+marker.set(numChr = c(1:1))
+Time to complete Chr  1  data:  255.759 
+43553 total markers so far! 
+</pre>
+
+====Sanger====
+
+Download from [ftp://ftp-mouse.sanger.ac.uk/current_snps/ Mouse Genome Project]
+
+The file names are:
+<pre>
+20111102-indels-all.annotated.vcf.gz 
+20111102-indels-all.annotated.vcf.gz.tbi
+20111102-indels-all.vcf.gz
+20111102-indels-all.vcf.gz.tbi
+20111102-snps-all.annotated.vcf.gz
+20111102-snps-all.annotated.vcf.gz.tbi
+20111102-snps-all.vcf.gz
+20111102-snps-all.vcf.gz.tbi
+README
+</pre>
+
+I have downloaded all of these files except two which are large and are taking a long time:
+
+ 20111102-snps-all.vcf.gz is 3.5 GB
+ 20111102-snps-all.annotated.vcf.gz is 3.6 GB
+
+Finished downloading all Sanger files
+
+The sanger files are in vcf format.  
+
+[[vcf files|Link to wiki page with more information about vcf files]]
+
+====Wellcome Trust CTC====
+
+WTCHG stands for Wellcome Trust Center for Human Genetics
+
+WTCTC stands for Wellcome Trust Complex Trait Consortium
+
+Go to [http://gscan.well.ox.ac.uk/gsBleadingEdge/mouse.snp.selector.cgi Mouse SNP Selector].
+
+*Select Mus musculus 37
+*Select these strains: C57BL/6J and DBA/2J and all strains starting with BXD
+*Select all chromosomes. 
+
+Select the following:
+
+*View only SNPs polymorphic between the selected strains
+*View only SNPs in the WT-CTC set
+*Include strain distribution pattern (SDP) coded as a string of 1's and 2's
+
+Do not select these:
+
+*View Graphic as well as text
+*Include SNP flanking sequence
+*Exclude SNP if it is heterozygote for one or more selected strain
+*Exclude SNP if it has missing genotypes for one or more selected strain
+*Exclude SNP if it is heterozygote for one or more selected strain
+*Exclude SNP if it has missing genotypes for one or more selected strain
+*Print homozygotes with one character, heterozygotes separated by a /
+
+The selected strains are these:
+<pre>
+C57BL/6J	
+DBA/2J
+
+BXD-1/TyJ - BXD-2/TyJ	
+BXD5/TyJ
+BXD-6/TyJ
+BXD-8/TyJ - BXD-9/TyJ
+BXD-11/TyJ - BXD-16/TyJ	
+BXD-18/TyJ - BXD-25/TyJ	
+BXD-27/TyJ - BXD-34/TyJ	
+BXD-35/Ty	
+BXD-36/TyJ	
+BXD-37/Ty	
+BXD-38/TyJ - BXD-40/TyJ	
+BXD-41/Ty	
+BXD-42/TyJ
+	
+BXD43 - BXD45	
+BXD48 - BXD56	
+BXD59 - BXD81	
+BXD83 - BXD100	
+</pre>
+
+Here is a sample of what the output looks like. 
+
+{|
+| align="center" style="background:#f0f0f0;"|'''SNP'''
+| align="center" style="background:#f0f0f0;"|'''chr'''
+| align="center" style="background:#f0f0f0;"|'''bp_pos'''
+| align="center" style="background:#f0f0f0;"|'''cM'''
+| align="center" style="background:#f0f0f0;"|'''BXD-1/TyJ'''
+| align="center" style="background:#f0f0f0;"|'''BXD-11/TyJ'''
+| align="center" style="background:#f0f0f0;"|'''BXD-12/TyJ'''
+| align="center" style="background:#f0f0f0;"|'''BXD-13/TyJ'''
+| align="center" style="background:#f0f0f0;"|'''BXD-14/TyJ'''
+|-
+| rs13483712|| X || 9129479 || 0 || AA || AA || AA || AA || AA
+|-
+| CEL-X_8004370|| X || 9248708 || 0 || AA || AA || AA || AA || AA
+|-
+| CEL-X_8185552|| X || 9430956 || 0 || TT || TT || TT || TT || TT
+|-
+| CEL-X_8334947|| X || 9580351 || 0 || AA || AA || AA || AA || AA
+|-
+| CEL-X_8498891|| X || 9744295 || 0 || AA || AA || AA || AA || AA
+|-
+| rs13483716|| X || 10022275 || 0 || TT || TT || TT || TT || TT
+|-
+| CEL-X_9031623|| X || 10277027 || 0 || GG || GG || GG || GG || GG
+|-
+| rs13483724|| X || 33548079 || 0 || CC || CC || CC || CC || CC
+|-
+| gnfX.023.543|| X || 36252885 || 0 || CC || CC || CC || CC || CC
+|-
+| gnfX.026.801|| X || 39577866 || 0 || AA || AA || AA || AA || AA
+|-
+| rs13483731 || X || 39806023 || 0 || TT || TT || TT || TT || TT
+|-
+| rs13483736 || X || 44681822 || 0 || AA || AA || AA || AA || AA
+|-
+| rs13483737 || X || 45229946 || 0 || TT || TT || TT || TT || TT
+|}
+
+===Download sequence information from UCSC===
+
+To get sequence information from UCSC: 
+
+
+
+On phenogen, type:
+
+ rsync -avzP rsync://hgdownload.cse.ucsc.edu/goldenPath/mm10/chromosomes/ .
+
+For more information, go to [http://hgdownload.cse.ucsc.edu/downloads.html#mouse|Ucsc Mouse Genome]
+
+===Download probe sequence information from Affymetrix===
+
+Go to [http://www.affymetrix.com/estore/index.jsp Affymetrix Web Site]
+
+Browse to 
+
+*Products 
+*Microarray Solutions
+*RNA Analysis Solutions
+*Whole-Transcript Expression Analysis & Profiling
+*Arrays
+*Cartridges 
+*Mouse
+*GeneChip® Mouse Exon ST Array
+
+Click on the Technical Documentation tab.
+
+Browse down to Sequence Files and click on MoEx-1_0-st-v1 Probe Sequences, FASTA format (162 MB 03/19/08) .
+
+Download the file 
+
+ MoEx-1_0-st-v1.probe.fa.zip
+
+Be sure that you download the file for probes and not for probesets, because 
+<blockquote>
+You want to be able to eliminate individual probes and not entire probesets if it isn’t necessary.  (Laura Saba)
+</blockquote>
+
+===Download and install BLAT===
+
+[http://genome.ucsc.edu/FAQ/FAQblat.html More information about BLAT]
+
+====The hard way: Download Blat Source Files====
+
+[http://users.soe.ucsc.edu/~kent/src/ Link to download BLAT Source Files]
+
+Download the file blatSrc35.zip and copy to phenogen.
+
+ unzip blatSrc35.zip
+
+In the blatSrc directory, there is a file called README.  Read it!  The following steps come from this file.
+
+Look at the environment variable MACHTYPE.  On phenogen it is:
+
+ MACHTYPE=x86_64-redhat-linux-gnu
+
+Under the blatSrc directory, create a subdirectory bin.  Under bin, create a subdirectory with the name $MACHTYPE
+
+The directory that I created is:
+
+ /data/clemensl/mm10/BLAT/blatSrc/bin/x86_64-redhat-linux-gnu
+
+Also create a directory in the lib sub-directory of blatSrc which is called $MACHTYPE.
+
+Here is the directory I created:
+
+ /data/clemensl/mm10/BLAT/blatSrc/lib/x86_64-redhat-linux-gnu
+
+Next run the make file.  This produces many errors, one after the other.  When I fix one of these errors, the next one pops up.  I'm guessing there is an easier way.
+
+====The easy way: Download Blat Executables====
+
+[http://hgdownload.cse.ucsc.edu/admin/exe/ Download Link for Blat executables]
+
+For the phenogen server, click on Linux.x86_64.  Then click on blat.  Click on blat again and save the file.
+
+
+===Align probes to new genome===
+
+Run BLAT chromosome by chromosome.  I have a file called runBLAT.sh which runs them all.  This file is in the directory /data/clemensl/mm10/BLAT
+
+<pre>
+
+/data/clemensl/mm10/BLAT/blat -stepSize=5 -minScore=20 -minIdentity=1 -repMatch=2253 
+/data/clemensl/mm10/AffyDownloads/MoEx-1_0-st-v1.probe.fa 
+/data/clemensl/mm10/ucscDownload/chr10.fa 
+/data/clemensl/mm10/blatOutput/output_chr10.ps1
+
+</pre>
+
+
+===Update masks===
+====Identify probes that hit the genome once and only once (findPerfectMatches.R)====
+
+There are two parts to the findPerfectMatches.R script.  The first part finds perfectly matched alignments.  The second part merges SNP data from several sources.
+
+The first part is complete, but I have questions about the second part.
+
+====Use BEDtools to find overlap between SNPs and probes (intersectSNPsAndPerfectMatchedProbes.txt)====
+
+For this step, download BEDtools [http://code.google.com/p/bedtools/downloads/list Download BEDtools] and run the following from the command line:
+
+<pre>
+intersectBed -a perfectMatches.txt -b combinedSNPs.BED -c >snpsInProbes.txt
+</pre>
+
+====Reformat original PGF file (read in pgf file.txt)====
+
+This is complete. Used a python script readInPGFfile.py modified from Laura Saba. 
+
+====Eliminate probes from temporary PGF file (Eliminate.Probes.R)====
+
+====Create new PS files (Eliminate.Probes.R)====
+
+====Create new MPS files (Eliminate.Probes.R, updatingFullTransFile.R, and creating new *.mps file.txt)====
+
+====Reformat new PGF file (creating new PGF file.txt)>>====
+
+
+===Normalize Rat Exon Array data using new mask===
+===Calculate heritability===
+===Calculate eQTL with genome-wide pvalues===
+===Calculate eQTL with locus-specific pvalues===
+===Generate LOD plots===
