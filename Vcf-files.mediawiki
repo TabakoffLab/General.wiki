@@ -121,8 +121,11 @@ test.t runs 63 tests and they all came out okay.
 To get help on tabix, type 
 
 <pre>
-tabix -h
+tabix
+</pre>
 
+You will see:
+<pre>
 Program: tabix (TAB-delimited file InderXer)
 Version: 0.2.5 (r1005)
 
