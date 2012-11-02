@@ -247,3 +247,23 @@ tabix -H snps-all-new.vcf.gz
 #CHROM	POS	ID	REF	ALT	QUAL	FILTER	INFO	FORMAT	129P2	129S1	129S5	AKR	A_J	BALB	C3H	C57BL	CAST	CBA	DBA	LP_J	NOD	NZO	PWK	SPRET	WSB
 
 </pre>
+
+<pre>
+/Users/clemensl/vcfTools/vcftools_0.1.9/bin/vcftools --gzvcf /Users/clemensl/SangerDownloads/experiment/snps-all-new.vcf.gz --chr 19 --plink --out chr19
+
+VCFtools - v0.1.9.0
+(C) Adam Auton 2009
+
+Parameters as interpreted:
+	--gzvcf /Users/clemensl/SangerDownloads/experiment/snps-all-new.vcf.gz
+	--chr 19
+	--out chr19
+	--plink
+
+Using zlib version: 1.2.3
+Versions of zlib >= 1.2.4 will be *much* faster when reading zipped VCF files.
+Reading Index file.
+Building new index file.
+	Scanning Chromosome: 1
+
+</pre>
