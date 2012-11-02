@@ -240,8 +240,14 @@ Run BLAT chromosome by chromosome.  I have a file called runBLAT.sh which runs t
 
 ===Update masks===
 ====Identify probes that hit the genome once and only once (findPerfectMatches.R)====
+
+There are two parts to the findPerfectMatches.R script.  The first part finds perfectly matched alignments.  The second part merges SNP data from several sources.
+
+The first part is complete, but I have questions about the second part.
+
 ====Use BEDtools to find overlap between SNPs and probes (intersectSNPsAndPerfectMatchedProbes.txt)====
 ====Reformat original PGF file (read in pgf file.txt)====
+This is complete. Used a python script readInPGFfile.py modified from Laura Saba. 
 ====Eliminate probes from temporary PGF file (Eliminate.Probes.R)====
 ====Create new PS files (Eliminate.Probes.R)====
 ====Create new MPS files (Eliminate.Probes.R, updatingFullTransFile.R, and creating new *.mps file.txt)====
