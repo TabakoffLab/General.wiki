@@ -246,9 +246,21 @@ There are two parts to the findPerfectMatches.R script.  The first part finds pe
 The first part is complete, but I have questions about the second part.
 
 ====Use BEDtools to find overlap between SNPs and probes (intersectSNPsAndPerfectMatchedProbes.txt)====
+
+For this step, download BEDtools and run the following from the command line:
+
+<pre>
+intersectBed -a perfectMatches.txt -b combinedSNPs.BED -c >snpsInProbes.txt
+</pre>
+
 ====Reformat original PGF file (read in pgf file.txt)====
+
 This is complete. Used a python script readInPGFfile.py modified from Laura Saba. 
+
 ====Eliminate probes from temporary PGF file (Eliminate.Probes.R)====
+
 ====Create new PS files (Eliminate.Probes.R)====
+
 ====Create new MPS files (Eliminate.Probes.R, updatingFullTransFile.R, and creating new *.mps file.txt)====
+
 ====Reformat new PGF file (creating new PGF file.txt)>>====
