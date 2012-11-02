@@ -248,6 +248,8 @@ tabix -H snps-all-new.vcf.gz
 
 </pre>
 
+Question: we are supposed to look for C57BL/6J and DBA/2J.  I see DBA and C57BL.  Are those the ones?
+
 <pre>
 /Users/clemensl/vcfTools/vcftools_0.1.9/bin/vcftools --gzvcf /Users/clemensl/SangerDownloads/experiment/snps-all-new.vcf.gz --chr 19 --plink --out chr19
 
