@@ -26,14 +26,19 @@ chr1    1522    1538    :0:0:0:0:1:0:1  0       -       CAGTCTCTGAATGGAC        
 chr1    1675    1695    :0:0:0:0:1:0:1  0       -       CAATGGTTGGCTGCAAACAT    86
 chr1    1684    1701    :0:0:0:0:1:0:1  0       -       TCAGTTCAATGGTTGGC       1000
 ```
+
 I did this:
+
 ```bash
 awk '{print $1"\t"$2"\t"$3"\t"$4"|"$5"|"$6"|"$7"|"$8"\t"0"\t"$6}' All_Aligned.sorted.BestScores.bed > All_Aligned_crammed.bed
 ```
-then
-```bash
 
+then
+
+```bash
+awk
 ```
+
 ==A Plan==
 1. Merge best score intervals (those intervals defined by all best alignments of reads)
 2. get the read counts for all reads 
