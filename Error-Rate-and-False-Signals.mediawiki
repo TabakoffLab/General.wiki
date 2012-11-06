@@ -18,7 +18,8 @@ In a lab meeting in July 2012, I argued that the reads in the above window are a
 
 ==How Many Aligned Reads?==
 
-I come up with 96,330,384 raw reads, and 90,074,675 reads that aligned to 1000 or fewer genomic locations. They aligned to 24,241,592 genomic locations (counting all the duplicates, of course). Given this:
+I count 96,330,384 raw reads prior to alignment, and 90,074,675 reads that aligned to 1000 or fewer genomic locations. They aligned to 24,241,592 genomic locations (counting all the duplicates, of course). The perfect match reads map to a total of 18,372,244 locations. Here is a bit of the file of all aligned sequences, sorted, with chromosome and location, a vector of counts by sample (last entry is the total), the alignment score, strand, sequence, and the number of genomic locations to which the sequence aligned ''with the score in column 5''. 
+
 ```bash
 head All_Aligned.sorted.BestScores.bed                                                              
 chr1    1462    1480    :0:0:0:0:1:0:1  0       -       TTTGACAGGAGGAATTCT      160
@@ -104,8 +105,11 @@ chr1    32793   32860   0:0:0:0:11:0:   X       11      2|1|1|1|1|2|1|1|1|      
 ```
 
 That gave us 8,950,234 genomic locations. Here are some problems we need to address:
+
 * one Many features are represented by one or only a few reads.
+
 * two Some features have only reads from one sample. 
+
 * three Some features are represented only by multiple reads and multiple read sequences, none of which map uniquely to the genome.  
 
 Number 1 is easy to fix, just choose an RPKM/FPKM cutoff. Number 2 is easy also; I chose 0.4 as a cutoff for the contribution of any one sample to a feature, so if column 5 is an 'X', we will remove it. Number 3 on the list is more difficult. See the first line of the file sample directly above. The feature represents some kind of expressed sequence and as such, it is interesting. 
