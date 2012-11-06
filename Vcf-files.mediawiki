@@ -341,3 +341,9 @@ You should get two messages saying tests are successful.
 		*** zlib test OK ***
 		*** zlib shared test OK ***
 </pre>
+
+Then run 
+
+<pre>
+make install
+</pre>
