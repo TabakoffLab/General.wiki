@@ -33,17 +33,111 @@ I did this:
 awk '{print $1"\t"$2"\t"$3"\t"$4"|"$5"|"$6"|"$7"|"$8"\t"0"\t"$6}' All_Aligned.sorted.BestScores.bed > All_Aligned_crammed.bed
 ```
 
-then
+This allows us to use mergeBed in the bedtools package to concatenate overlapping reads and retain their information, via
 
 ```bash
-awk
+mergeBed -s -nms -i All_Aligned_crammed.bed > All_Aligned_crammed.win
 ```
+
+which gives us this kind of thing:
+
+```bash
+chr1    20745   20761   :0:1:0:0:0:0:1|-5|+|TCTTAAGATATCTAGC|174        +
+chr1    21289   21306   :1:0:0:0:0:0:1|-5|+|ACAAAGCCAGCCTGACA|82        +
+chr1    21404   21420   :1:0:0:0:1:0:2|-5|+|GCACAGAAATATTGTC|130        +
+chr1    21603   21621   :0:1:0:0:1:0:2|-5|+|TGAAAGGCGGGAAAACC|77;:0:1:0:0:1:0:2|-5|+|TGAAAGGCGGGAAAACCA|70      +
+chr1    22263   22309   :0:0:0:0:2:0:2|0|+|TTTTAGAATTTAATGAAAATGAAGGCACAACATACCCAAACTTATG|142   +
+chr1    22331   22371   :0:0:0:0:1:0:1|0|+|GAGGAAAACTCATAGCTCTGAGT|1000;:0:0:0:0:1:0:1|0|+|GAGGAAAACTCATAGCTCTGAGTGCC|1000;:0:0:0:0:1:0:1|0|+|GAGTGCCTGCAGAAAGAAACA|1000 +
+```
+
+For each row, we split the fourth column on ";", and amalgamate the different characteristics of that feature (interval of concatenated read locations):
+chromosome, start, end, counts by sample, an indicator that tells if a single sample contributes more than 40% of the reads, the total read count for the feature, counts for the different reads, number of mapped locations for each read, mapping quality for each read (0 is perfect and it goes down from there), and the sequences themselves. Here is the script:
+
+```bash
+awk '{
+skewInd="N"; 
+split("0,0,0,0,0,0,0",counts,","); 
+split("",seqCounts,""); 
+split("",seqs,""); 
+split("",uniq,""); 
+split("",qual,""); 
+split($4,a,";"); 
+for (i in a) {
+  split(a[i],b,"|"); 
+  split(b[1],c,":"); 
+  for (j=2; j<=length(c); j++) 
+    counts[j]=counts[j]+c[j]; 
+  seqCounts[i]=c[8]; 
+  seqs[i]=b[4]; 
+  uniq[i]=b[5]; 
+  qual[i]=b[2]; 
+} 
+printf $1"\t"$2"\t"$3"\t"; 
+for (k=2; k<length(counts); k++) {
+  if (counts[k]>=.4*counts[8]) skewInd="X"; 
+  printf counts[k]":";
+} 
+printf "\t"skewInd"\t"; 
+printf counts[8]"\t"; 
+for (i in seqCounts) 
+  printf seqCounts[i]"|"; 
+printf "\t"; 
+for (i in uniq) 
+  printf uniq[i]"|"; 
+printf "\t"; 
+for (i in qual) 
+  printf qual[i]"|"; 
+printf "\t"; 
+for (i in seqs) 
+  printf seqs[i]"|"; 
+printf "\n"
+}' All_Aligned_crammed.win > All_Aligned_recrammed.win
+```
+
+The results look like this:
+
+```bash
+chr1    32137   32209   13:10:0:4:19:21:        N       67      13|1|11|4|2|27|1|1|4|2|1|       182|684|339|1000|1000|1000|633|1000|177|181|203| 0|0|0|0|0|0|0|0|0|0|-5| AGGAGTTGGGGATTTAGCTC|AGTTGGGGATTTAGCTCAGT|AGTTGGGGATTTAGCTCAGTGGTAGAGCGCTTGCCT|GTTGGGGATTTAGCTCAGT|GTTGGGGATTTAGCTCAGTGGTAGAGC|GGGGATTTAGCTCAGTGGTAGAGCGCTTGCC|GTGGTAGAGCGCTTGCCTAGCAAACG|CAAGGCCCTGGGTTCGGTCCCCAGC|AGGAGTTGGGGATTTAGCTCAG|AGGAGTTGGGGATTTAGCTCA|AGGAGTTGGGGATTTAGCTCT|
+chr1    32484   32504   1:0:0:0:0:0:    X       1       1|      270|    0|      GGCATCCGGCAGAACGCACC|
+chr1    32576   32592   0:0:0:0:1:0:    X       1       1|      199|    0|      TCTGGCATAATTGGCA|
+chr1    32793   32860   0:0:0:0:11:0:   X       11      2|1|1|1|1|2|1|1|1|      7|131|132|152|226|226|5|6|6|    0|0|0|0|0|0|0|0|0|       TGCCATCGTCAGCACC|TTCGGAGATCCCTTGGCGAC|TCGGAGATCCCTTGGCGACA|TTGGCGACAAGGAGGATTCAGAACT|AAGGAGGATTCAGAACTGC|AGGAGGATTCAGAACTGC|CGGGAAAGACCTTGCCATCGTCAGCACC|TTGCCATCGTCAGCACC|TTGCCATCGTCAGCACCT|
+```
+
+That gave us 8,950,234 genomic locations. Here are some problems we need to address:
+* one Many features are represented by one or only a few reads.
+* two Some features have only reads from one sample. 
+* three Some features are represented only by multiple reads and multiple read sequences, none of which map uniquely to the genome.  
+
+Number 1 is easy to fix, just choose an RPKM/FPKM cutoff. Number 2 is easy also; I chose 0.4 as a cutoff for the contribution of any one sample to a feature, so if column 5 is an 'X', we will remove it. Number 3 on the list is more difficult. See the first line of the file sample directly above. The feature represents some kind of expressed sequence and as such, it is interesting. 
+
+The first filter will be the sample bias one: keep
 
 ==A Plan==
 1. Merge best score intervals (those intervals defined by all best alignments of reads)
 2. get the read counts for all reads 
 3. remove those with low rpkm
 
+```bash
+awk '{ if ($5=="N") print }' All_Aligned_recrammed.win | 
+awk '{
+map=1000; 
+perf=-100; 
+rpkm=($6*1000)/(90*($3-$2)); 
+split($8,a,"|"); 
+split($9,b,"|"); 
+for (i=1; i<length(a); i++) 
+  if (a[i]<map) 
+    map=a[i]; 
+for (j=1; j<length(b); j++) 
+  if (b[j]>perf) 
+    perf=b[j]; 
+print $0"\t"map"\t"perf"\t"rpkm
+}'
+```
+
+This gives us fields for minimum mappability (smallest number of alignment locations across all reads in the feature), maximum alignment score (best score among all reads on the feature), and rpkm (based on 90 million reads.
+
+Okay, we'll look at this tomorrow.
 ==Distance==
 
 I wrote a script to find the Hamming distance between sequences of the same length. In the initial form, it needs the raw sequences and the counts for each sequence, which I obtain from the concatenated fasta file (previously described? ask me about it) as follows:
