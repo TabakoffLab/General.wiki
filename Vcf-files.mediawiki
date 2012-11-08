@@ -4,8 +4,7 @@
 
 ===Download and install vcftools===
 
-[[Install vcftools]]
-See instructions below on downloading 
+For instructions, see [[Install vcftools]]
 
 ===Recreate indexes if necessary===
 
@@ -26,6 +25,8 @@ tabix -p vcf my_file.vcf.gz
 <pre>
 /Users/clemensl/vcfTools/vcftools_0.1.9/bin/vcf-subset -c C57BL,DBA  20111102-snps-all.vcf.gz > snps-two.vcf
 </pre>
+
+===Format of vcf files===
 
 ==More information about vcf files and tools==
 
