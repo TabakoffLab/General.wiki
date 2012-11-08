@@ -23,11 +23,69 @@ Under each category there is a file for each chromosome.  The first two categori
 
 After this, unzip the files and run a program called GetJaxMarkerSet.R which is modified from a program by Laura Saba
 
-I completed this for chromosome 1, but I need to run it on all chromosomes which will take some time.
+The output from running this program on all chromosomes is pasted below.
+
 <pre>
-marker.set(numChr = c(1:1))
-Time to complete Chr  1  data:  255.759 
+> marker.set(numChr = c(1:19,"X"))
+Time to complete Chr  1  data:  245.121 
 43553 total markers so far! 
+
+Time to complete Chr  2  data:  177.453 
+83706 total markers so far! 
+
+Time to complete Chr  3  data:  167.406 
+112127 total markers so far! 
+
+Time to complete Chr  4  data:  154.912 
+140273 total markers so far! 
+
+Time to complete Chr  5  data:  165.82 
+174161 total markers so far! 
+
+Time to complete Chr  6  data:  171.837 
+200981 total markers so far! 
+
+Time to complete Chr  7  data:  132.83 
+221722 total markers so far! 
+
+Time to complete Chr  8  data:  148.149 
+254969 total markers so far! 
+
+Time to complete Chr  9  data:  119.919 
+277487 total markers so far! 
+
+Time to complete Chr  10  data:  133.77 
+300069 total markers so far! 
+
+Time to complete Chr  11  data:  86.633 
+314861 total markers so far! 
+
+Time to complete Chr  12  data:  136.998 
+334458 total markers so far! 
+
+Time to complete Chr  13  data:  139.048 
+359081 total markers so far! 
+
+Time to complete Chr  14  data:  114.328 
+389062 total markers so far! 
+
+Time to complete Chr  15  data:  111.406 
+406913 total markers so far! 
+
+Time to complete Chr  16  data:  101.232 
+422384 total markers so far! 
+
+Time to complete Chr  17  data:  89.228 
+436740 total markers so far! 
+
+Time to complete Chr  18  data:  97.545 
+453775 total markers so far! 
+
+Time to complete Chr  19  data:  73.314 
+465626 total markers so far! 
+
+Time to complete Chr  X  data:  72.065 
+476784 total markers so far! 
 </pre>
 
 ====Sanger====
