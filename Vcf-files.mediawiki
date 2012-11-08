@@ -4,7 +4,7 @@
 
 ===Download and install vcftools===
 
-See instructions below.
+See instructions [[Vdf files#Install tabix]]
 
 ===Recreate indexes if necessary===
 
