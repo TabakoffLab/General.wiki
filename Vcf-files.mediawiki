@@ -129,6 +129,19 @@ Possible values for ATG:
 | -1 || Wildtype with mapping / genotype quality less than 40 or read Depth greater than 150
 |}
 
+Possible values for HCG:
+
+{|
+| align="center" style="background:#f0f0f0;"|'''Value'''
+| align="center" style="background:#f0f0f0;"|'''Meaning'''
+|-
+| 1 || yes for nonref alleles
+|-
+| 0 || no for nonref alleles
+|-
+| -1 || for ref homs
+|}
+
 ==More information about vcf files and tools==
 
 Some of this information is not required.  I wrote notes as I was experimenting.  I left the notes here in case they will prove of use in the future.
