@@ -46,13 +46,13 @@ The perl script is called evaluateSanger.pl.  The script writes out a file with 
 ====Format of vcf files====
 
 {|
-| align="center" style="background:#f0f0f0;"|'''CHROM'''
+| align="center" style="background:#f0f0f0;"|'''CHR'''
 | align="center" style="background:#f0f0f0;"|'''POS'''
 | align="center" style="background:#f0f0f0;"|'''ID'''
 | align="center" style="background:#f0f0f0;"|'''REF'''
 | align="center" style="background:#f0f0f0;"|'''ALT'''
 | align="center" style="background:#f0f0f0;"|'''QUAL'''
-| align="center" style="background:#f0f0f0;"|'''FILTER'''
+| align="center" style="background:#f0f0f0;"|'''FLTR'''
 | align="center" style="background:#f0f0f0;"|'''INFO'''
 | align="center" style="background:#f0f0f0;"|'''FORMAT'''
 | align="center" style="background:#f0f0f0;"|'''C57BL'''
