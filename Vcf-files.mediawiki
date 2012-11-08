@@ -110,23 +110,23 @@ Possible values for ATG:
 |-
 | 1 ||SNP for genotypes above threshold
 |-
-| 0 ||Wildtype Reference for genotypes above threshold
+| 0 || Wildtype Reference for genotypes above threshold
 |-
-| -8 ||missing
+| -8 || missing
 |-
-| -7 ||heterozygous
+| -7 || heterozygous
 |-
-| -6 ||SNP with mapping or genotype quality < 40
+| -6 || SNP with mapping or genotype quality < 40
 |-
-| -5 ||SNP with read depth > 150
+| -5 || SNP with read depth > 150
 |-
-| -4 ||SNP HCG but within 5 bp of a short period [7] simple repeat
+| -4 || SNP HCG but within 5 bp of a short period [7] simple repeat
 |-
-| -3 ||SNP HCG but within 15 bp of an indel
+| -3 || SNP HCG but within 15 bp of an indel
 |-
-| -2 ||SNP not HCG
+| -2 || SNP not HCG
 |-
-| -1 ||Wildtype with mapping / genotype quality < 40 or read Depth > 150
+| -1 || Wildtype with mapping / genotype quality < 40 or read Depth > 150
 |}
 
 ==More information about vcf files and tools==
