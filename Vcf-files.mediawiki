@@ -240,6 +240,14 @@ Run Time = 8132.00 seconds
 
 ===Update zlib===
 
+Because of the line:
+
+<pre>
+Versions of zlib >= 1.2.4 will be *much* faster when reading zipped VCF files.
+</pre>
+
+I decided to update zlib.  Here are the instructions.
+
 Go to [http://www.zlib.net/ Download zlib]
 The file you get will be named something like this:
 <pre>
