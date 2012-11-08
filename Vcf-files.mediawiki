@@ -1,7 +1,12 @@
 [[Update Mouse Genome Details|Back to Update Mouse Genome Details]]
 
+==Simple Way to extract data from vcf.gz files==
 
-==Download tools and documentation==
+
+
+==More information about vcf files and tools==
+
+===Download tools and documentation===
 
 Download vcftools and documentation from here:
 
@@ -11,7 +16,7 @@ Download vcftools and documentation from here:
 
 [http://sourceforge.net/projects/samtools/files/tabix/ Download Tabix]
 
-==Install tabix==
+===Install tabix===
 
 Download tabix from the link above. Both bgzip and tabix must be in directories that are listed in the PATH environment variable.
 
@@ -40,11 +45,11 @@ to the .bash_profile file in your home directory.  After that type
 source .bash_profile
 </pre>
 
-==Install vcftools==
+===Install vcftools===
 
 There are two types of tools included with vcftools, binaries and perl scripts.
 
-===Binaries===
+====Binaries====
 The file downloaded with vcf tools will be named something like:
 
 <pre>
@@ -72,7 +77,7 @@ vcf-sort	vcf-subset
 vcf-validator
 </pre>
 
-===Perl scripts===
+====Perl scripts====
 
 There are perl scripts in the perl subdirectory:
 
@@ -116,7 +121,7 @@ cpan Test::Most
 
 test.t runs 63 tests and they all came out okay.
 
-==Using Tabix==
+===Using Tabix===
 
 To get help on tabix, type 
 
@@ -200,7 +205,7 @@ tabix -h /Users/clemensl/SangerDownloads/snps/20111102-snps-all.vcf.gz 1:5000000
 
 </pre>
 
-==Running vcftools==
+===Running vcftools===
 I first tried running vcftools using the following command which should write out everything on chromosome 19 to  .ped and .map files in the plink format.
 
 <pre>
@@ -321,7 +326,7 @@ Run Time = 8132.00 seconds
 
 </pre>
 
-==Update zlib==
+===Update zlib===
 
 Go to [http://www.zlib.net/ Download zlib]
 The file you get will be named something like this:
