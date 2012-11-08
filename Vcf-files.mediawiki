@@ -116,9 +116,9 @@ Possible values for ATG:
 |-
 | -7 || heterozygous
 |-
-| -6 || SNP with mapping or genotype quality < 40
+| -6 || SNP with mapping or genotype quality less than 40
 |-
-| -5 || SNP with read depth > 150
+| -5 || SNP with read depth greater than 150
 |-
 | -4 || SNP HCG but within 5 bp of a short period [7] simple repeat
 |-
@@ -126,7 +126,7 @@ Possible values for ATG:
 |-
 | -2 || SNP not HCG
 |-
-| -1 || Wildtype with mapping / genotype quality < 40 or read Depth > 150
+| -1 || Wildtype with mapping / genotype quality less than 40 or read Depth greater than 150
 |}
 
 ==More information about vcf files and tools==
