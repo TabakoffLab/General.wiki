@@ -1,10 +1,34 @@
 [[Update Mouse Genome Details|Back to Update Mouse Genome Details]]
 
-==Simple Way to extract data from vcf.gz files==
+==Outline of one method of extracting data from vcf.gz files==
 
+===Download and install vcftools===
 
+See instructions below.
+
+===Recreate indexes if necessary===
+
+If at any step you receive an error like this: 
+
+<pre>
+the index file either does not exist or is older than the vcf file. Please reindex.
+</pre>
+
+If so, re-index by typing 
+
+<pre>
+tabix -p vcf my_file.vcf.gz
+</pre>
+
+===Extract data about C57BL and DBA===
+
+<pre>
+/Users/clemensl/vcfTools/vcftools_0.1.9/bin/vcf-subset -c C57BL,DBA  20111102-snps-all.vcf.gz > snps-two.vcf
+</pre>
 
 ==More information about vcf files and tools==
+
+Some of this information is not required.  I wrote notes as I was experimenting.  I left the notes here in case they will prove of use in the future.
 
 ===Download tools and documentation===
 
