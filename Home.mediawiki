@@ -61,5 +61,12 @@ cd /Users/clemensl/phantomjs/phantomjs-1.7.0-macosx/bin
 </pre>
 
 This creates a png file tiger.png
+
+===Inkscape===
+
+[http://inkscape.org/ Inkscape website]
+
+Inkscape is an open source vector graphics editor.  One thing Inkscape can do is convert svg files to other formats.
+
 ==Glossary==
 [[Glossary]]
