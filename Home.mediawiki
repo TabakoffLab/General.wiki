@@ -60,7 +60,9 @@ cd /Users/clemensl/phantomjs/phantomjs-1.7.0-macosx/bin
 ./phantomjs ../examples/rasterize.js http://ariya.github.com/svg/tiger.svg tiger.png
 </pre>
 
-This creates a png file [[https://raw.github.com/TabakoffLab/General/master/WikiImages/tiger.png]]
+This creates a png file:
+
+[[https://raw.github.com/TabakoffLab/General/master/WikiImages/tiger.png]]
 
 ===Inkscape===
 
