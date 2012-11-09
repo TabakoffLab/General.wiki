@@ -49,5 +49,17 @@ Welcome to the General wiki!
 ===Basic Linux/Unix Commands===
 [[Basic Linux Unix Commands]]
 
+===PhantomJs===
+
+[http://phantomjs.org/ PhantomJs Website]
+
+Using phantomjs you can make a png, pdf, jpeg or gif file from a Url that displays an SVG file.
+
+<pre>
+cd /Users/clemensl/phantomjs/phantomjs-1.7.0-macosx/bin
+./phantomjs ../examples/rasterize.js http://ariya.github.com/svg/tiger.svg tiger.png
+</pre>
+
+This creates a png file tiger.png
 ==Glossary==
 [[Glossary]]
