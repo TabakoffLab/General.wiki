@@ -378,6 +378,8 @@ To understand what intersectBed does, you can type
 intersectBed
 </pre>
 
+You will see:
+
 <pre>
 
 Tool:    bedtools intersect (aka intersectBed)
@@ -453,6 +455,15 @@ Notes:
 	reported, as we are only testing for one or more overlaps.
 </pre>
 
+To know what the BED format is, go to [http://genome.ucsc.edu/FAQ/FAQformat.html#format1 UCSC Genome Browser FAQ]
+
+<pre>
+The first three required BED fields are:
+
+    chrom - The name of the chromosome (e.g. chr3, chrY, chr2_random) or scaffold (e.g. scaffold10671).
+    chromStart - The starting position of the feature in the chromosome or scaffold. The first base in a chromosome is numbered 0.
+    chromEnd - The ending position of the feature in the chromosome or scaffold. The chromEnd base is not included in the display of the feature. For example, the first 100 bases of a chromosome are defined as chromStart=0, chromEnd=100, and span the bases numbered 0-99. 
+</pre>
 ====Reformat original PGF file (read in pgf file.txt)====
 
 This is complete. Used a python script readInPGFfile.py modified from Laura Saba. 
