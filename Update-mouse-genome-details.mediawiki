@@ -225,6 +225,25 @@ For more information, go to [http://hgdownload.cse.ucsc.edu/downloads.html#mouse
 
 ====For 430 Array====
 
+Go to [http://www.affymetrix.com/estore/index.jsp Affymetrix Web Site]
+
+Browse to 
+
+*Products
+*Microarray Solutions
+*RNA Analysis Solutions
+*3' IVT Expression Analysis
+*GeneChip Mouse Genome 430 2.0 Array 
+
+Click on the Technical Documentation tab.
+
+Browse down to Sequence Files and click on  Mouse430_2 Probe Sequences, FASTA (9 MB 08/20/08) .
+
+Download the file 
+
+Mouse430_2.probe_fasta.zip
+
+
 ====For Exon Array====
 
 Go to [http://www.affymetrix.com/estore/index.jsp Affymetrix Web Site]
