@@ -1,43 +1,44 @@
-First a definition: the Hamming distance Hd between two sequences of equal length is the minimum number of base substitutions necessary to transform one sequence into the other. Given
-
-X = ABC
-
-Y = ABD
-
-Z = CBA
-
-we have Hd(X,Y) = 1 and Hd(X,Z) = Hd(Y,Z) = 2. 
-
-Our small RNA experiment has over 3.6 million reads with the 22-nucleotide sequence AAGCTGCCAGTTGAAGAACTGT, the sequence for the mature miRNA mir-22. Several other loci have read counts in the millions, and at least 50 loci have read counts over 100,000. Assume that the base-wise sequencing error rate is 1% (a number that has been previously reported as an error rate for this type of data [citation needed!]), that errors occur uniformly across the read, and that specific nucleotide substitutions are equally likely. There are 66 possible 1-error read sequences, so we can expect about (3.6E6/b(0,22,.01))*b(1,22,.01)/66 ~= 12,000 1-error reads of each type. Here b(a,b,p) is the binomial probability for exactly a out of b hits, with probability p. By the way, I think the true base error rate is considerably less than 0.01. 
-
-The image below shows reads that aligned to the genome uniquely but not perfectly - note that all but one mismatch in the second place. 
-
-[[https://raw.github.com/TabakoffLab/General/master/WikiImages/RNASeqImages/SpuriousReads.png]]
-
-In a lab meeting in July 2012, I argued that the reads in the above window are actually mis-sequenced reads that were expressed by the mir-26a gene. The point being that reads with sequencing errors can give rise to false positives for expressed loci and give misleading information about post-transcriptional modification. 
-
 ==How Many Aligned Reads?==
 
-I count 96,330,384 raw reads prior to alignment, and 90,074,675 reads that aligned to 1000 or fewer genomic locations. They aligned to 24,241,592 genomic locations (counting all the duplicates, of course). The perfect match reads map to a total of 18,372,244 locations. Here is a bit of the file of all aligned sequences, sorted, with chromosome and location, a vector of counts by sample (last entry is the total), the alignment score, strand, sequence, and the number of genomic locations to which the sequence aligned ''with the score in column 5''. 
+I count 96,330,384 raw reads prior to alignment, and 90,074,675 reads that aligned to 1000 or fewer genomic locations. They aligned to 24,241,592 genomic locations (counting all the duplicates, of course). The perfect match reads map to a total of 18,372,244 locations. Here is a bit of the file of all aligned sequences, sorted, with chromosome and location, a vector of counts by sample (last entry is the total), the alignment score, strand, sequence, and the number of genomic locations to which the sequence aligned ''with the score in column 5''. Given this:
 
-```bash
-head All_Aligned.sorted.BestScores.bed                                                              
-chr1    1462    1480    :0:0:0:0:1:0:1  0       -       TTTGACAGGAGGAATTCT      160
-chr1    1522    1538    :0:0:0:0:1:0:1  0       -       CAGTCTCTGAATGGAC        27
-chr1    1675    1695    :0:0:0:0:1:0:1  0       -       CAATGGTTGGCTGCAAACAT    86
-chr1    1684    1701    :0:0:0:0:1:0:1  0       -       TCAGTTCAATGGTTGGC       1000
+```bash                                                             
+chr1    119686  119702  :1:5:0:2:7:5:20 0       +       AAAAAAAAAAAAAAAA        1000
+chr1    120540  120556  :0:0:0:0:1:0:1  0       +       ATCAAGTGACCATAGC        193
+chr1    120783  120801  :0:0:0:0:1:0:1  0       +       AACGAACCCAGGGCCTTG      218
+chr1    120804  120825  :0:0:0:0:3:0:3  0       +       TTCCTAGGCAAGCGCTCTACC   1000
+chr1    120805  120831  :0:0:0:0:0:1:1  0       -       CTCAGTGGTAGAGCGCTTGCCTAGGA      1000
+chr1    120810  120829  :25:12:0:1:18:56:112    0       -       CAGTGGTAGAGCGCTTGCC     1000
 ```
+
+Here are some problems we need to address:
+
+# one Many features are represented by one or only a few reads.
+
+# two Some features have only reads from one sample. 
+
+# three Some features are represented only by multiple reads and multiple read sequences, none of which map uniquely to the genome.  
+
+Number 1 is easy to fix, just choose an RPKM/FPKM cutoff, or a number of reads cutoff. I decided that we need at least 10 reads for any one sequence in order to keep it. Number 2 is easy also; I chose 0.4 as a cutoff for the contribution of any one sample to a feature. Number 3 on the list is more difficult. See the first line of the file sample directly above. The feature represents some kind of expressed sequence and as such, it is interesting. 
 
 I did this:
 
 ```bash
-awk '{print $1"\t"$2"\t"$3"\t"$4"|"$5"|"$6"|"$7"|"$8"\t"0"\t"$6}' All_Aligned.sorted.BestScores.bed > All_Aligned_crammed.bed
+awk '{accept="T"; split($4,a,":"); for (i=2; i<=7; i++) {if (a[i] >= .5*a[8]) {accept="F"; break;}} if ((a[8]>=10)&&($5==0)&&(accept=="T")) print $1"\t"$2"\t"$3"\t"$4"|"$5"|"$6"|"$7"|"$8"\t"$8"\t"$6}' All_Aligned.sorted.BestScores.bed > Filtered_Perfect.bed
 ```
+ 
+which yields a file that looks like this:
+
+```bash
+chr1    13564559        13564585        :5:5:0:5:6:4:25|0|+|CACGATCCTTCTGACCTTTTGGGTTT|8        8       +
+chr1    15004878        15004894        :90:89:0:65:110:125:479|0|-|ATTACTCTGGAAACCA|6  6       -
+chr1    15827058        15827074        :7:2:0:4:10:12:35|0|-|TTCAAGTAATCGAGGA|2        2       -
+
 
 This allows us to use mergeBed in the bedtools package to concatenate overlapping reads and retain their information, via
 
 ```bash
-mergeBed -s -nms -i All_Aligned_crammed.bed > All_Aligned_crammed.win
+mergeBed -s -nms -i Filtered_Reads.bed > Filtered_Reads_crammed.win
 ```
 
 which gives us this kind of thing:
@@ -75,7 +76,7 @@ for (i in a) {
 } 
 printf $1"\t"$2"\t"$3"\t"; 
 for (k=2; k<length(counts); k++) {
-  if (counts[k]>=.4*counts[8]) skewInd="X"; 
+  if (counts[k]>=.5*counts[8]) skewInd="X"; 
   printf counts[k]":";
 } 
 printf "\t"skewInd"\t"; 
@@ -91,29 +92,20 @@ for (i in qual)
 printf "\t"; 
 for (i in seqs) 
   printf seqs[i]"|"; 
-printf "\n"
-}' All_Aligned_crammed.win > All_Aligned_recrammed.win
+printf $5"\n"
+}' Filtered_Perfect_crammed.win > Filtered_Perfect_recrammed.win
 ```
 
 The results look like this:
 
 ```bash
-chr1    32137   32209   13:10:0:4:19:21:        N       67      13|1|11|4|2|27|1|1|4|2|1|       182|684|339|1000|1000|1000|633|1000|177|181|203| 0|0|0|0|0|0|0|0|0|0|-5| AGGAGTTGGGGATTTAGCTC|AGTTGGGGATTTAGCTCAGT|AGTTGGGGATTTAGCTCAGTGGTAGAGCGCTTGCCT|GTTGGGGATTTAGCTCAGT|GTTGGGGATTTAGCTCAGTGGTAGAGC|GGGGATTTAGCTCAGTGGTAGAGCGCTTGCC|GTGGTAGAGCGCTTGCCTAGCAAACG|CAAGGCCCTGGGTTCGGTCCCCAGC|AGGAGTTGGGGATTTAGCTCAG|AGGAGTTGGGGATTTAGCTCA|AGGAGTTGGGGATTTAGCTCT|
-chr1    32484   32504   1:0:0:0:0:0:    X       1       1|      270|    0|      GGCATCCGGCAGAACGCACC|
-chr1    32576   32592   0:0:0:0:1:0:    X       1       1|      199|    0|      TCTGGCATAATTGGCA|
-chr1    32793   32860   0:0:0:0:11:0:   X       11      2|1|1|1|1|2|1|1|1|      7|131|132|152|226|226|5|6|6|    0|0|0|0|0|0|0|0|0|       TGCCATCGTCAGCACC|TTCGGAGATCCCTTGGCGAC|TCGGAGATCCCTTGGCGACA|TTGGCGACAAGGAGGATTCAGAACT|AAGGAGGATTCAGAACTGC|AGGAGGATTCAGAACTGC|CGGGAAAGACCTTGCCATCGTCAGCACC|TTGCCATCGTCAGCACC|TTGCCATCGTCAGCACCT|
+chr1    3640790 3640806 5:4:0:5:1:3:    N       18      18|     1|      0|      GATAGGCGGGAGCCCA|
+chr1    3684478 3684501 27:20:0:8:12:21:        N       88      78|10|  10|10|  0|0|    CGGCGTCCGTGCGCCGACGCGAC|GGCGTCCGTGCGCCGACGCGAC|
+chr1    3777851 3777874 27:20:0:8:12:21:        N       88      78|10|  10|10|  0|0|    CGGCGTCCGTGCGCCGACGCGAC|GGCGTCCGTGCGCCGACGCGAC|
+chr1    9038309 9038325 9:2:0:2:6:5:    N       24      24|     4|      0|      AGAAAGCATCTGGCCT|
 ```
 
-That gave us 8,950,234 genomic locations. Here are some problems we need to address:
-
-* one Many features are represented by one or only a few reads.
-
-* two Some features have only reads from one sample. 
-
-* three Some features are represented only by multiple reads and multiple read sequences, none of which map uniquely to the genome.  
-
-Number 1 is easy to fix, just choose an RPKM/FPKM cutoff. Number 2 is easy also; I chose 0.4 as a cutoff for the contribution of any one sample to a feature, so if column 5 is an 'X', we will remove it. Number 3 on the list is more difficult. See the first line of the file sample directly above. The feature represents some kind of expressed sequence and as such, it is interesting. 
-
+That gave us 6,596 genomic locations. 
 The first filter will be the sample bias one: keep
 
 ==A Plan==
@@ -149,6 +141,36 @@ I wrote a script to find the Hamming distance between sequences of the same leng
 ```bash
 awk '{s=0; getline seq; split($0,a,">"); for (i=2; i<=length(a); i++) {split(a[i],b,":"); s=s+b[3];} print seq"\t"s}' All_Samples.concat.fa | sort -k1d,1 > All_Sequences_With_Counts.txt &
 ```
+
+I did this:
+
+```bash
+intersectBed -f .501 -a Filtered_Perfect_recrammed.win -b ../ncRNARef/NonRatRefSeqNCRNA.win | coverageBed -a ../ncRNARef/NonRatRefSeqNCRNA.win -b stdin > FP_NonRatRefSeq.cov
+[flinks@phenogen spuriousFeatures]$ intersectBed -f .501 -a Filtered_Perfect_recrammed.win -b ../ncRNARef/RepeatMaskNCRNA.win | coverageBed -a ../ncRNARef/RepeatMaskNCRNA.win -b stdin > FP_RepeatMask.cov
+[flinks@phenogen spuriousFeatures]$ intersectBed -f .501 -a Filtered_Perfect_recrammed.win -b ../ncRNARef/AlignedSequencesNCRNA_stranded.win | coverageBed -a ../ncRNARef/AlignedSequencesNCRNA_stranded.win -b stdin > FP_AlignedNCRNA.cov
+```
+
+
+
+
+
+First a definition: the Hamming distance Hd between two sequences of equal length is the minimum number of base substitutions necessary to transform one sequence into the other. Given
+
+X = ABC
+
+Y = ABD
+
+Z = CBA
+
+we have Hd(X,Y) = 1 and Hd(X,Z) = Hd(Y,Z) = 2. 
+
+Our small RNA experiment has over 3.6 million reads with the 22-nucleotide sequence AAGCTGCCAGTTGAAGAACTGT, the sequence for the mature miRNA mir-22. Several other loci have read counts in the millions, and at least 50 loci have read counts over 100,000. Assume that the base-wise sequencing error rate is 1% (a number that has been previously reported as an error rate for this type of data [citation needed!]), that errors occur uniformly across the read, and that specific nucleotide substitutions are equally likely. There are 66 possible 1-error read sequences, so we can expect about (3.6E6/b(0,22,.01))*b(1,22,.01)/66 ~= 12,000 1-error reads of each type. Here b(a,b,p) is the binomial probability for exactly a out of b hits, with probability p. By the way, I think the true base error rate is considerably less than 0.01. 
+
+The image below shows reads that aligned to the genome uniquely but not perfectly - note that all but one mismatch in the second place. 
+
+[[https://raw.github.com/TabakoffLab/General/master/WikiImages/RNASeqImages/SpuriousReads.png]]
+
+In a lab meeting in July 2012, I argued that the reads in the above window are actually mis-sequenced reads that were expressed by the mir-26a gene. The point being that reads with sequencing errors can give rise to false positives for expressed loci and give misleading information about post-transcriptional modification. 
 
 
 
