@@ -467,7 +467,13 @@ The first three required BED fields are:
     chromEnd - The ending position of the feature in the chromosome or scaffold. The chromEnd base is not included in the display of the feature. For example, the first 100 bases of a chromosome are defined as chromStart=0, chromEnd=100, and span the bases numbered 0-99. 
 </pre>
 
+In a file called runIntersectBed.sh I ran intersectBed and then I ran it again with the a file and b file reversed.  I checked that the results were consistent by using grep to count, for example:
 
+<pre>
+grep -P '\t28$' jaxSnpsInProbesReverse.txt >junk.txt
+</pre>
+
+There were a total of 5127 overlaps.  To arrive at this, sum up the counts.
 
 ====Reformat original PGF file (read in pgf file.txt)====
 
