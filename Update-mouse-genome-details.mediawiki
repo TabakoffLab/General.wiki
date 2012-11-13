@@ -223,7 +223,7 @@ For more information, go to [http://hgdownload.cse.ucsc.edu/downloads.html#mouse
 
 ===Download probe sequence information from Affymetrix===
 
-====For 430 Array====
+====For 430 Array Version 2====
 
 Go to [http://www.affymetrix.com/estore/index.jsp Affymetrix Web Site]
 
