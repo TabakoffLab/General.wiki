@@ -88,6 +88,34 @@ Time to complete Chr  X  data:  72.065
 476784 total markers so far! 
 </pre>
 
+This is a strain list from Laura Saba:
+
+<pre>
+X129S1.SvImJ
+A.J
+AKR.J
+BTBR.T....tf.J
+BALB.cByJ
+BALB.cJ
+C3H.HeJ
+C57BL.6J
+C58.J
+CAST.EiJ
+CBA.J
+DBA.2J
+FVB.NJ
+KK.HLJ
+MOLF.EiJ
+NOD.LtJ
+NZW.LacJ
+PWD.Ph
+SJL.J
+</pre>
+
+For Jax, we want to keep any SNP that is not the same for all strains on the above list.
+
+
+
 ====Sanger====
 
 Download from [ftp://ftp-mouse.sanger.ac.uk/current_snps/ Mouse Genome Project]
