@@ -458,12 +458,17 @@ Notes:
 To know what the BED format is, go to [http://genome.ucsc.edu/FAQ/FAQformat.html#format1 UCSC Genome Browser FAQ]
 
 <pre>
+BED lines have three required fields and nine additional optional fields.
+...
 The first three required BED fields are:
 
     chrom - The name of the chromosome (e.g. chr3, chrY, chr2_random) or scaffold (e.g. scaffold10671).
     chromStart - The starting position of the feature in the chromosome or scaffold. The first base in a chromosome is numbered 0.
     chromEnd - The ending position of the feature in the chromosome or scaffold. The chromEnd base is not included in the display of the feature. For example, the first 100 bases of a chromosome are defined as chromStart=0, chromEnd=100, and span the bases numbered 0-99. 
 </pre>
+
+
+
 ====Reformat original PGF file (read in pgf file.txt)====
 
 This is complete. Used a python script readInPGFfile.py modified from Laura Saba. 
