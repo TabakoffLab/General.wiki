@@ -114,7 +114,7 @@ SJL.J
 
 For Jax, we want to keep any SNP that is not the same for all strains on the above list.
 
-
+I wrote a perl script evaluateJax.pl that keeps any SNP for which not all strains are the same.  The output is called multiComparison.txt
 
 ====Sanger====
 
