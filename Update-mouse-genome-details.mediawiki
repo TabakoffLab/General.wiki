@@ -473,7 +473,7 @@ In a file called runIntersectBed.sh I ran intersectBed and then I ran it again w
 grep -P '\t28$' jaxSnpsInProbesReverse.txt >junk.txt
 </pre>
 
-There were a total of 5127 overlaps.  To arrive at this, sum up the counts.
+There were a total of 5127 overlaps.  To arrive at this, sum up the counts.  There were 5010 non-zero counts in the file jaxSnpsInProbes.txt, 4893 ones and 117 twos.
 
 ====Reformat original PGF file (read in pgf file.txt)====
 
