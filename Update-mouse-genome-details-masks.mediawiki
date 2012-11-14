@@ -1,1 +1,147 @@
 [[Update mouse genome details|Go back to update mouse genome details page]]
+
+====Identify probes that hit the genome once and only once (findPerfectMatches.R)====
+
+There are two parts to the findPerfectMatches.R script.  The first part finds perfectly matched alignments.  The second part merges SNP data from several sources.
+
+The first part is complete.  Laura Saba says for mouse we will not merge SNPs from different sources.  Instead, we will mask 2 times, once for Jax and once for Sanger
+
+====Use BEDtools to find overlap between SNPs and probes (intersectSNPsAndPerfectMatchedProbes.txt)====
+
+For this step, download BEDtools from this website: [http://code.google.com/p/bedtools/downloads/list Download BEDtools]
+
+
+
+Run something like the following from the command line:
+
+<pre>
+intersectBed -a perfectMatches.txt -b combinedSNPs.BED -c >snpsInProbes.txt
+</pre>
+
+To understand what intersectBed does, you can type 
+
+<pre>
+intersectBed
+</pre>
+
+You will see:
+
+<pre>
+
+Tool:    bedtools intersect (aka intersectBed)
+Version: v2.16.2
+Summary: Report overlaps between two feature files.
+
+Usage:   bedtools intersect [OPTIONS] -a <bed/gff/vcf> -b <bed/gff/vcf>
+
+Options: 
+	-abam	The A input file is in BAM format.  Output will be BAM as well.
+
+	-ubam	Write uncompressed BAM output. Default writes compressed BAM.
+
+	-bed	When using BAM input (-abam), write output as BED. The default
+		is to write output in BAM when using -abam.
+
+	-wa	Write the original entry in A for each overlap.
+
+	-wb	Write the original entry in B for each overlap.
+		- Useful for knowing _what_ A overlaps. Restricted by -f and -r.
+
+	-loj	Perform a "left outer join". That is, for each feature in A
+		report each overlap with B.  If no overlaps are found, 
+		report a NULL feature for B.
+
+	-wo	Write the original A and B entries plus the number of base
+		pairs of overlap between the two features.
+		- Overlaps restricted by -f and -r.
+		  Only A features with overlap are reported.
+
+	-wao	Write the original A and B entries plus the number of base
+		pairs of overlap between the two features.
+		- Overlapping features restricted by -f and -r.
+		  However, A features w/o overlap are also reported
+		  with a NULL B feature and overlap = 0.
+
+	-u	Write the original A entry _once_ if _any_ overlaps found in B.
+		- In other words, just report the fact >=1 hit was found.
+		- Overlaps restricted by -f and -r.
+
+	-c	For each entry in A, report the number of overlaps with B.
+		- Reports 0 for A entries that have no overlap with B.
+		- Overlaps restricted by -f and -r.
+
+	-v	Only report those entries in A that have _no overlaps_ with B.
+		- Similar to "grep -v" (an homage).
+
+	-f	Minimum overlap required as a fraction of A.
+		- Default is 1E-9 (i.e., 1bp).
+		- FLOAT (e.g. 0.50)
+
+	-r	Require that the fraction overlap be reciprocal for A and B.
+		- In other words, if -f is 0.90 and -r is used, this requires
+		  that B overlap 90% of A and A _also_ overlaps 90% of B.
+
+	-s	Require same strandedness.  That is, only report hits in B
+		that overlap A on the _same_ strand.
+		- By default, overlaps are reported without respect to strand.
+
+	-S	Require different strandedness.  That is, only report hits in B
+		that overlap A on the _opposite_ strand.
+		- By default, overlaps are reported without respect to strand.
+
+	-split	Treat "split" BAM or BED12 entries as distinct BED intervals.
+
+	-sorted	Use the "chromsweep" algorithm for sorted (-k1,1 -k2,2n) input
+
+	-header	Print the header from the A file prior to results.
+
+Notes: 
+	(1) When a BAM file is used for the A file, the alignment is retained if overlaps exist,
+	and exlcuded if an overlap cannot be found.  If multiple overlaps exist, they are not
+	reported, as we are only testing for one or more overlaps.
+</pre>
+
+To know what the BED format is, go to [http://genome.ucsc.edu/FAQ/FAQformat.html#format1 UCSC Genome Browser FAQ]
+
+<pre>
+BED lines have three required fields and nine additional optional fields.
+...
+The first three required BED fields are:
+
+    chrom - The name of the chromosome (e.g. chr3, chrY, chr2_random) or scaffold (e.g. scaffold10671).
+    chromStart - The starting position of the feature in the chromosome or scaffold. The first base in a chromosome is numbered 0.
+    chromEnd - The ending position of the feature in the chromosome or scaffold. The chromEnd base is not included in the display of the feature. For example, the first 100 bases of a chromosome are defined as chromStart=0, chromEnd=100, and span the bases numbered 0-99. 
+</pre>
+
+In a file called runIntersectBed.sh I ran intersectBed and then I ran it again with the a file and b file reversed.  I checked that the results were consistent by using grep to count, for example:
+
+<pre>
+grep -P '\t28$' jaxSnpsInProbesReverse.txt >junk.txt
+</pre>
+
+For Jax, there were 469,911 Snps in multiComparison.txt.  There were a total of 5127 overlaps.  To arrive at this, sum up the counts.  There were 5010 non-zero counts in the file jaxSnpsInProbes.txt, 4893 ones and 117 twos.  There are 4,711,847 entries in perfectMatches.txt (and the same number in jaxSnpsInProbes.txt)
+
+For Sanger, there were 4,465,036 Snps in sangerSnps.txt.  in sangerSnpsinProbes.txt, all but 187,715 have count 0.
+
+{|
+| align="center" style="background:#f0f0f0;"|''''''
+| align="center" style="background:#f0f0f0;"|'''Lines in snps in probes file'''
+| align="center" style="background:#f0f0f0;"|'''non-zero counts'''
+|-
+| Sanger || 4,711,847 || 5,010
+|-
+| Jax || 4,711,847 || 187,715
+|}
+
+
+====Reformat original PGF file (read in pgf file.txt)====
+
+This is complete. Used a python script readInPGFfile.py modified from Laura Saba. 
+
+====Eliminate probes from temporary PGF file (Eliminate.Probes.R)====
+
+====Create new PS files (maskPS.R)====
+
+====Create new MPS files (maskMPS.R, updatingFullTransFile.R, and creating new *.mps file.txt)====
+
+====Reformat new PGF file (creating new PGF file.txt)>>====
