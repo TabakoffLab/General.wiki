@@ -140,6 +140,38 @@ This is complete. Used a python script readInPGFfile.py modified from Laura Saba
 
 ====Eliminate probes from temporary PGF file (Eliminate.Probes.R)====
 
+The following table shows counts for the Sanger and Jax masks
+
+
+
+{|
+| align="center" style="background:#f0f0f0;"|''''''
+| align="center" style="background:#f0f0f0;"|'''Jax'''
+| align="center" style="background:#f0f0f0;"|'''Sanger'''
+|-
+| probes in pgf file || 4,779,547 || 4,779,547
+|-
+| probes that uniquely hit the genome || 4,711,391 || 4,711,391
+|-
+| probes that did not hit the genome or hit multiple places in genome || 258,734 || 258,734
+|-
+| probes that uniquely hit the genome and contain a SNP that differs on relevant strains || 5,010 || 187,715
+|-
+| probes to be removed || 263,744 || 446,449
+|-
+| "main" probes to be removed || 221,788 || 403,237
+|-
+| new pgf file less removed probes || 4,557,759 || 4,376,875
+|-
+| probesets with fewer than 3 probes || 74,576 || 109,450
+|-
+| new pgf file less removed probes || 4,445,386 || 4,205,170
+|-
+| Loss of probeset IDs in new pgf || 124,137 || 172,601
+|-
+| 
+|}
+
 ====Create new PS files (maskPS.R)====
 
 ====Create new MPS files (maskMPS.R, updatingFullTransFile.R, and creating new *.mps file.txt)====
