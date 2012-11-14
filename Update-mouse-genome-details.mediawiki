@@ -4,13 +4,17 @@
 
 ===SNPS===
 
-[[Update mouse genome details SNPS]]
+[[Update mouse genome details SNPS | go to Update mouse genome details: SNPS wiki page]]
 
 ===Align probes to new genome===
 
-[[Update mouse genome details Alignment]]
+[[Update mouse genome details Alignment| go to Update mouse genome details: Alignment page]]
 
 ===Update masks===
+
+[[Update mouse genome details Masks| go to Update mouse genome details: Masks page]]
+
+
 ====Identify probes that hit the genome once and only once (findPerfectMatches.R)====
 
 There are two parts to the findPerfectMatches.R script.  The first part finds perfectly matched alignments.  The second part merges SNP data from several sources.
