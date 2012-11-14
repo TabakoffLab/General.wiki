@@ -3,7 +3,7 @@
 ==More Detail==
 
 ===SNPS===
-
+[[Update mouse genome details SNPS]]
 Jax and Sanger will make two separate masks.  Wellcome Trust will be used for PhenoGen and eQTL, not for masking.
 
 ====Jax====
