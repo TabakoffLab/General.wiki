@@ -1,8 +1,8 @@
-[[Update Mouse Genome Details]]
 
 
+[[Update mouse genome Details|Go back to update mouse genome details page]]
 
-===Download sequence information from UCSC===
+==Download sequence information from UCSC==
 
 To get sequence information from UCSC: 
 
@@ -14,9 +14,9 @@ On phenogen, type:
 
 For more information, go to [http://hgdownload.cse.ucsc.edu/downloads.html#mouse|Ucsc Mouse Genome]
 
-===Download probe sequence information from Affymetrix===
+==Download probe sequence information from Affymetrix==
 
-====For 430 Array Version 2====
+===For 430 Array Version 2===
 
 Go to [http://www.affymetrix.com/estore/index.jsp Affymetrix Web Site]
 
@@ -37,7 +37,7 @@ Download the file
 Mouse430_2.probe_fasta.zip
 
 
-====For Exon Array====
+===For Exon Array===
 
 Go to [http://www.affymetrix.com/estore/index.jsp Affymetrix Web Site]
 
@@ -65,11 +65,11 @@ Be sure that you download the file for probes and not for probesets, because
 You want to be able to eliminate individual probes and not entire probesets if it isn’t necessary.  (Laura Saba)
 </blockquote>
 
-===Download and install BLAT===
+==Download and install BLAT==
 
 [http://genome.ucsc.edu/FAQ/FAQblat.html More information about BLAT]
 
-====The hard way: Download Blat Source Files====
+===The hard way: Download Blat Source Files===
 
 [http://users.soe.ucsc.edu/~kent/src/ Link to download BLAT Source Files]
 
@@ -97,14 +97,14 @@ Here is the directory I created:
 
 Next run the make file.  This produces many errors, one after the other.  When I fix one of these errors, the next one pops up.  I'm guessing there is an easier way.
 
-====The easy way: Download Blat Executables====
+===The easy way: Download Blat Executables===
 
 [http://hgdownload.cse.ucsc.edu/admin/exe/ Download Link for Blat executables]
 
 For the phenogen server, click on Linux.x86_64.  Then click on blat.  Click on blat again and save the file.
 
 
-===Align probes to new genome===
+==Align probes to new genome==
 
 Run BLAT chromosome by chromosome.  I have a file called runBLAT.sh which runs them all.  This file is in the directory /data/clemensl/mm10/BLAT
 
