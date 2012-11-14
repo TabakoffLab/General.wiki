@@ -168,8 +168,6 @@ The following table shows counts for the Sanger and Jax masks
 | new pgf file less removed probes || 4,445,386 || 4,205,170
 |-
 | Loss of probeset IDs in new pgf || 124,137 || 172,601
-|-
-| 
 |}
 
 ====Create new PS files (maskPS.R)====
