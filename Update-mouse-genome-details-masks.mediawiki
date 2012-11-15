@@ -172,6 +172,28 @@ The following table shows counts for the Sanger and Jax masks
 
 ====Create new PS files (maskPS.R)====
 
+The following table shows counts for Jax and Sanger Masks
+
+{|
+| align="center" style="background:#f0f0f0;"|''''''
+| align="center" style="background:#f0f0f0;"|'''Jax'''
+| align="center" style="background:#f0f0f0;"|'''Sanger'''
+|-
+| core probesets || 229,581 || 229,581
+|-
+| core probesets removed || 16,265 || 25,410
+|-
+| extended probesets || 631,748 || 631,748
+|-
+| extended probesets removed || 46,011 || 70,361
+|-
+| full probesets || 1,195,555 || 1,195,555
+|-
+| full probesets removed || 102,422 || 149,997
+|-
+| all probesets || 1,132,706 || 1,084,242
+|}
+
 ====Create new MPS files (maskMPS.R, updatingFullTransFile.R, and creating new *.mps file.txt)====
 
 ====Reformat new PGF file (creating new PGF file.txt)>>====
