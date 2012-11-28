@@ -1,2 +1,111 @@
 [[Exon Arrays]]
 
+==Affymetrix Files==
+
+Most of this information comes from readme files.
+
+
+===Probe Group File (PGF) Format===
+
+<pre>
+PGF (Probe Group File Format): This file is a tab separated text file which has
+information about how probes are arranged into probe sets. Lines starting with
+a '#%' indicate a command tag. These lines must appear at the top of the file.
+They are followed by a 'key=value' syntax and are used to embed header
+information into the PGF file. Lines that start with a '##' are comments. These
+lines are ignored by the PGF parser. Comments can be used by the user to embed
+textual information or to comment out data that they don't want to be used.
+What makes a PGF file different from a more typical tab separated text file is
+that there is a nested structure to it. Specifically, the leading whitespace
+for the data lines is significant as it indicates parent/child relationships.
+For instance a line describing a probe set has no leading white space. A line
+describing an atom (ie probe pair for expression) has a single tab leading
+whitespace and a line describing a probe has two leading tabs. The atoms for a
+given probe set are listed following the probe set line and the probes for an
+atom are listed following the atom line. Special command tags are used to
+describe the content in the data lines. The '#%header0=' command tag lists the
+column names for the probe set lines. The '#%header1=' command tag lists the
+column names for the atom lines. The '#%header2=' command tag lists the column
+names for the probe lines. The specific columns in a pgf file can vary. Unlike
+CDF files, the probe set, atom, and probe are all associated with a unique ID;
+also, there is no x/y coordinate information for where the probes are on the
+chip. (That information is in the CLF file.) Here are the columns and their
+descriptions for the contents of the MoEx-1_0-st-v1 PGF file:
+
+   - probeset_id: the probe set identifier. unique over the chip, but not
+                  necessarily unique over all chip designs.
+   - type: the type(s) or class(s) that a probeset, atom, and/or probe
+           belongs to. See below for more details.
+   - atom_id: the atom identifier. unique over the chip, but
+              not necessarily unique over all chip designs.
+   - probe_id: the probe identifier. unique over the chip, but
+               not necessarily unique over all chip designs.
+   - gc_count: the number of G/C bases in the probe
+   - probe_length: the length of the probe
+   - interrogation_position: the position of the mismatch base (even though
+		most of the probesets on this chip design lack a mismatch
+		probe, the center base, 13th, is still listed as the
+		interrogation position)
+   - probe_sequence: the sequence of the probe
+
+Some of the header tags you may encounter in the PGF file:
+
+   - #%pgf_version: PGF file format version 
+   - #%chip_type: The chip type expected in the CEL files. Multiple
+		chip_type lines may be listed when there are multiple
+		GCOS library files for a given chip design
+   - #%lib_set_name: The name of the library file set. Generally
+		there will be one lib_set_name per chip design.
+   - #%lib_set_version: The version of the content for the 
+		lib_set_name.
+   - #%create_date: The date that the PGF file was created
+   - #%header0: Probeset header
+   - #%header1: Atom header
+   - #%header2: Probe header
+
+When present, the clf_lib_set_name and clf_lib_set_version tags indicate
+which CLF file is referenced by the PGF file. When absent, it is assumed
+that the CLF file has the same lib_set_name and lib_set_version as the
+PGF file.
+
+Probeset types as reported in the PGF file:
+
+  What type of target does the probeset interrogate (a
+  single probeset may be associated with more than one):
+    - main: probeset is part of the main design
+    - control->affx: probeset is a standard AFFX control
+    - control->chip: probeset is a chip control
+    - control->bgp->antigenomic: probeset contains background
+	probes (antigenomic background probes)
+    - control->bgp->genomic: probeset contains background
+	probes (genomic background probes)
+    - normgene->exon: probeset is from an exonic region
+	of a normalization control gene
+    - normgene->intron: probeset is from an intronic region
+	of a normalization control gene
+    - rescue->FLmRNA->unmapped: probeset consists of probes
+	tiled across an mRNA transcript which either
+	didn't align to the genome, or aligned poorly
+
+Probe (not probeset) types as reported in the PGF file:
+
+  What type of sample target is interrogated by the probeset:
+    - at: antisense target probe
+    - st: sense target probe
+
+  Perfect match or mismatch probe:
+    - pm: perfect match probe
+    - mm: mismatch probe
+
+  Internal Control Probe Types:
+    - blank
+    - generic
+    - jumbo-checkerboard
+    - thermo 
+    - trigrid 
+
+The Affx::WTA::ParsePGF perl module should be used to interface with the PGF
+files. This module is in the process of being rewritten in C++ and will 
+probably be added to the File Parser SDK sometime in the future.
+</pre>
+
