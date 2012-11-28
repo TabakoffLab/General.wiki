@@ -13,4 +13,8 @@ We used 2 types of exon arrays, one for mice, the other for rats.  Both arrays e
 *'''LXS Whole Brain''': LXS Mouse Brain dataset (60 RI strains, plus the 2 parentals)
 
 ====Projects====
-#'''HXB/BXH Brain''': Project modeled after paper: Tabakoff et. al., 2009.  In the paper looking at genes with eQTLs (from CodeLink data) that overlapped with bQTLs from 2 bottle ethanol consumption was performed on panel of HXB/BXH rats.  Now we want to do the same with the updated rat genome (rn5) and these exon arrays.  Also there is a thorough examination of bQTL regions using RNAseq data.  Boris presented on project 10/22/2012 and paper should be in the works asap.      
+#'''HXB/BXH Brain''': Project modeled after paper: Tabakoff et. al., 2009.  In the paper looking at genes with eQTLs (from CodeLink data) that overlapped with bQTLs from 2 bottle ethanol consumption was performed on panel of HXB/BXH rats.  Now we want to do the same with the updated rat genome (rn5) and these exon arrays.  Also there is a thorough examination of bQTL regions using RNAseq data.  Boris presented on project 10/22/2012 and paper should be in the works asap. 
+
+====Data Formats====   
+
+[[Exon Array Data Formats]]
