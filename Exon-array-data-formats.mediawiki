@@ -127,3 +127,280 @@ files. This module is in the process of being rewritten in C++ and will
 probably be added to the File Parser SDK sometime in the future.
 </pre>
 
+===Sequence files===
+
+<pre>
+README for Affymetrix Mouse Exon Array Sequence files.
+
+Copyright 2005-2008, Affymetrix Inc.
+All Rights Reserved
+
+The content of Affymetrix array sequence files is covered by the
+terms of use or license located at http://www.affymetrix.com/site/terms.affx
+
+Array name:      Mouse Exon 1.0 ST
+Array/chip type: MoEx-1_0-st-v1
+Part Numbers:    900831, 900819
+Organism:        Mus musculus
+
+This README provides a guide to the contents of the array sequence
+files for the Affymetrix Mouse Exon Array. 
+
+Mouse Exon Array support materials web site:
+http://www.affymetrix.com/support/technical/byproduct.affx?product=moexon-st
+
+
+Contents
+--------
+
+I. Probe Sequence Files
+   A. Probe fasta file
+      1. Description line attributes
+      2. Example entry
+   B. Probe tabular file
+      1. Column header line
+      2. Example entry
+   C. Array design categories
+
+II. Probe Set Sequence File
+   A. Probe set fasta file
+      1. Description line attributes
+      2. Example entry
+
+III. Transcript Cluster Sequence File
+   A. Transcript cluster fasta file
+      1. Description line attributes
+      2. Example entry
+
+I. Probe Sequence Files
+-----------------------
+
+All probe sequences, in both fasta and tabular format, are provided in
+the orientation they exist on the array and in the 5'->3'
+direction. For a sense target (st) array such as the gene and exon
+arrays, this corresponds to the reverse complement of the orientation
+of the target mRNA sequence.
+
+The probe sequence files include control probes in addition to
+all probes from the main design.
+
+I.A. Probe fasta file
+
+   The probe fasta file contains all probe sequences from the array in
+   fasta format. The identifier is composed of 'probe' followed by the
+   array type followed by the probe id followed by the x and y
+   position of the probe on the array, with each of these items
+   separate by a colon ':' character. The identifier is termined by a
+   semicolon ';'.
+
+   I.A.1. Description line attributes
+
+   Additional attributes for each probe are included in the
+   description line in tag=value pairs. The following tags are
+   provided: 
+
+      Attribute                Description
+    -------------          ------------------------------------------
+      TranscriptClusterID   Transcript cluster identifier (integer)
+      Assembly              Genome assembly version from array design time
+      Seqname               Sequence name for genomic location of probe 
+      Start                 Starting coordinate of probe genomic location (1-based)
+      Stop                  Ending coordinate of probe genomic location (1-based)
+      Strand                Sequence strand of probe genomic location (+ or -)
+      Sense/Antisense       Strandedness of the target which the probe detects
+      category              Array design category of the probe (described below)
+
+     * Note: The sense/antisense field is the only one that is not
+       tag=value, but is either the string 'Sense' or 'Antisense'. 
+
+   I.A.2. Example entry
+
+   Shown is an example fasta formatted probe sequence entry from the
+   human exon array. 
+
+>probe:HuEx-1_0-st-v2:494998;917:193; ProbeSetID=2315101; Assembly=build-34/hg16; Seqname=chr1; Start=1788; Stop=1812; Strand=+; Sense; category=main
+CACGGGAAGTCTGGGCTAAGAGACA
+
+
+I.B. Probe tabular file
+
+   The probe tabular data file contains all probe sequences from the
+   array in tab-delimited format. Column headers are indicated in the
+   first line.
+
+   I.B.1. Column header line
+
+      Column Name                        Description
+    -----------------       ------------------------------------------
+      Probe ID               Probe identifier (integer)
+      Probe Set ID           Probe set identifier (integer)
+      probe x                X coordinate for probe location on array
+      probe y                Y coordinate for probe location on array
+      assembly               Genome assembly version from array design time
+      seqname                Sequence name for genomic location of probe 
+      start                  Starting coordinate of probe genomic location (1-based)
+      stop                   Ending coordinate of probe genomic location (1-based)
+      strand                 Sequence strand of probe genomic location (+ or -)
+      probe sequence         Probe sequence
+      target strandedness    Strandedness of the target which the probe detects
+      category               Array design category of the probe (described below)
+
+
+   I.B.2. Example entry
+
+   Shown is an example column header line and data line from the human
+   exon array. 
+
+Probe ID	Probe Set ID	probe x	probe y	assembly	seqname	start	stop	strand	probe sequence	target strandedness	category
+494998	2315101	917	193	build-34/hg16	chr1	1788	1812	+	CACGGGAAGTCTGGGCTAAGAGACA	Sense	main
+
+
+I.C. Array design categories
+
+    Both the probe fasta and tab files contain an indication of the
+    array design category of each probe. Here is a description of the
+    different types of categories.
+
+              Category                   Description
+       ------------------------    --------------------------------------
+        main                       part of the main design 
+        control->affx              a standard AFFX control
+        control->chip              a chip control
+        control->bgp->antigenomic  antigenomic background probes
+        control->bgp->genomic      genomic background probes 
+        normgene->exon             from an exonic region of a
+                                   normalization control gene   
+        normgene->intron           from an intronic region of a
+                                   normalization control gene 
+        rescue->FLmRNA->unmapped   probes were tiled across an mRNA
+                                   transcript which either did not align
+                                   to the genome, or aligned poorly  
+
+
+II. Probe Set Sequence File
+-----------------------------
+
+Probe set sequences consist of the contiguous genomic sequence
+starting at the beginning of the first probe and ending at the end of
+the last probe in the set as they are aligned to the genome. They are
+provided in the orientation they exist in the mRNA in 5'->3'
+direction.
+
+Probe set sequences are extracted from the version of the
+genome that was used for array design. During NetAffx annotation, the
+array design may be lifted to a more current version of the genome
+assembly. There could be differences between the design-time and
+annotation-time versions of the probe set sequences. If you
+require sequence data based on a version of the genome different from
+the design-time assembly, contact Affymetrix support. The file
+containing the probe set sequences is tagged with the name of
+the genome assembly on which it is based.
+
+The probe set sequence file includes the exon and intron normalization
+control probe sets in addition to entries from the main design.
+Categories of probe sets are the same as for probes, described above
+in section I.C.
+
+II.A. Probe set fasta file
+
+   The probe set fasta sequence file contains probe set sequences from
+   the array in fasta format. The identifier is composed of 'probe_set'
+   followed by the array type followed by the probe set ID, with each
+   of these items separate by a colon ':' character. The identifier is
+   termined by a semicolon ';'.
+
+   II.A.1. Description line attributes
+
+   Additional attributes for each probe set are included in the
+   description line in tag=value pairs. The following tags are
+   provided:
+
+      Attribute                Description
+    -------------    ------------------------------------------
+      Assembly        Genome assembly version from array annotation time
+      Seqname         Sequence name for genomic location of probe set
+      Start           Starting coordinate of probe set genomic location (1-based)
+      Stop            Ending coordinate of probe set genomic location (1-based)
+      Strand          Sequence strand of probe set genomic location (+ or -)
+      Length          Length of the probe set
+      category        Array design category of the probe set
+
+   II.A.2. Example entry
+
+   Shown is an example fasta formatted probe set sequence entry from
+   the human exon array. 
+
+>probe_set:HuEx-1_0-st-v2:2315101; Assembly=build-36/hg18; Seqname=chr1; Start=1788; Stop=2030; Strand=+; Length=243; category=main
+TGTCTCTTAGCCCAGACTTCCCGTGTCCTTTCCACCGGGCCTTTGAGAGGTCACAGGGTC
+TTGATGCTGTGGTCTTCATCTGCAGGTGTCTGACTTCCAGCAACTGCTGGCCTGTGCCAG
+GGTGCAAGCTGAGCACTGGAGTGGAGTTTTCCTGTGGAGAGGAGCCATGCCTAGAGTGGG
+ATGGGCCATTGTTCATCTTCTGGCCCCTGTTGTCTGCATGTAACTTAATACCACAACCAG
+GCA
+
+
+III. Transcript Cluster Sequence File
+-------------------------------------
+
+Transcript cluster sequences are created by removing all intronic
+regions from the transcript cluster sequence and splicing
+together all constituent exons into a single sequence for each
+transcript cluster. They are provided in the orientation they exist in
+the mRNA in 5'->3' direction.
+
+The length given for the transcript cluster sequence is the total
+length of all spliced exon clusters within the transcript cluster,
+removing any intronic sequence. This will differ from the length
+obtained by taking the difference between the start and stop
+genomic coordinates for the transcript cluster, which would include
+any intronic sequence.
+
+Transcript cluster sequences are extracted from the version of the
+genome that was used for array design. During NetAffx annotation, the
+array design may be lifted to a more current version of the genome
+assembly. There could be differences between the design-time and
+annotation-time versions of the transcript cluster sequences. If you
+require sequence data based on a version of the genome different from
+the design-time assembly, contact Affymetrix support. The file
+containing the transcript cluster sequences is tagged with the name of
+the genome assembly on which it is based.
+
+The transcript cluster sequence file does not include any
+controls, only entries from the main design. 
+
+III.A. Transcript cluster fasta file
+
+   The transcript cluster fasta sequence file contains transcript
+   cluster sequences from the array in fasta format. The identifier is
+   composed of 'transcript_cluster' followed by the array type
+   followed by the transcript cluster ID, with each of these items
+   separate by a colon ':' character. The identifier is termined by a
+   semicolon ';'.
+
+   I.A.1. Description line attributes
+
+   Additional attributes for each transcript cluster are included in
+   the description line in tag=value pairs. The following tags are
+   provided:
+
+      Attribute                Description
+    -------------    ------------------------------------------
+      Assembly        Genome assembly version from array annotation time
+      Seqname         Sequence name for genomic location of TC
+      Start           Starting coordinate of TC genomic location (1-based)
+      Stop            Ending coordinate of TC genomic location (1-based)
+      Strand          Sequence strand of TC genomic location (+ or -)
+      Length          Length of concatenated exon clusters in the TC
+
+   III.A.2. Example entry 
+
+   Shown is an example fasta formatted transcript cluster sequence
+   entry from the human exon array. 
+
+>transcript_cluster:HuEx-1_0-st-v2:2315109; Assembly=build-36/hg18; Seqname=chr1; Start=9271; Stop=9575; Strand=+; Length=305;
+GGAAAGGGAGGGGGAGGATGTGGGATGGTGGAGGGGCTGCAGACTCTGGGCTAGGGAAAG
+CTGGGATGTCTCTAAAGGTTGGAATGAATGGCCTAGAATCCGACCCAATAAGCCAAAGCC
+ACTTCCACCAACGTTAGAAGGCCTTGGCCCCCAGAGAGCCAATTTCACAATCCAGAAGTC
+CCCGTGCCCTAAAGGGTCTGCCCTGATTACTCCTGGCTCCTTGTGTGCAGGGGGCTCAGG
+CATGGCAGGGCTGGGAGTACCAGCAGGCACTCAAGCGGCTTAAGTGTTCCATGACAGACT
+GGTAT
+</pre>
