@@ -4,9 +4,12 @@
 
 ===ps files===
 
-ps files contain a list of probesets that are core, extended or full.
+There are 4 ps files - core, extended, full and comprehensive.  Each file contains a list of probesets that are have the given evidence level. For example, the file MoEx-1_0-st-v1.r2.dt1.mm9.core.ps contains the list of core probesets.
 
 ===mps files===
+
+There are 4 mps files - core, extended, full and comprehensive.  The format of these files is as follows:
+
 
 <pre>
 probeset_id	transcript_cluster_id	probeset_list	probe_count
