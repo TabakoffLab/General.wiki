@@ -6,6 +6,8 @@
 
 There are 4 ps files - core, extended, full and comprehensive.  Each file contains a list of probesets that are have the given evidence level. For example, the file MoEx-1_0-st-v1.r2.dt1.mm9.core.ps contains the list of core probesets.
 
+Here is some information about core, extended and full from the paper ''Exon Probeset Annotations and Transcript Cluster Groupings ''
+
 <pre>
 For the purposes of establishing a hierarchy of gene confidence levels, we
 partitioned the sources of input transcript annotations into three types. From
