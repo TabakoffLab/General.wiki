@@ -16,6 +16,15 @@ alignments and annotations based on cDNA alignments, and the full type
 consisted of sets of ab-initio gene predictions.
 </pre>
 
+<pre>
+The core type was so named because the annotations in this type were intended
+to be the foundation from which we built our gene annotations. The extended
+type derived its name from the sense that these annotations would extend the
+boundaries of the core genes. The idea behind the name of the full type was that
+it would signify all possible content.
+</pre>
+
+
 ===mps files===
 
 There are 4 mps files - core, extended, full and comprehensive.  The format of these files is as follows:
