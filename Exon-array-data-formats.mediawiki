@@ -6,6 +6,16 @@
 
 There are 4 ps files - core, extended, full and comprehensive.  Each file contains a list of probesets that are have the given evidence level. For example, the file MoEx-1_0-st-v1.r2.dt1.mm9.core.ps contains the list of core probesets.
 
+<pre>
+For the purposes of establishing a hierarchy of gene confidence levels, we
+partitioned the sources of input transcript annotations into three types. From
+highest to lowest confidence, the types were labeled core, extended, and full.
+Broadly defined, the core type consisted of (BLAT) alignments of mRNA with
+annotated full-length CDS regions, the extended type consisted of cDNA
+alignments and annotations based on cDNA alignments, and the full type
+consisted of sets of ab-initio gene predictions.
+</pre>
+
 ===mps files===
 
 There are 4 mps files - core, extended, full and comprehensive.  The format of these files is as follows:
