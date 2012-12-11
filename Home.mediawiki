@@ -74,6 +74,9 @@ Inkscape is an open source vector graphics editor.  One thing Inkscape can do is
 
 [[Genetools]]
 
+===Sequence Ontology Project===
+
+[[Sequence Ontology Project]]
 
 ===Camtasia===
 
