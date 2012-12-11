@@ -26,3 +26,6 @@ Genome annotations are often provided in the GFF3 format (Stein,
 graph) with individual annotated entities (features) as nodes and
 edges representing part_of relationships between them.
 </pre>
+
+
+[http://bioinformatics.oxfordjournals.org/content/23/13/i337.abstract?ijkey=QYeUct9uLSzefgk&keytype=ref Chado paper]
