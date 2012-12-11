@@ -13,6 +13,11 @@ Notes on the sequence ontology project:
 
 [http://genomebiology.com/2005/6/5/R44 sequence ontology paper]
 
+<pre>
+SO is a directed acyclic graph (DAG),
+</pre>
+
+
 [http://sourceforge.net/projects/geneontology/ Download OBO edit]
 
 [http://bioinformatics.oxfordjournals.org/content/25/4/533.short paper on AnnotationSketch]
