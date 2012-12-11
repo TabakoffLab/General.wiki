@@ -1,0 +1,16 @@
+[[Home]]
+
+Notes on the sequence ontology project:
+
+[http://www.sequenceontology.org/ Sequence Ontology Project Website]
+
+[http://www.sequenceontology.org/gff3.shtml Format for GFF3 files]
+
+
+[http://www.obofoundry.org/ OBO foundry]
+
+[http://www.gmod.org/wiki/Chado Chado database]
+
+[http://genomebiology.com/2005/6/5/R44 sequence ontology paper]
+
+[http://sourceforge.net/projects/geneontology/ Download OBO edit]
