@@ -14,3 +14,15 @@ Notes on the sequence ontology project:
 [http://genomebiology.com/2005/6/5/R44 sequence ontology paper]
 
 [http://sourceforge.net/projects/geneontology/ Download OBO edit]
+
+[http://bioinformatics.oxfordjournals.org/content/25/4/533.short paper on AnnotationSketch]
+
+Quote from above paper:
+
+<src>
+Genome annotations are often provided in the GFF3 format (Stein,
+2007) using the vocabulary of the Sequence Ontology (Eilbeck et al.,
+2005). This format defines a directed acyclic graph (annotation
+graph) with individual annotated entities (features) as nodes and
+edges representing part_of relationships between them.
+</src>
