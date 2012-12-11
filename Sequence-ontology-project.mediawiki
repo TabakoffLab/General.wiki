@@ -19,10 +19,10 @@ Notes on the sequence ontology project:
 
 Quote from above paper:
 
-<src>
+<pre>
 Genome annotations are often provided in the GFF3 format (Stein,
 2007) using the vocabulary of the Sequence Ontology (Eilbeck et al.,
 2005). This format defines a directed acyclic graph (annotation
 graph) with individual annotated entities (features) as nodes and
 edges representing part_of relationships between them.
-</src>
+</pre>
