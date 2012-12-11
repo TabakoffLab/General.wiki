@@ -1,0 +1,18 @@
+[[Home]]
+
+Notes on Genetools:
+
+Having issues:
+
+./gt sketch /Users/clemensl/genometools/output/example1.svg /Users/clemensl/genometools/output/example2.gff3
+dyld: Library not loaded: /sw/lib/ncurses/libncurses.5.dylib
+  Referenced from: /Users/clemensl/genometools/gt-1.4.2-Darwin_i386-64bit/bin/./gt
+  Reason: no suitable image found.  Did find:
+     /usr/lib/libncurses.5.dylib: no matching architecture in universal wrapper
+Trace/BPT trap
+
+
+
+Trying online tool:  [http://genometools.org/cgi-bin/annotationsketch_demo.cgi online annotation sketch]
+
+
