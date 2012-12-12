@@ -34,3 +34,5 @@ edges representing part_of relationships between them.
 
 
 [http://bioinformatics.oxfordjournals.org/content/23/13/i337.abstract?ijkey=QYeUct9uLSzefgk&keytype=ref Chado paper]
+
+[http://www.sequenceontology.org/browser/obob.cgi Sequence Ontology Browser]
