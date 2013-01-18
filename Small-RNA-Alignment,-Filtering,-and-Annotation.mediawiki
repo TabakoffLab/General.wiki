@@ -1,5 +1,9 @@
 ==How Many Aligned Reads?==
 
+
+
+
+
 I count 96,330,384 raw reads prior to alignment, and 90,074,675 reads that aligned to 1000 or fewer genomic locations. They aligned to 24,241,592 genomic locations (counting all the duplicates, of course). The perfect match reads map to a total of 18,372,244 locations. Here is a bit of the file of all aligned sequences, sorted, with chromosome and location, a vector of counts by sample (last entry is the total), the alignment score, strand, sequence, and the number of genomic locations to which the sequence aligned ''with the score in column 5''. Given this:
 
 ```bash                                                             
