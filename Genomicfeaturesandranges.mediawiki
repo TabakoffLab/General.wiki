@@ -48,6 +48,42 @@ ucscGenomes()[,"db"]
 
 </pre>
 
+To see all the possible tables at UCSC, do this:
+
+<pre>
+> supportedUCSCtables()
+                                      track           subtrack
+knownGene                        UCSC Genes               <NA>
+knownGeneOld3                Old UCSC Genes               <NA>
+wgEncodeGencodeManualV3       Gencode Genes    Genecode Manual
+wgEncodeGencodeAutoV3         Gencode Genes      Genecode Auto
+wgEncodeGencodePolyaV3        Gencode Genes     Genecode PolyA
+ccdsGene                               CCDS               <NA>
+refGene                        RefSeq Genes               <NA>
+xenoRefGene                    Other RefSeq               <NA>
+vegaGene                         Vega Genes Vega Protein Genes
+vegaPseudoGene                   Vega Genes   Vega Pseudogenes
+ensGene                       Ensembl Genes               <NA>
+acembly                       AceView Genes               <NA>
+sibGene                           SIB Genes               <NA>
+nscanPasaGene                        N-SCAN    N-SCAN PASA-EST
+nscanGene                            N-SCAN             N-SCAN
+sgdGene                           SGD Genes               <NA>
+sgpGene                           SGP Genes               <NA>
+geneid                         Geneid Genes               <NA>
+genscan                       Genscan Genes               <NA>
+exoniphy                           Exoniphy               <NA>
+augustusHints                      Augustus     Augustus Hints
+augustusXRA                        Augustus   Augustus De Novo
+augustusAbinitio                   Augustus Augustus Ab Initio
+acescan                             ACEScan               <NA>
+lincRNAsTranscripts     lincRNAsTranscripts               <NA>
+
+</pre>
+
+Not all tables are available for all genomes.
+
+
 ===Creating Genomic Features Transcript Databases from Biomart===
 
 
