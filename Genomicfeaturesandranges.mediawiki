@@ -36,7 +36,10 @@ To get the latest version of ensemble, you need to point the host to www.ensembl
 You can see which marts are available by using list
 
 <pre>
-bioMartEnsemblRn5 <- makeTranscriptDbFromBiomart(biomart="ENSEMBL_MART_ENSEMBL",dataset='rnorvegicus_gene_ensembl',host="uswest.ensembl.org")
+bioMartEnsemblRn5 <- makeTranscriptDbFromBiomart(
+                         biomart="ENSEMBL_MART_ENSEMBL",
+                         dataset='rnorvegicus_gene_ensembl',
+                         host="uswest.ensembl.org")
 </pre>
 
 You can now see many properties of the transcript database:
