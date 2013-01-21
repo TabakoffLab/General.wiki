@@ -383,6 +383,12 @@ Define GRange List object:
 
 </pre>
 
+Subset the GRange List:
+
+<pre>
+bioMartExonsByTranscript_subset <- keepSeqlevels(bioMartExonsByTranscript,oldSeqLevelsToKeep)
+</pre>
+
 ==Useful Links==
 
 #[http://www.bioconductor.org/packages/release/bioc/html/GenomicRanges.html GenomicRanges R Script]
