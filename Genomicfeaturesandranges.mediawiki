@@ -13,7 +13,7 @@ One purpose is to find overlaps between the cufflink transcripts created by Laur
 
 ==Installing R modules==
 
-I have found the easiest way is, within R, to issue:
+I have found the easiest way is, within R, to issue statements like this:
 
 <pre>
 source("http://bioconductor.org/biocLite.R")
@@ -27,6 +27,26 @@ If I use the R package installer, I have found that the installation sometimes h
 The genomic features module allows us to create sqlite transcript databases from Biomart, UCSC or user provided data.  From these transcript databases, we can find overlapping transcripts easily.
 
 ===Creating Genomic Features Transcript Databases from UCSC===
+
+To see available genomes at UCSC, you require rtracklayer.
+
+<pre>
+ucscGenomes()[,"db"]
+  [1] "hg19"    "hg18"    "hg17"    "hg16"    "vicPac1" "dasNov3" "otoGar3" "papHam1" "felCat5" "felCat4" "felCat3"
+ [12] "panTro4" "panTro3" "panTro2" "panTro1" "bosTau7" "bosTau6" "bosTau4" "bosTau3" "bosTau2" "canFam3" "canFam2"
+ [23] "canFam1" "turTru2" "loxAfr3" "nomLeu2" "nomLeu1" "gorGor3" "cavPor3" "eriEur1" "equCab2" "equCab1" "dipOrd1"
+ [34] "triMan1" "calJac3" "calJac1" "pteVam1" "myoLuc2" "mm10"    "mm9"     "mm8"     "mm7"     "micMur1" "hetGla2"
+ [45] "hetGla1" "monDom5" "monDom4" "monDom1" "ponAbe2" "ailMel1" "susScr3" "susScr2" "ochPri2" "ornAna1" "oryCun2"
+ [56] "rn5"     "rn4"     "rn3"     "rheMac3" "rheMac2" "proCap1" "oviAri1" "sorAra1" "choHof1" "speTri2" "saiBol1"
+ [67] "sorAra1" "sarHar1" "echTel1" "tupBel1" "macEug2" "gadMor1" "melUnd1" "galGal4" "galGal3" "galGal2" "latCha1"
+ [78] "fr3"     "fr2"     "fr1"     "petMar2" "petMar1" "anoCar2" "anoCar1" "oryLat2" "geoFor1" "oreNil2" "chrPic1"
+ [89] "gasAcu1" "tetNig2" "tetNig1" "melGal1" "xenTro3" "xenTro2" "xenTro1" "taeGut1" "danRer7" "danRer6" "danRer5"
+[100] "danRer4" "danRer3" "ci2"     "ci1"     "braFlo1" "strPur2" "strPur1" "apiMel2" "apiMel1" "anoGam1" "droAna2"
+[111] "droAna1" "droEre1" "droGri1" "dm3"     "dm2"     "dm1"     "droMoj2" "droMoj1" "droPer1" "dp3"     "dp2"    
+[122] "droSec1" "droSim1" "droVir2" "droVir1" "droYak2" "droYak1" "caePb2"  "caePb1"  "cb3"     "cb1"     "ce10"   
+[133] "ce6"     "ce4"     "ce2"     "caeJap1" "caeRem3" "caeRem2" "priPac1" "aplCal1" "sacCer3" "sacCer2" "sacCer1"
+
+</pre>
 
 ===Creating Genomic Features Transcript Databases from Biomart===
 
