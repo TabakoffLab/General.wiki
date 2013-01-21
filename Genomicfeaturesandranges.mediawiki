@@ -22,6 +22,15 @@ biocLite(GenomicFeatures)
 
 If I use the R package installer, I have found that the installation sometimes hangs.
 
+==Genomic Features SQLite databases==
+
+The genomic features module allows us to create sqlite transcript databases from Biomart, UCSC or user provided data.  From these transcript databases, we can find overlapping transcripts easily.
+
+===Creating Genomic Features Transcript Databases from UCSC===
+
+===Creating Genomic Features Transcript Databases from Biomart===
+
+===Creating Genomic Features Transcript Databases from User Provided Data===
 
 ==Useful Links==
 
