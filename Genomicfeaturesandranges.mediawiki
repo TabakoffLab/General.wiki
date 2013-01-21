@@ -230,12 +230,15 @@ JH620632.1       <NA>       <NA>   <NA>
 
 Define the sqlite file name:
 <pre>
-rn5RefGeneUCSC <- '/Users/walkerhound/Documents/TranscriptDatabases/rn5RefGeneUCSC.sqlite'
+bioSqliteFile <- '/Users/walkerhound/Documents/TranscriptDatabases/bioMartEnsemblRn5.sqlite'
 rn5RefGeneUCSCFile <- '/Users/walkerhound/Documents/TranscriptDatabases/rn5RefGeneUCSC.sqlite'
 </pre>
 
-<pre>
+Now save the database.  Use saveDb from AnnotationDb instead of saveFeatures from GenomicFeatures because saveFeatures has been deprecated.
 
+<pre>
+saveDb(bioMartEnsemblRn5,bioSqliteFile)
+saveDb(rn5RefGeneUCSC,rn5RefGeneUCSCFile)
 </pre>
 ==Genomic Ranges==
 
