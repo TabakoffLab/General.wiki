@@ -33,8 +33,33 @@ The genomic features module allows us to create sqlite transcript databases from
 
 To get the latest version of ensemble, you need to point the host to www.ensembl.org or uswest.ensembl.org.
 
-You can see which marts are available by using list
+You can see which marts are available by using listMarts from the biomaRt package.
 
+<pre>
+listMarts(host="uswest.ensembl.org")
+               biomart               version
+1 ENSEMBL_MART_ENSEMBL      Ensembl Genes 70
+2     ENSEMBL_MART_SNP  Ensembl Variation 70
+3 ENSEMBL_MART_FUNCGEN Ensembl Regulation 70
+4    ENSEMBL_MART_VEGA               Vega 50
+5             REACTOME    REACTOME (CSHL US)
+6                pride        PRIDE (EBI UK)
+</pre>
+
+Then you can list the available datasets:
+
+<pre>
+mart<-useMart("ENSEMBL_MART_ENSEMBL",host="uswest.ensembl.org")
+listDatasets(mart=mart)
+</pre>
+
+Among the results you will see:
+
+<pre>
+12       rnorvegicus_gene_ensembl          Rattus norvegicus genes (Rnor_5.0)        Rnor_5.0
+</pre>
+
+Finally, create the transcript database:
 <pre>
 bioMartEnsemblRn5 <- makeTranscriptDbFromBiomart(
                          biomart="ENSEMBL_MART_ENSEMBL",
