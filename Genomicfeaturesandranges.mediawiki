@@ -106,7 +106,32 @@ Warning messages:
   UCSC data anomaly in transcript NM_032071: the cds cumulative length is not a multiple of 3
 </pre>
 
+Here you can see information about chromosomes:
 
+<pre>
+seqinfo(rn5RefGeneUCSC)
+Seqinfo of length 2739
+seqnames       seqlengths isCircular genome
+chr1            290094216      FALSE    rn5
+chr2            285068071      FALSE    rn5
+chr3            183740530      FALSE    rn5
+chr4            248343840      FALSE    rn5
+chr5            177180328      FALSE    rn5
+chr6            156897508      FALSE    rn5
+chr7            143501887      FALSE    rn5
+chr8            132457389      FALSE    rn5
+chr9            121549591      FALSE    rn5
+...                   ...        ...    ...
+chrUn_JH620690       1647      FALSE    rn5
+chrUn_JH620691       1172      FALSE    rn5
+chrUn_JH620692       2686      FALSE    rn5
+chrUn_JH620693       9171      FALSE    rn5
+chrUn_JH620694       6347      FALSE    rn5
+chrUn_JH620695       1669      FALSE    rn5
+chrUn_JH620696       7236      FALSE    rn5
+chrUn_JH620697       3488      FALSE    rn5
+chrUn_JH620698       3129      FALSE    rn5
+</pre>
 ===Creating Genomic Features Transcript Databases from Biomart===
 
 
@@ -170,6 +195,34 @@ TranscriptDb object:
 | GenomicFeatures version at creation time: 1.10.1
 | RSQLite version at creation time: 0.11.2
 | DBSCHEMAVERSION: 1.0
+</pre>
+
+Here is information about the chromosomes:
+
+<pre>
+> seqinfo(bioMartEnsemblRn5)
+Seqinfo of length 95
+seqnames   seqlengths isCircular genome
+1                <NA>       <NA>   <NA>
+2                <NA>       <NA>   <NA>
+3                <NA>       <NA>   <NA>
+4                <NA>       <NA>   <NA>
+5                <NA>       <NA>   <NA>
+6                <NA>       <NA>   <NA>
+7                <NA>       <NA>   <NA>
+8                <NA>       <NA>   <NA>
+9                <NA>       <NA>   <NA>
+...               ...        ...    ...
+JH620497.1       <NA>       <NA>   <NA>
+JH620498.1       <NA>       <NA>   <NA>
+JH620499.1       <NA>       <NA>   <NA>
+JH620501.1       <NA>       <NA>   <NA>
+JH620511.1       <NA>       <NA>   <NA>
+JH620517.1       <NA>       <NA>   <NA>
+JH620530.1       <NA>       <NA>   <NA>
+JH620566.1       <NA>       <NA>   <NA>
+JH620632.1       <NA>       <NA>   <NA>
+
 </pre>
 ===Creating Genomic Features Transcript Databases from User Provided Data===
 
