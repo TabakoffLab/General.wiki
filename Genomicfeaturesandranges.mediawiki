@@ -250,6 +250,24 @@ This creates a genomic Range:
 bioMartTranscripts <- transcripts(bioMartEnsemblRn5)
 </pre>
 
+Here is an entry from the preceding genomic range:
+
+<pre>
+
+bioMartTranscripts[10000:10000]
+GRanges with 1 range and 2 metadata columns:
+      seqnames               ranges strand |     tx_id            tx_name
+         <Rle>            <IRanges>  <Rle> | <integer>        <character>
+  [1]       15 [62345358, 62348598]      + |     23376 ENSRNOT00000001360
+  ---
+  seqlengths:
+                1              2              3              4 ...     JH620517.1     JH620530.1     JH620566.1     JH620632.1
+               NA             NA             NA             NA ...             NA             NA             NA             NA
+
+</pre>
+
+
+
 This creates a genomic Range List:
 
 <pre>
