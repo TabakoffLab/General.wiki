@@ -248,8 +248,43 @@ When you are getting genomic ranges or genomic lists from different databases, i
 
 As an example, when we get the genomic features database from biomart the chromosome names may be different than when we get them from ucsc.
 
+Define a vector to rename the chromosomes:
 
- 
+<pre>
+> chromRename
+      1       2       3       4       5       6       7       8       9      10      11      12      13      14      15      16      17 
+ "chr1"  "chr2"  "chr3"  "chr4"  "chr5"  "chr6"  "chr7"  "chr8"  "chr9" "chr10" "chr11" "chr12" "chr13" "chr14" "chr15" "chr16" "chr17" 
+     18      19      20       X 
+"chr18" "chr19" "chr20"  "chrX" 
+</pre>
+
+
+Then rename the chromosomes:
+
+<pre>
+bioMartTranscripts <- transcripts(bioMartEnsemblRn5)
+bioMartTranscripts_rename <- renameSeqlevels(bioMartTranscripts,chromRename)
+bioMartTranscripts[10000:10000]
+GRanges with 1 range and 2 metadata columns:
+      seqnames               ranges strand |     tx_id            tx_name
+         <Rle>            <IRanges>  <Rle> | <integer>        <character>
+  [1]       15 [62345358, 62348598]      + |     23376 ENSRNOT00000001360
+  ---
+  seqlengths:
+                1              2              3              4 ...     JH620517.1     JH620530.1     JH620566.1     JH620632.1
+               NA             NA             NA             NA ...             NA             NA             NA             NA
+bioMartTranscripts_rename[10000:10000]
+GRanges with 1 range and 2 metadata columns:
+      seqnames               ranges strand |     tx_id            tx_name
+         <Rle>            <IRanges>  <Rle> | <integer>        <character>
+  [1]    chr15 [62345358, 62348598]      + |     23376 ENSRNOT00000001360
+  ---
+  seqlengths:
+             chr1           chr2           chr3           chr4 ...     JH620517.1     JH620530.1     JH620566.1     JH620632.1
+               NA             NA             NA             NA ...             NA             NA             NA             NA
+
+</pre>
+
 ==Useful Links==
 
 #[http://www.bioconductor.org/packages/release/bioc/html/GenomicRanges.html GenomicRanges R Script]
