@@ -83,6 +83,29 @@ lincRNAsTranscripts     lincRNAsTranscripts               <NA>
 
 Not all tables are available for all genomes.
 
+<pre>
+rn5RefGeneUCSC <- makeTranscriptDbFromUCSC(genome="rn5",tablename="refGene")
+Download the refGene table ... OK
+Download the refLink table ... OK
+Extract the 'transcripts' data frame ... OK
+Extract the 'splicings' data frame ... OK
+Download and preprocess the 'chrominfo' data frame ... OK
+Prepare the 'metadata' data frame ... metadata: OK
+Make the TranscriptDb object ... OK
+There were 50 or more warnings (use warnings() to see the first 50)
+</pre>
+
+The errors seem to have to do with CDS:
+
+<pre>
+> warnings()
+Warning messages:
+1: In .extractUCSCCdsStartEnd(cdsStart[i], cdsEnd[i], exon_locs$start[[i]],  ... :
+  UCSC data anomaly in transcript NM_031007: the cds cumulative length is not a multiple of 3
+2: In .extractUCSCCdsStartEnd(cdsStart[i], cdsEnd[i], exon_locs$start[[i]],  ... :
+  UCSC data anomaly in transcript NM_032071: the cds cumulative length is not a multiple of 3
+</pre>
+
 
 ===Creating Genomic Features Transcript Databases from Biomart===
 
