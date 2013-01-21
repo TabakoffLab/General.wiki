@@ -30,6 +30,40 @@ The genomic features module allows us to create sqlite transcript databases from
 
 ===Creating Genomic Features Transcript Databases from Biomart===
 
+
+To get the latest version of ensemble, you need to point the host to www.ensembl.org or uswest.ensembl.org.
+
+You can see which marts are available by using list
+
+<pre>
+bioMartEnsemblRn5 <- makeTranscriptDbFromBiomart(biomart="ENSEMBL_MART_ENSEMBL",dataset='rnorvegicus_gene_ensembl',host="uswest.ensembl.org")
+</pre>
+
+You can now see many properties of the transcript database:
+<pre>
+> bioMartEnsemblRn5
+TranscriptDb object:
+| Db type: TranscriptDb
+| Supporting package: GenomicFeatures
+| Data source: BioMart
+| Genus and Species: Rattus norvegicus
+| Resource URL: uswest.ensembl.org:80
+| BioMart database: ENSEMBL_MART_ENSEMBL
+| BioMart database version: Ensembl Genes 70
+| BioMart dataset: rnorvegicus_gene_ensembl
+| BioMart dataset description: Rattus norvegicus genes (Rnor_5.0)
+| BioMart dataset version: Rnor_5.0
+| Full dataset: yes
+| miRBase build ID: NA
+| transcript_nrow: 29189
+| exon_nrow: 216691
+| cds_nrow: 208375
+| Db created by: GenomicFeatures package from Bioconductor
+| Creation time: 2013-01-21 10:34:48 -0700 (Mon, 21 Jan 2013)
+| GenomicFeatures version at creation time: 1.10.1
+| RSQLite version at creation time: 0.11.2
+| DBSCHEMAVERSION: 1.0
+</pre>
 ===Creating Genomic Features Transcript Databases from User Provided Data===
 
 ==Useful Links==
