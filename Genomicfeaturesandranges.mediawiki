@@ -11,6 +11,17 @@ One purpose is to find overlaps between the cufflink transcripts created by Laur
 #GenomicRanges
 #rtracklayer
 
+==Installing R modules==
+
+I have found the easiest way is, within R, to issue:
+
+<pre>
+source("http://bioconductor.org/biocLite.R")
+biocLite(GenomicFeatures)
+</pre>
+
+If I use the R package installer, I have found that the installation sometimes hangs.
+
 
 ==Useful Links==
 
