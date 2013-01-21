@@ -226,6 +226,27 @@ JH620632.1       <NA>       <NA>   <NA>
 </pre>
 ===Creating Genomic Features Transcript Databases from User Provided Data===
 
+===Saving Genomic Features Transcript Databases===
+
+Define the sqlite file name:
+<pre>
+rn5RefGeneUCSC <- '/Users/walkerhound/Documents/TranscriptDatabases/rn5RefGeneUCSC.sqlite'
+rn5RefGeneUCSCFile <- '/Users/walkerhound/Documents/TranscriptDatabases/rn5RefGeneUCSC.sqlite'
+</pre>
+
+<pre>
+
+</pre>
+==Genomic Ranges==
+
+===Comparing Genomic Ranges with Different Chromosome Names===
+
+When you are getting genomic ranges or genomic lists from different databases, it is possible that the chromosomes will be named differently.  In this case, we need to rename the chromosomes to do the comparison.
+
+As an example, when we get the genomic features database from biomart the chromosome names may be different than when we get them from ucsc.
+
+
+ 
 ==Useful Links==
 
 #[http://www.bioconductor.org/packages/release/bioc/html/GenomicRanges.html GenomicRanges R Script]
