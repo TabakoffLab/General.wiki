@@ -244,7 +244,17 @@ saveDb(rn5RefGeneUCSC,rn5RefGeneUCSCFile)
 
 ===Creating Genomic Ranges and Genomic Range Lists from Transcript Databases===
 
+This creates a genomic Range:
 
+<pre>
+bioMartTranscripts <- transcripts(bioMartEnsemblRn5)
+</pre>
+
+This creates a genomic Range List:
+
+<pre>
+bioMartExonsByTranscript <- exonsBy(bioMartEnsemblRn5)
+</pre>
 
 
 ===Comparing Genomic Ranges with Different Chromosome Names===
