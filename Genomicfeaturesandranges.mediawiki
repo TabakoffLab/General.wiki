@@ -271,7 +271,7 @@ GRanges with 1 range and 2 metadata columns:
 This creates a genomic Range List:
 
 <pre>
-bioMartExonsByTranscript <- exonsBy(bioMartEnsemblRn5)
+bioMartExonsByTranscript <- exonsBy(bioMartEnsemblRn5,by="tx")
 </pre>
 
 Here is an entry from the preceding genomic range list:
@@ -380,13 +380,17 @@ bioMartTranscripts_subset <- keepSeqlevels(bioMartTranscripts,oldSeqLevelsToKeep
 Define GRange List object:
 
 <pre>
-
+bioMartExonsByTranscript <- exonsBy(bioMartEnsemblRn5,by="tx")
 </pre>
 
 Subset the GRange List:
 
 <pre>
 bioMartExonsByTranscript_subset <- keepSeqlevels(bioMartExonsByTranscript,oldSeqLevelsToKeep)
+</pre>
+
+<pre>
+bioMartExonsByTranscript_rename <- renameSeqlevels(bioMartExonsByTranscript_subset,chromRename)
 </pre>
 
 ==Useful Links==
