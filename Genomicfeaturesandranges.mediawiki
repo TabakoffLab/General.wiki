@@ -274,6 +274,49 @@ This creates a genomic Range List:
 bioMartExonsByTranscript <- exonsBy(bioMartEnsemblRn5)
 </pre>
 
+Here is an entry from the preceding genomic range list:
+
+<pre>
+bioMartExonsByTranscript[15000:15000]
+GRangesList of length 1:
+$15000 
+GRanges with 7 ranges and 3 metadata columns:
+      seqnames               ranges strand |   exon_id          exon_name exon_rank
+         <Rle>            <IRanges>  <Rle> | <integer>        <character> <integer>
+  [1]        8 [62813283, 62813415]      + |    109838 ENSRNOE00000080929         1
+  [2]        8 [62814783, 62814889]      + |    109839 ENSRNOE00000080039         2
+  [3]        8 [62816503, 62816652]      + |    109840 ENSRNOE00000212529         3
+  [4]        8 [62816885, 62817088]      + |    109841 ENSRNOE00000080173         4
+  [5]        8 [62818790, 62818982]      + |    109842 ENSRNOE00000352148         5
+  [6]        8 [62819375, 62819590]      + |    109843 ENSRNOE00000080393         6
+  [7]        8 [62820168, 62820361]      + |    109844 ENSRNOE00000212498         7
+
+---
+seqlengths:
+              1              2              3              4 ...     JH620517.1     JH620530.1     JH620566.1     JH620632.1
+             NA             NA             NA             NA ...             NA             NA             NA             NA
+</pre>
+
+The names of the transcripts are not readily available.  To get the names, 
+
+<pre>
+bioMartTranscript_IDs <- names(bioMartExonsByTranscript)
+
+bioMartTranscript_IDs[1:10]
+ [1] "1"  "2"  "3"  "4"  "5"  "6"  "7"  "8"  "9"  "10"
+
+</pre>
+
+<pre>
+head(select(bioMartEnsemblRn5, keys=bioMartTranscript_IDs, cols="TXNAME",keytype="TXID"))
+  TXID             TXNAME
+1    1 ENSRNOT00000044669
+2    2 ENSRNOT00000046586
+3    3 ENSRNOT00000073861
+4    4 ENSRNOT00000073698
+5    5 ENSRNOT00000044187
+6    6 ENSRNOT00000072186
+</pre>
 
 ===Comparing Genomic Ranges with Different Chromosome Names===
 
