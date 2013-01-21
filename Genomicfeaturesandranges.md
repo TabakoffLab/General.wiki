@@ -1,5 +1,17 @@
 [[Home]]
 
+This page will show what you need to do to create genomic features databases and genomic ranges.
+
+One purpose is to find overlaps between the cufflink transcripts created by Laura Saba and pre-existing transcripts defined by ensembl etc.
+
+==Required R modules==
+
+#biomaRt
+#GenomicFeatures
+#GenomicRanges
+#rtracklayer
+
+
 Here are some links:
 
 [http://www.bioconductor.org/packages/release/bioc/html/GenomicRanges.html GenomicRanges R Script]
