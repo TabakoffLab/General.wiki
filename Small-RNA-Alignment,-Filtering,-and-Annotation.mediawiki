@@ -1,10 +1,68 @@
+==Trimming and Alignment Process==
+
+The program ''cutadapt'' trims adapters from both ends of RNA-seq reads. 
+
+```bash
+for i in *.fastq
+do
+cutadapt -q 5 -b TGGAATTCTCGGGTGCCAAGGAACTCCAGTCACGACGACATCTCGTATGC -O 1 -m 16 -o $i.ft $i
+done
+```
+I use the .ft extension to denote "fastq trimmed". I will give the read counts when I have time. 
+
+I concatenated the fastq.ft files for each sample and ran something like this to get counts:
+
+```bash
+sort -k1d,1 Samplename.fastq.ft | uniq -c  > Samplename.uniq 
+```
+
+then converted it to a fasta format via a simple awk script (not shown) to get a fasta file such that each identifier has the sample name, a sequential id, and the count:
+
+```bash
+>H1_GACGAC:1:1
+AAAAAAAAAAAAAAAA
+>H1_GACGAC:2:4
+AAAAAAAAAAAAAAAAA
+```
+
+Fasta files for the individual samples are concatenated to look like this using the fastaConcatenator.py script:
+
+```bash
+>H1_GACGAC:9:3>H2_TAATCG:7:2
+AAAAAAAACATTAGACT
+```
+To that fasta file I added phred-33 scores of 'D', which should be sufficiently low to allow an occasional mismatch. From a fasta file with format as in the above grey box, the following awk script yields a fastq file. Don't forget that the fastq name line needs to start with '@'. 
+
+```bash
+awk '{getline seq; print "@"$0; print seq; print "+"; for (i=1; i<=length(seq); i++) printf "D"; printf "\n" }' All_Samples.fasta > All_Samples.fastq 
+```
+Then I aligned the sequences with bowtie like this:
+
+```bash
+nohup bowtie2 --phred33 -p 20 -k 1000 --end-to-end --very-sensitive -x /data/helicos/reference/rn5/noRandom/rn5_No_Random -U All_Samples.concat.fq -S All_Samples.concat.sam
+```
+
+For this alignment, I used 20 threads and told the aligner to show up to 1,000 alignments for each read. See the bowtie2 manual for details on the settings. 
+
+''For the alignments we actually use, I went through the same procedure except that the reads for the two strains were kept separate and aligned to their respective strain-specific genomes. ''
+
+
 ==How Many Aligned Reads?==
 
+Across all 6 samples, the small-RNA sequencing experiment yielded 96,330,384 trimmed reads prior to alignment. 
+
+
+```bash
+nohup bowtie2 --phred33 -p 12 -k 1000 --end-to-end --very-sensitive -x /data/helicos/reference/rn5/BNLXGenome/BNLX_rn5_Genome -U BNLX.fq -S BNLX.sam
+
+#### very sensitive means: -D 20 -R 3 -N 0 -L 20 -i S,1,0.50
+## see bowtie2 manual for details
+
+```
 
 
 
-
-I count 96,330,384 raw reads prior to alignment, and 90,074,675 reads that aligned to 1000 or fewer genomic locations. They aligned to 24,241,592 genomic locations (counting all the duplicates, of course). The perfect match reads map to a total of 18,372,244 locations. Here is a bit of the file of all aligned sequences, sorted, with chromosome and location, a vector of counts by sample (last entry is the total), the alignment score, strand, sequence, and the number of genomic locations to which the sequence aligned ''with the score in column 5''. Given this:
+and 90,074,675 reads that aligned to 1000 or fewer genomic locations. They aligned to 24,241,592 genomic locations (counting all the duplicates, of course). The perfect match reads map to a total of 18,372,244 locations. Here is a bit of the file of all aligned sequences, sorted, with chromosome and location, a vector of counts by sample (last entry is the total), the alignment score, strand, sequence, and the number of genomic locations to which the sequence aligned ''with the score in column 5''. Given this:
 
 ```bash                                                             
 chr1    119686  119702  :1:5:0:2:7:5:20 0       +       AAAAAAAAAAAAAAAA        1000
