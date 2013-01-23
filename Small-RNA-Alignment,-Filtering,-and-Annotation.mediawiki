@@ -16,7 +16,7 @@ I concatenated the fastq.ft files for each sample and ran something like this to
 sort -k1d,1 Samplename.fastq.ft | uniq -c  > Samplename.uniq 
 ```
 
-then converted it to a fasta format via a simple awk script (not shown) to get a fasta file such that each identifier has the sample name, a sequential id, and the count:
+then converted it to a fasta format via a simple awk script (not shown) to get a fasta file in which each identifier has the sample name, a sequential id, and the count:
 
 ```bash
 >H1_GACGAC:1:1
@@ -36,6 +36,8 @@ To that fasta file I added phred-33 scores of 'D', which should be sufficiently 
 ```bash
 awk '{getline seq; print "@"$0; print seq; print "+"; for (i=1; i<=length(seq); i++) printf "D"; printf "\n" }' All_Samples.fasta > All_Samples.fastq 
 ```
+
+
 Then I aligned the sequences with bowtie like this:
 
 ```bash
@@ -44,36 +46,41 @@ nohup bowtie2 --phred33 -p 20 -k 1000 --end-to-end --very-sensitive -x /data/hel
 
 For this alignment, I used 20 threads and told the aligner to show up to 1,000 alignments for each read. See the bowtie2 manual for details on the settings. 
 
-''For the alignments we actually use, I went through the same procedure except that the reads for the two strains were kept separate and aligned to their respective strain-specific genomes. ''
+''For the alignments we actually use, I went through the above procedure except that the reads for the two strains were kept separate and aligned to their respective strain-specific genomes. ''
 
 
-==How Many Aligned Reads?==
+==Post-alignment Processing==
 
 Across all 6 samples, the small-RNA sequencing experiment yielded 96,330,384 trimmed reads prior to alignment. 
+{|border=1
+|+Small RNA Read Counts
+|-bgcolor=grey
+!Strain !! Trimmed Reads !! Aligned Reads !! Perfect Aligned !! Perfect Uniquely Aligned
+|-
+|BNLX || 59,677,100 || 55,554,442 || 41,801,988 || 16,650,698
+|-
+|SHRH || 36,653,284 || 34,521,891 || 27,093,237 || 10,941,673
+|-
+|Total || 96,330,384 || 90,076,333 || 68,895,225 || 27,592,371
+|}
 
+Again, bowtie2 settings allowed up to 1000 alignments per read, and apparently report 1000 alignments for reads that aligned to more than 1000 locations (rather than discarding them, as I previously reported). A piece of the .sam file output:
 
 ```bash
-nohup bowtie2 --phred33 -p 12 -k 1000 --end-to-end --very-sensitive -x /data/helicos/reference/rn5/BNLXGenome/BNLX_rn5_Genome -U BNLX.fq -S BNLX.sam
-
-#### very sensitive means: -D 20 -R 3 -N 0 -L 20 -i S,1,0.50
-## see bowtie2 manual for details
-
+>Lx3_CTCAGA:288764:1    256     chr13   95723976        0       48M     *       0       0       ATTTGTGGTTAAGAGGTAGAATTCTCGCCTGCCACGCGGGAGGCCCGG *       AS:i:-25        XS:i:-15        XN:i:0  XM:i:5  XO:i:0  XG:i:0  NM:i:5  MD:Z:2G0G6C2T29T4       YT:Z:UU
+>Lx1_CTAGCT:409415:1>Lx2_CTATAC:1943563:1       16      chr7    32974132        0       22M     *       0       0       CACATAGGAATAAAAAGCCTTA   DDDDDDDDDDDDDDDDDDDDDD  AS:i:-5 XS:i:-5 XN:i:0  XM:i:1  XO:i:0  XG:i:0  NM:i:1  MD:Z:19A2       YT:Z:UU
+>Lx1_CTAGCT:409415:1>Lx2_CTATAC:1943563:1       256     chr8    114212759       0       22M     *       0       0       TAAGGCTTTTTATTCCTATGTG   *       AS:i:-5 XS:i:-5 XN:i:0  XM:i:1  XO:i:0  XG:i:0  NM:i:1  MD:Z:2T19       YT:Z:UU
+>Lx2_CTATAC:1029272:1   16      chr16   8150525 0       18M     *       0       0       TCCTGAGAAGATTGACTG      DDDDDDDDDDDDDDDDDD       AS:i:-5 XS:i:-5 XN:i:0  XM:i:1  XO:i:0  XG:i:0  NM:i:1  MD:Z:14C3       YT:Z:UU
 ```
 
 
-
-and 90,074,675 reads that aligned to 1000 or fewer genomic locations. They aligned to 24,241,592 genomic locations (counting all the duplicates, of course). The perfect match reads map to a total of 18,372,244 locations. Here is a bit of the file of all aligned sequences, sorted, with chromosome and location, a vector of counts by sample (last entry is the total), the alignment score, strand, sequence, and the number of genomic locations to which the sequence aligned ''with the score in column 5''. Given this:
+Here is a bit of the file of all aligned sequences, sorted, with chromosome and location, a vector of counts by sample, the alignment score, strand, sequence, and the number of genomic locations to which the sequence aligned. The last number in field 4 is the read total and that value is repeated in column 5 to meet stranded bed format with the strand in column 6.
 
 ```bash                                                             
-chr1    119686  119702  :1:5:0:2:7:5:20 0       +       AAAAAAAAAAAAAAAA        1000
-chr1    120540  120556  :0:0:0:0:1:0:1  0       +       ATCAAGTGACCATAGC        193
-chr1    120783  120801  :0:0:0:0:1:0:1  0       +       AACGAACCCAGGGCCTTG      218
-chr1    120804  120825  :0:0:0:0:3:0:3  0       +       TTCCTAGGCAAGCGCTCTACC   1000
-chr1    120805  120831  :0:0:0:0:0:1:1  0       -       CTCAGTGGTAGAGCGCTTGCCTAGGA      1000
-chr1    120810  120829  :25:12:0:1:18:56:112    0       -       CAGTGGTAGAGCGCTTGCC     1000
+chr1    26476   26506   :0:0:0:3:30:0:33        33   -   ATGTCCAATTTTCTGAGGAACCTCCAGACT  0       1000
+chr1    28395   28415   :0:0:0:0:1:6:7  7    +    CAGTGGTAGAGGGCTTGCCT    0       163
+chr1    31907   31942   :0:0:0:3:4:4:11 11   -    GGTTGGGGATTTAGCTCAGTGGTAGAGCGCTTGCC     0       1000
 ```
-
-Here are some problems we need to address:
 
 # one Many features are represented by one or only a few reads.
 
@@ -81,7 +88,7 @@ Here are some problems we need to address:
 
 # three Some features are represented only by multiple reads and multiple read sequences, none of which map uniquely to the genome.  
 
-Number 1 is easy to fix, just choose an RPKM/FPKM cutoff, or a number of reads cutoff. I decided that we need at least 10 reads for any one sequence in order to keep it. Number 2 is easy also; I chose 0.4 as a cutoff for the contribution of any one sample to a feature. Number 3 on the list is more difficult. See the first line of the file sample directly above. The feature represents some kind of expressed sequence and as such, it is interesting. 
+Number 1 is easy to fix, just choose an RPKM/FPKM cutoff, or a number of reads cutoff. I decided that we need at least 5 reads for any one sequence in order to keep it. Number 2 is easy also; I chose 0.4 as a cutoff for the contribution of any one sample to a feature. Number 3 on the list is more difficult. See the first line of the file sample directly above. The feature represents some kind of expressed sequence and as such, it is interesting. 
 
 I did this:
 
