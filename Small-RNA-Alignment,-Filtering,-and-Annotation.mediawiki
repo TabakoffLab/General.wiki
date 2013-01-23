@@ -72,7 +72,7 @@ Again, bowtie2 settings allowed up to 1000 alignments per read, and apparently r
 >Lx1_CTAGCT:409415:1>Lx2_CTATAC:1943563:1       256     chr8    114212759       0       22M     *       0       0       TAAGGCTTTTTATTCCTATGTG   *       AS:i:-5 XS:i:-5 XN:i:0  XM:i:1  XO:i:0  XG:i:0  NM:i:1  MD:Z:2T19       YT:Z:UU
 >Lx2_CTATAC:1029272:1   16      chr16   8150525 0       18M     *       0       0       TCCTGAGAAGATTGACTG      DDDDDDDDDDDDDDDDDD       AS:i:-5 XS:i:-5 XN:i:0  XM:i:1  XO:i:0  XG:i:0  NM:i:1  MD:Z:14C3       YT:Z:UU
 ```
-
+From the sam format above to the bed format below, I used the Python script ''samParser2.py''. The main reason for using Python rather than an awk/shell script was to be able to use a hash/dict easily. 
 
 Here is a bit of the file of all aligned sequences, sorted, with chromosome and location, a vector of counts by sample, the alignment score, strand, sequence, and the number of genomic locations to which the sequence aligned. The last number in field 4 is the read total and that value is repeated in column 5 to meet stranded bed format with the strand in column 6.
 
@@ -82,11 +82,11 @@ chr1    28395   28415   :0:0:0:0:1:6:7  7    +    CAGTGGTAGAGGGCTTGCCT    0     
 chr1    31907   31942   :0:0:0:3:4:4:11 11   -    GGTTGGGGATTTAGCTCAGTGGTAGAGCGCTTGCC     0       1000
 ```
 
-# one Many features are represented by one or only a few reads.
+# Many features are represented by one or only a few reads.
 
-# two Some features have only reads from one sample. 
+# Some features have only reads from one sample. 
 
-# three Some features are represented only by multiple reads and multiple read sequences, none of which map uniquely to the genome.  
+# Some features are represented only by multiple reads and multiple read sequences, none of which map uniquely to the genome.  
 
 Number 1 is easy to fix, just choose an RPKM/FPKM cutoff, or a number of reads cutoff. I decided that we need at least 5 reads for any one sequence in order to keep it. Number 2 is easy also; I chose 0.4 as a cutoff for the contribution of any one sample to a feature. Number 3 on the list is more difficult. See the first line of the file sample directly above. The feature represents some kind of expressed sequence and as such, it is interesting. 
 
