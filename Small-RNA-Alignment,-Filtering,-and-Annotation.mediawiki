@@ -13,10 +13,9 @@ I use the .ft extension to denote "fastq trimmed". I will give the read counts w
 I concatenated the fastq.ft files for each sample and ran something like this to get counts:
 
 ```bash
-sort -k1d,1 Samplename.fastq.ft | uniq -c  > Samplename.uniq 
+awk '{getline seq; getline plus; getline score; print seq}'   Samplename.fastq.ft|sort -k1d,1  | uniq -c | awk '{print ">SampleID:"NR":"$1; print $2}' > Samplename.uniq.fa
 ```
-
-then converted it to a fasta format via a simple awk script (not shown) to get a fasta file in which each identifier has the sample name, a sequential id, and the count:
+which yields a file in this format:
 
 ```bash
 >H1_GACGAC:1:1
