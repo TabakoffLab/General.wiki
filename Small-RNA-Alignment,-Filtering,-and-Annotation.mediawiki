@@ -45,7 +45,7 @@ nohup bowtie2 --phred33 -p 20 -k 1000 --end-to-end --very-sensitive -x /data/hel
 
 For this alignment, I used 20 threads and told the aligner to show up to 1,000 alignments for each read. See the bowtie2 manual for details on the settings. 
 
-''For the alignments we actually use, I went through the above procedure except that the reads for the two strains were kept separate and aligned to their respective strain-specific genomes. ''
+''For the alignments we actually use, I went through the above procedure separately for reads from the BNLX and SHRH strains, and aligned them to their respective strain-specific genomes. ''
 
 
 ==Post-alignment Processing==
@@ -71,14 +71,60 @@ Again, bowtie2 settings allowed up to 1000 alignments per read, and apparently r
 >Lx1_CTAGCT:409415:1>Lx2_CTATAC:1943563:1       256     chr8    114212759       0       22M     *       0       0       TAAGGCTTTTTATTCCTATGTG   *       AS:i:-5 XS:i:-5 XN:i:0  XM:i:1  XO:i:0  XG:i:0  NM:i:1  MD:Z:2T19       YT:Z:UU
 >Lx2_CTATAC:1029272:1   16      chr16   8150525 0       18M     *       0       0       TCCTGAGAAGATTGACTG      DDDDDDDDDDDDDDDDDD       AS:i:-5 XS:i:-5 XN:i:0  XM:i:1  XO:i:0  XG:i:0  NM:i:1  MD:Z:14C3       YT:Z:UU
 ```
-From the sam format above to the bed format below, I used the Python script ''samParser2.py''. The main reason for using Python rather than an awk/shell script was to be able to use a hash/dict easily. 
+From the sam format above to the bed format below, I used the Python script ''samParser.py''. The main reason for using Python rather than an awk/shell script was to be able to use a hash/dict easily. This script accepts the concatenation of the two sam files, catalogs the number of reads for each sample and gives all the locations that a read from either sample aligned to. 
 
-Here is a bit of the file of all aligned sequences, sorted, with chromosome and location, a vector of counts by sample, the alignment score, strand, sequence, and the number of genomic locations to which the sequence aligned. The last number in field 4 is the read total and that value is repeated in column 5 to meet stranded bed format with the strand in column 6.
+Here is a bit of the bed file (both_sorted.bed) of all aligned sequences after the samParser, sorted, with chromosome and location, a vector of counts by sample, the alignment score, strand, sequence, and the number of genomic locations to which the sequence aligned. The format of column 4 is leftover from a previous version of the parser.
 
 ```bash                                                             
-chr1    26476   26506   :0:0:0:3:30:0:33        33   -   ATGTCCAATTTTCTGAGGAACCTCCAGACT  0       1000
-chr1    28395   28415   :0:0:0:0:1:6:7  7    +    CAGTGGTAGAGGGCTTGCCT    0       163
-chr1    31907   31942   :0:0:0:3:4:4:11 11   -    GGTTGGGGATTTAGCTCAGTGGTAGAGCGCTTGCC     0       1000
+chr1    26476   26506   :0:0:0:3:30:0:0 33      -       ATGTCCAATTTTCTGAGGAACCTCCAGACT  1000
+chr1    28395   28415   :3:4:0:0:1:6:0  14      +       CAGTGGTAGAGGGCTTGCCT    171
+chr1    31907   31942   :4:3:0:3:4:4:0  18      -       GGTTGGGGATTTAGCTCAGTGGTAGAGCGCTTGCC     2000
+```
+
+In previous versions of the samParser, I included a column for the number of mismatches between the read and the reference, as extracted from the sam file. Since the reads are aligned to two different genomes, it is possible that the number of mismatches differs between the two strains, so what I am going to do is use the bedtools program ''fastaFromBed'' to get the reference sequence for the location from each of the genomes, then check it against the read sequence. 
+
+First we will filter by number of reads, and by the weighting from the samples - that is, if one sample contributes the majority of the reads, they are removed. You can pipe in and out of the various bedtools programs, but I broke things up to make it easier to see what is going on. 
+
+```bash
+ awk '{ind=0; split($4,a,":"); for (i=2; i<length(a); i++) {if (a[i]>(.5*$5)) {ind=1; break;}} if ((ind==0) && ($5>9)) print }' both_sorted.bed | awk '{print $1"\t"$2"\t"$3"\t"$1"|"$2"|"$3"|"$4"|"$5"|"$6"|"$7"|"$8"\t"$5"\t"$6}' | fastaFromBed -s -name -tab -fi /data/helicos/reference/rn5/BNLXGenome/BNLX_rn5_Genome.fa -bed stdin -fo both_sorted_BNLX_ref.bed
+```
+Whence:
+
+```bash
+[flinks@phenogen realign]$ head both_sorted_BNLX_ref.bed
+chr1|23311|23327|:4:3:0:1:5:7:0|20|-|TGTTTGGGTATTGGCC|293       tgtttaggtattggcc
+chr1|24861|24878|:2:5:0:2:9:7:0|25|-|ATGTTTGGGTATTGGCC|231      atgtttaggtattggcc
+chr1|24861|24877|:4:3:0:1:5:7:0|20|-|TGTTTGGGTATTGGCC|293       tgtttaggtattggcc
+chr1|28395|28415|:3:4:0:0:1:6:0|14|+|CAGTGGTAGAGGGCTTGCCT|171   cagtggtagagggcttgcct
+chr1|31907|31942|:4:3:0:3:4:4:0|18|-|GGTTGGGGATTTAGCTCAGTGGTAGAGCGCTTGCC|2000   ggttggggatttagctcagtggtagagcgcttgcc
+chr1|31908|31925|:3:2:0:0:4:1:0|10|-|AGTGGTAGAGCGCATGC|1837     agtggtagagcgcttgc
+chr1|32148|32176|:100:87:0:4:67:252:0|510|+|ATTTAGCTCAGTGGTAGAGCGCTTGCCT|1970   atttagctcagtggtagagcgcttgcct
+chr1|42648|42664|:5:1:0:3:4:3:0|16|+|GAGCAATGATGACCCC|56        gagcaatgctgacccc
+chr1|44982|45002|:1:16:0:1:7:20:0|45|-|CAGTGGTAGAGCGCTTGCCG|1847        cagtggtagagcgcttgcct
+chr1|44998|45021|:4:1:0:1:2:5:0|13|-|AGGGGCTGGGGATTTAGCTCAGC|1680       Aggggctggggatttagctcagt
+```
+
+thence:
+
+```bash
+ awk '{s=0; refseq=toupper($2); split($1,a,"|"); if (a[7]==refseq) s=1; print a[1]"\t"a[2]"\t"a[3]"\t"a[1]"|"a[2]"|"a[3]"|"a[4]"|"a[5]"|"a[6]"|"a[7]"|"a[8]"|"refseq"|BNLX:"s}' both_sorted_BNLX_ref.bed | fastaFromBed -s -name -tab -fi /data/helicos/reference/rn5/SHRHGenome/SHRH_rn5_Genome.fa -bed stdin -fo both_sorted_ref.bed
+[flinks@phenogen realign]$ head both_sorted_ref.bed
+chr1|23311|23327|:4:3:0:1:5:7:0|20|-|TGTTTGGGTATTGGCC|293|TGTTTAGGTATTGGCC|BNLX:0       ggccaatacctaaaca
+chr1|24861|24878|:2:5:0:2:9:7:0|25|-|ATGTTTGGGTATTGGCC|231|ATGTTTAGGTATTGGCC|BNLX:0     ggccaatacctaaacat
+chr1|24861|24877|:4:3:0:1:5:7:0|20|-|TGTTTGGGTATTGGCC|293|TGTTTAGGTATTGGCC|BNLX:0       ggccaatacctaaaca
+chr1|28395|28415|:3:4:0:0:1:6:0|14|+|CAGTGGTAGAGGGCTTGCCT|171|CAGTGGTAGAGGGCTTGCCT|BNLX:1       cagtggtagagggcttgcct
+chr1|31907|31942|:4:3:0:3:4:4:0|18|-|GGTTGGGGATTTAGCTCAGTGGTAGAGCGCTTGCC|2000|GGTTGGGGATTTAGCTCAGTGGTAGAGCGCTTGCC|BNLX:1        ggcaagcgctctaccactgagctaaatccccaacc
+chr1|31908|31925|:3:2:0:0:4:1:0|10|-|AGTGGTAGAGCGCATGC|1837|AGTGGTAGAGCGCTTGC|BNLX:0    gcaagcgctctaccact
+chr1|32148|32176|:100:87:0:4:67:252:0|510|+|ATTTAGCTCAGTGGTAGAGCGCTTGCCT|1970|ATTTAGCTCAGTGGTAGAGCGCTTGCCT|BNLX:1       atttagctcagtggtagagcgcttgcct
+chr1|42648|42664|:5:1:0:3:4:3:0|16|+|GAGCAATGATGACCCC|56|GAGCAATGCTGACCCC|BNLX:0        gagcaatgctgacccc
+chr1|44982|45002|:1:16:0:1:7:20:0|45|-|CAGTGGTAGAGCGCTTGCCG|1847|CAGTGGTAGAGCGCTTGCCT|BNLX:0    aggcaagcgctctaccactg
+chr1|44998|45021|:4:1:0:1:2:5:0|13|-|AGGGGCTGGGGATTTAGCTCAGC|1680|AGGGGCTGGGGATTTAGCTCAGT|BNLX:0        actgagctaaatccccagccccT
+```
+
+and hence:
+
+```bash
+
 ```
 
 # Many features are represented by one or only a few reads.
