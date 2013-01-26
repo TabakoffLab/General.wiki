@@ -86,7 +86,12 @@ In previous versions of the samParser, I included a column for the number of mis
 First we will filter by number of reads, and by the weighting from the samples - that is, if one sample contributes the majority of the reads, they are removed. You can pipe in and out of the various bedtools programs, but I broke things up to make it easier to see what is going on. 
 
 ```bash
- awk '{ind=0; split($4,a,":"); for (i=2; i<length(a); i++) {if (a[i]>(.5*$5)) {ind=1; break;}} if ((ind==0) && ($5>9)) print }' both_sorted.bed | awk '{print $1"\t"$2"\t"$3"\t"$1"|"$2"|"$3"|"$4"|"$5"|"$6"|"$7"|"$8"\t"$5"\t"$6}' | fastaFromBed -s -name -tab -fi /data/helicos/reference/rn5/BNLXGenome/BNLX_rn5_Genome.fa -bed stdin -fo both_sorted_BNLX_ref.bed
+ awk '{ind=0; split($4,a,":"); for (i=2; i<length(a); i++) {if (a[i]>(.5*$5)) {ind=1; break;}} 
+if ((ind==0) && ($5>9)) print }' both_sorted.bed | 
+
+awk '{print $1"\t"$2"\t"$3"\t"$1"|"$2"|"$3"|"$4"|"$5"|"$6"|"$7"|"$8"\t"$5"\t"$6}'| 
+
+fastaFromBed -s -name -tab -fi /data/helicos/reference/rn5/BNLXGenome/BNLX_rn5_Genome.fa -bed stdin -fo both_sorted_BNLX_ref.bed
 ```
 Whence:
 
@@ -107,52 +112,39 @@ chr1|44998|45021|:4:1:0:1:2:5:0|13|-|AGGGGCTGGGGATTTAGCTCAGC|1680       Aggggctg
 thence:
 
 ```bash
- awk '{s=0; refseq=toupper($2); split($1,a,"|"); if (a[7]==refseq) s=1; print a[1]"\t"a[2]"\t"a[3]"\t"a[1]"|"a[2]"|"a[3]"|"a[4]"|"a[5]"|"a[6]"|"a[7]"|"a[8]"|"refseq"|BNLX:"s}' both_sorted_BNLX_ref.bed | fastaFromBed -s -name -tab -fi /data/helicos/reference/rn5/SHRHGenome/SHRH_rn5_Genome.fa -bed stdin -fo both_sorted_ref.bed
-[flinks@phenogen realign]$ head both_sorted_ref.bed
-chr1|23311|23327|:4:3:0:1:5:7:0|20|-|TGTTTGGGTATTGGCC|293|TGTTTAGGTATTGGCC|BNLX:0       ggccaatacctaaaca
-chr1|24861|24878|:2:5:0:2:9:7:0|25|-|ATGTTTGGGTATTGGCC|231|ATGTTTAGGTATTGGCC|BNLX:0     ggccaatacctaaacat
-chr1|24861|24877|:4:3:0:1:5:7:0|20|-|TGTTTGGGTATTGGCC|293|TGTTTAGGTATTGGCC|BNLX:0       ggccaatacctaaaca
+ awk '{s=0; refseq=toupper($2); split($1,a,"|"); if (a[7]==refseq) s=1; print a[1]"\t"a[2]"\t"a[3]"\t"a[1]"|"a[2]"|"a[3]"|"a[4]"|"a[5]"|"a[6]"|"a[7]"|"a[8]"|"refseq"|BNLX:"s"\t"0"\t"a[6]}' both_sorted_BNLX_ref.bed 
+| fastaFromBed -s -name -tab -fi /data/helicos/reference/rn5/SHRHGenome/SHRH_rn5_Genome.fa -bed stdin -fo both_sorted_ref.bed
+[[flinks@phenogen realign]$ head both_sorted_ref.bed
+chr1|23311|23327|:4:3:0:1:5:7:0|20|-|TGTTTGGGTATTGGCC|293|TGTTTAGGTATTGGCC|BNLX:0       tgtttaggtattggcc
+chr1|24861|24878|:2:5:0:2:9:7:0|25|-|ATGTTTGGGTATTGGCC|231|ATGTTTAGGTATTGGCC|BNLX:0     atgtttaggtattggcc
+chr1|24861|24877|:4:3:0:1:5:7:0|20|-|TGTTTGGGTATTGGCC|293|TGTTTAGGTATTGGCC|BNLX:0       tgtttaggtattggcc
 chr1|28395|28415|:3:4:0:0:1:6:0|14|+|CAGTGGTAGAGGGCTTGCCT|171|CAGTGGTAGAGGGCTTGCCT|BNLX:1       cagtggtagagggcttgcct
-chr1|31907|31942|:4:3:0:3:4:4:0|18|-|GGTTGGGGATTTAGCTCAGTGGTAGAGCGCTTGCC|2000|GGTTGGGGATTTAGCTCAGTGGTAGAGCGCTTGCC|BNLX:1        ggcaagcgctctaccactgagctaaatccccaacc
-chr1|31908|31925|:3:2:0:0:4:1:0|10|-|AGTGGTAGAGCGCATGC|1837|AGTGGTAGAGCGCTTGC|BNLX:0    gcaagcgctctaccact
+chr1|31907|31942|:4:3:0:3:4:4:0|18|-|GGTTGGGGATTTAGCTCAGTGGTAGAGCGCTTGCC|2000|GGTTGGGGATTTAGCTCAGTGGTAGAGCGCTTGCC|BNLX:1        ggttggggatttagctcagtggtagagcgcttgcc
+chr1|31908|31925|:3:2:0:0:4:1:0|10|-|AGTGGTAGAGCGCATGC|1837|AGTGGTAGAGCGCTTGC|BNLX:0    agtggtagagcgcttgc
 chr1|32148|32176|:100:87:0:4:67:252:0|510|+|ATTTAGCTCAGTGGTAGAGCGCTTGCCT|1970|ATTTAGCTCAGTGGTAGAGCGCTTGCCT|BNLX:1       atttagctcagtggtagagcgcttgcct
 chr1|42648|42664|:5:1:0:3:4:3:0|16|+|GAGCAATGATGACCCC|56|GAGCAATGCTGACCCC|BNLX:0        gagcaatgctgacccc
-chr1|44982|45002|:1:16:0:1:7:20:0|45|-|CAGTGGTAGAGCGCTTGCCG|1847|CAGTGGTAGAGCGCTTGCCT|BNLX:0    aggcaagcgctctaccactg
-chr1|44998|45021|:4:1:0:1:2:5:0|13|-|AGGGGCTGGGGATTTAGCTCAGC|1680|AGGGGCTGGGGATTTAGCTCAGT|BNLX:0        actgagctaaatccccagccccT
+chr1|44982|45002|:1:16:0:1:7:20:0|45|-|CAGTGGTAGAGCGCTTGCCG|1847|CAGTGGTAGAGCGCTTGCCT|BNLX:0    cagtggtagagcgcttgcct
+chr1|44998|45021|:4:1:0:1:2:5:0|13|-|AGGGGCTGGGGATTTAGCTCAGC|1680|AGGGGCTGGGGATTTAGCTCAGT|BNLX:0        Aggggctggggatttagctcagt
 ```
 
 and hence:
 
 ```bash
-
+awk '{s=0; refseq=toupper($2); split($1,a,"|"); if (a[7]==refseq) s=1; print a[1]"\t"a[2]"\t"a[3]"\t"a[4]"\t"a[5]"\t"a[6]"\t"a[7]"\t"a[8]"\t"a[9]"\t"a[10]"\t"refseq"\tSHRH:"s}' both_sorted_ref.bed 
+> both_sorted_fullRef.bed
 ```
 
-# Many features are represented by one or only a few reads.
-
-# Some features have only reads from one sample. 
-
-# Some features are represented only by multiple reads and multiple read sequences, none of which map uniquely to the genome.  
-
-Number 1 is easy to fix, just choose an RPKM/FPKM cutoff, or a number of reads cutoff. I decided that we need at least 5 reads for any one sequence in order to keep it. Number 2 is easy also; I chose 0.4 as a cutoff for the contribution of any one sample to a feature. Number 3 on the list is more difficult. See the first line of the file sample directly above. The feature represents some kind of expressed sequence and as such, it is interesting. 
-
-I did this:
+Now get rid of the pesky extra sequences and keep only those that matched at least one of the genomes perfectly. At the same time, we collapse all the information into the 4th column. 
 
 ```bash
-awk '{accept="T"; split($4,a,":"); for (i=2; i<=7; i++) {if (a[i] >= .5*a[8]) {accept="F"; break;}} if ((a[8]>=10)&&($5==0)&&(accept=="T")) print $1"\t"$2"\t"$3"\t"$4"|"$5"|"$6"|"$7"|"$8"\t"$8"\t"$6}' All_Aligned.sorted.BestScores.bed > Filtered_Perfect.bed
+awk '{split($10,B,":"); split($12,S,":"); if (B[2]+S[2] > 0) print $1"\t"$2"\t"$3"\t"$4"|"$5"|"$6"|"$7"|"$8"|"$10"|"$12"\t"0"\t"$6}' both_sorted_fullRef.bed 
+> both_precrammed.bed
 ```
 
-which yields a file that looks like this:
+Now we will use mergeBed in the bedtools package to concatenate overlapping reads and retain their information, via
 
 ```bash
-chr1    13564559        13564585        :5:5:0:5:6:4:25|0|+|CACGATCCTTCTGACCTTTTGGGTTT|8        8       +
-chr1    15004878        15004894        :90:89:0:65:110:125:479|0|-|ATTACTCTGGAAACCA|6  6       -
-chr1    15827058        15827074        :7:2:0:4:10:12:35|0|-|TTCAAGTAATCGAGGA|2        2       -
-```
-
-This allows us to use mergeBed in the bedtools package to concatenate overlapping reads and retain their information, via
-
-```bash
-mergeBed -s -nms -i Filtered_Reads.bed > Filtered_Reads_crammed.win
+mergeBed -s -nms -i both_precrammed.bed > both_crammed.win
 ```
 
 which gives us this kind of thing:
@@ -165,6 +157,12 @@ chr1    21603   21621   :0:1:0:0:1:0:2|-5|+|TGAAAGGCGGGAAAACC|77;:0:1:0:0:1:0:2|
 chr1    22263   22309   :0:0:0:0:2:0:2|0|+|TTTTAGAATTTAATGAAAATGAAGGCACAACATACCCAAACTTATG|142   +
 chr1    22331   22371   :0:0:0:0:1:0:1|0|+|GAGGAAAACTCATAGCTCTGAGT|1000;:0:0:0:0:1:0:1|0|+|GAGGAAAACTCATAGCTCTGAGTGCC|1000;:0:0:0:0:1:0:1|0|+|GAGTGCCTGCAGAAAGAAACA|1000 +
 ```
+
+################################
+!!!!!!!!!!!!!!!!!!!!!!!
+
+HERE is where I left off....I need to check the integrity of the snps, do they match the errors in the sequences?
+ #$lkjasfas;kljasdf;lk
 
 For each row, we split the fourth column on ";", and amalgamate the different characteristics of that feature (interval of concatenated read locations):
 chromosome, start, end, counts by sample, an indicator that tells if a single sample contributes more than 40% of the reads, the total read count for the feature, counts for the different reads, number of mapped locations for each read, mapping quality for each read (0 is perfect and it goes down from there), and the sequences themselves. Here is the script:
