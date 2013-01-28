@@ -63,7 +63,7 @@ Across all 6 samples, the small-RNA sequencing experiment yielded 96,330,384 tri
 |Total || 96,330,384 || 90,076,333 || 68,895,225 || 27,592,371
 |}
 
-Again, bowtie2 settings allowed up to 1000 alignments per read, and apparently report 1000 alignments for reads that aligned to more than 1000 locations (rather than discarding them, as I previously reported). A piece of the .sam file output:
+Again, bowtie2 settings allowed up to 1000 alignments per read, and reports the first 1000 alignments for reads that aligned to more than 1000 locations (rather than discarding them, as I previously reported). A piece of the .sam file output:
 
 ```bash
 >Lx3_CTCAGA:288764:1    256     chr13   95723976        0       48M     *       0       0       ATTTGTGGTTAAGAGGTAGAATTCTCGCCTGCCACGCGGGAGGCCCGG *       AS:i:-25        XS:i:-15        XN:i:0  XM:i:5  XO:i:0  XG:i:0  NM:i:5  MD:Z:2G0G6C2T29T4       YT:Z:UU
@@ -81,9 +81,9 @@ chr1    28395   28415   :3:4:0:0:1:6:0  14      +       CAGTGGTAGAGGGCTTGCCT    
 chr1    31907   31942   :4:3:0:3:4:4:0  18      -       GGTTGGGGATTTAGCTCAGTGGTAGAGCGCTTGCC     2000
 ```
 
-In previous versions of the samParser, I included a column for the number of mismatches between the read and the reference, as extracted from the sam file. Since the reads are aligned to two different genomes, it is possible that the number of mismatches differs between the two strains, so what I am going to do is use the bedtools program ''fastaFromBed'' to get the reference sequence for the location from each of the genomes, then check it against the read sequence. 
+In previous versions of the samParser, I included a column for the number of mismatches between the read and the reference, as extracted from the sam file. Since the reads are aligned to two different genomes, it is possible that the number of mismatches differs between the two strains, so what I am going to do is use the bedtools program ''fastaFromBed'' to get the reference sequence for the location from each of the genomes, then check it against the read sequence. Note that fastaFromBed grabs the stranded sequence if you ask it to so no need to reverse complement the read if it aligned to the - strand. 
 
-First we will filter by number of reads, and by the weighting from the samples - that is, if one sample contributes the majority of the reads, they are removed. You can pipe in and out of the various bedtools programs, but I broke things up to make it easier to see what is going on. 
+First we will filter by number of reads, and by the weighting from the samples. If there are fewer than 10 reads, or if one sample contributes the majority of the reads, that sequence is removed. You can pipe in and out of the various bedtools programs, but I broke things up to make it easier to see what is going on. 
 
 ```bash
  awk '{ind=0; split($4,a,":"); for (i=2; i<length(a); i++) {if (a[i]>(.5*$5)) {ind=1; break;}} 
@@ -150,19 +150,11 @@ mergeBed -s -nms -i both_precrammed.bed > both_crammed.win
 which gives us this kind of thing:
 
 ```bash
-chr1    20745   20761   :0:1:0:0:0:0:1|-5|+|TCTTAAGATATCTAGC|174        +
-chr1    21289   21306   :1:0:0:0:0:0:1|-5|+|ACAAAGCCAGCCTGACA|82        +
-chr1    21404   21420   :1:0:0:0:1:0:2|-5|+|GCACAGAAATATTGTC|130        +
-chr1    21603   21621   :0:1:0:0:1:0:2|-5|+|TGAAAGGCGGGAAAACC|77;:0:1:0:0:1:0:2|-5|+|TGAAAGGCGGGAAAACCA|70      +
-chr1    22263   22309   :0:0:0:0:2:0:2|0|+|TTTTAGAATTTAATGAAAATGAAGGCACAACATACCCAAACTTATG|142   +
-chr1    22331   22371   :0:0:0:0:1:0:1|0|+|GAGGAAAACTCATAGCTCTGAGT|1000;:0:0:0:0:1:0:1|0|+|GAGGAAAACTCATAGCTCTGAGTGCC|1000;:0:0:0:0:1:0:1|0|+|GAGTGCCTGCAGAAAGAAACA|1000 +
+chr1    28395   28415   :3:4:0:0:1:6:0|14|+|CAGTGGTAGAGGGCTTGCCT|171|BNLX:1|SHRH:1      +
+chr1    32148   32176   :100:87:0:4:67:252:0|510|+|ATTTAGCTCAGTGGTAGAGCGCTTGCCT|1970|BNLX:1|SHRH:1      +
+chr1    159118  159151  :11:9:0:1:7:14:0|42|+|TGGGGATTTAGCTCAGTGGTAGAGCGCTTGCCT|2000|BNLX:1|SHRH:1;:25:33:0:2:24:68:0|152|+|CTCAGTGGTAGAGCGCTTGCCT|2000|BNLX:1|SHRH:1;:5:5:0:2:7:12:0|31|+|GGTAGAGCGCTTGCCT|1967|BNLX:1|SHRH:1   +
+chr1    186398  186427  :2:6:0:0:0:8:0|16|+|GATTTAGCTCAGTGGTAGAGCTCTTGCCT|720|BNLX:1|SHRH:1;:6:0:0:0:3:6:0|15|+|CAGTGGTAGAGCTCTTGCCT|866|BNLX:1|SHRH:1   +
 ```
-
-################################
-!!!!!!!!!!!!!!!!!!!!!!!
-
-HERE is where I left off....I need to check the integrity of the snps, do they match the errors in the sequences?
- #$lkjasfas;kljasdf;lk
 
 For each row, we split the fourth column on ";", and amalgamate the different characteristics of that feature (interval of concatenated read locations):
 chromosome, start, end, counts by sample, an indicator that tells if a single sample contributes more than 40% of the reads, the total read count for the feature, counts for the different reads, number of mapped locations for each read, mapping quality for each read (0 is perfect and it goes down from there), and the sequences themselves. Here is the script:
