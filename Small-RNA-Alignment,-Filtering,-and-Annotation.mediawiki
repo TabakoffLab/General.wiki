@@ -132,150 +132,109 @@ and hence:
 ```bash
 awk '{s=0; refseq=toupper($2); split($1,a,"|"); if (a[7]==refseq) s=1; print a[1]"\t"a[2]"\t"a[3]"\t"a[4]"\t"a[5]"\t"a[6]"\t"a[7]"\t"a[8]"\t"a[9]"\t"a[10]"\t"refseq"\tSHRH:"s}' both_sorted_ref.bed 
 > both_sorted_fullRef.bed
+
+head both_sorted_fullRef.bed
+chr1    23311   23327   :4:3:0:1:5:7:0  20      -       TGTTTGGGTATTGGCC        293     TGTTTAGGTATTGGCC        BNLX:0  TGTTTAGGTATTGGCC        SHRH:0
+chr1    24861   24878   :2:5:0:2:9:7:0  25      -       ATGTTTGGGTATTGGCC       231     ATGTTTAGGTATTGGCC       BNLX:0  ATGTTTAGGTATTGGCC       SHRH:0
+chr1    24861   24877   :4:3:0:1:5:7:0  20      -       TGTTTGGGTATTGGCC        293     TGTTTAGGTATTGGCC        BNLX:0  TGTTTAGGTATTGGCC        SHRH:0
+chr1    28395   28415   :3:4:0:0:1:6:0  14      +       CAGTGGTAGAGGGCTTGCCT    171     CAGTGGTAGAGGGCTTGCCT    BNLX:1  CAGTGGTAGAGGGCTTGCCT    SHRH:1
 ```
 
-Now get rid of the pesky extra sequences and keep only those that matched at least one of the genomes perfectly. At the same time, we collapse all the information into the 4th column. 
+Recall that 1=no mismatches. 
+Now get rid of the pesky extra sequences and keep only those that matched at least one of the genomes perfectly (although how do you interpret those that match only one?) (script not shown). 
 
 ```bash
-awk '{split($10,B,":"); split($12,S,":"); if (B[2]+S[2] > 0) print $1"\t"$2"\t"$3"\t"$4"|"$5"|"$6"|"$7"|"$8"|"$10"|"$12"\t"0"\t"$6}' both_sorted_fullRef.bed 
-> both_precrammed.bed
+head both_Strains_filtered_reads.bed
+chr1    28395   28415   :3:4:0:0:1:6:0  14      +       CAGTGGTAGAGGGCTTGCCT    171     BNLX:1  SHRH:1
+chr1    31907   31942   :4:3:0:3:4:4:0  18      -       GGTTGGGGATTTAGCTCAGTGGTAGAGCGCTTGCC     2000    BNLX:1  SHRH:1
+chr1    32148   32176   :100:87:0:4:67:252:0    510     +       ATTTAGCTCAGTGGTAGAGCGCTTGCCT    1970    BNLX:1  SHRH:1
+chr1    62854   62883   :125:123:0:11:76:220:0  555     -       GATTTAGCTCAGTGGTAGAGCGCTTGCCT   2000    BNLX:1  SHRH:1
+```
+
+Here's the big trick: the bedtools program mergeBed merges overlapping genomic intervals into a single interval, and if you tell it to, it will report all of the names of the intervals that were merged into the single interval. Our plan then is to pack all of the information we want to preserve into the name (4th column) of the bed file above. Once we have these features, we want to sort them
+
+```bash
+awk '{split($10,B,":"); split($12,S,":"); if (B[2]+S[2] > 0) print $1"\t"$2"\t"$3"\t"$1"|"$2"|"$3"|"$4"|"$5"|"$6"|"$7"|"$8"|"$10"|"$12"\t"0"\t"$6}' both_Strains_filtered_reads.bed > both_Strains_precrammed.bed
 ```
 
 Now we will use mergeBed in the bedtools package to concatenate overlapping reads and retain their information, via
 
 ```bash
-mergeBed -s -nms -i both_precrammed.bed > both_crammed.win
+mergeBed -s -nms -i both_Strains_precrammed.bed > both_Strains_crammed.win
 ```
 
 which gives us this kind of thing:
 
 ```bash
-chr1    28395   28415   :3:4:0:0:1:6:0|14|+|CAGTGGTAGAGGGCTTGCCT|171|BNLX:1|SHRH:1      +
-chr1    32148   32176   :100:87:0:4:67:252:0|510|+|ATTTAGCTCAGTGGTAGAGCGCTTGCCT|1970|BNLX:1|SHRH:1      +
-chr1    159118  159151  :11:9:0:1:7:14:0|42|+|TGGGGATTTAGCTCAGTGGTAGAGCGCTTGCCT|2000|BNLX:1|SHRH:1;:25:33:0:2:24:68:0|152|+|CTCAGTGGTAGAGCGCTTGCCT|2000|BNLX:1|SHRH:1;:5:5:0:2:7:12:0|31|+|GGTAGAGCGCTTGCCT|1967|BNLX:1|SHRH:1   +
-chr1    186398  186427  :2:6:0:0:0:8:0|16|+|GATTTAGCTCAGTGGTAGAGCTCTTGCCT|720|BNLX:1|SHRH:1;:6:0:0:0:3:6:0|15|+|CAGTGGTAGAGCTCTTGCCT|866|BNLX:1|SHRH:1   +
+chr1    28395   28415   chr1|28395|28415|:3:4:0:0:1:6:0|14|+|CAGTGGTAGAGGGCTTGCCT|171|SHRH:1|   +
+chr1    32148   32176   chr1|32148|32176|:100:87:0:4:67:252:0|510|+|ATTTAGCTCAGTGGTAGAGCGCTTGCCT|1970|SHRH:1|   +
+chr1    159118  159151  chr1|159118|159151|:11:9:0:1:7:14:0|42|+|TGGGGATTTAGCTCAGTGGTAGAGCGCTTGCCT|2000|SHRH:1|;chr1|159129|159151|:25:33:0:2:24:68:0|152|+|CTCAGTGGTAGAGCGCTTGCCT|2000|SHRH:1|;chr1|159135|159151|:5:5:0:2:7:12:0|31|+|GGTAGAGCGCTTGCCT|1967|SHRH:1| 
 ```
 
 For each row, we split the fourth column on ";", and amalgamate the different characteristics of that feature (interval of concatenated read locations):
-chromosome, start, end, counts by sample, an indicator that tells if a single sample contributes more than 40% of the reads, the total read count for the feature, counts for the different reads, number of mapped locations for each read, mapping quality for each read (0 is perfect and it goes down from there), and the sequences themselves. Here is the script:
+chromosome, start, end, counts by sample, an indicator that tells if a single sample contributes more than 40% of the reads, the total read count for the feature, counts for the different reads, number of mapped locations for each read, mapping quality for each read by strain, . Here is the script:
 
 ```bash
 awk '{
-skewInd="N"; 
-split("0,0,0,0,0,0,0",counts,","); 
-split("",seqCounts,""); 
-split("",seqs,""); 
-split("",uniq,""); 
-split("",qual,""); 
-split($4,a,";"); 
-for (i in a) {
-  split(a[i],b,"|"); 
-  split(b[1],c,":"); 
-  for (j=2; j<=length(c); j++) 
-    counts[j]=counts[j]+c[j]; 
-  seqCounts[i]=c[8]; 
-  seqs[i]=b[4]; 
-  uniq[i]=b[5]; 
-  qual[i]=b[2]; 
-} 
-printf $1"\t"$2"\t"$3"\t"; 
-for (k=2; k<length(counts); k++) {
-  if (counts[k]>=.5*counts[8]) skewInd="X"; 
-  printf counts[k]":";
-} 
-printf "\t"skewInd"\t"; 
-printf counts[8]"\t"; 
-for (i in seqCounts) 
-  printf seqCounts[i]"|"; 
-printf "\t"; 
-for (i in uniq) 
-  printf uniq[i]"|"; 
-printf "\t"; 
-for (i in qual) 
-  printf qual[i]"|"; 
-printf "\t"; 
-for (i in seqs) 
-  printf seqs[i]"|"; 
-printf $5"\n"
-}' Filtered_Perfect_crammed.win > Filtered_Perfect_recrammed.win
+split("0,0,0,0,0,0,0",counts,",");
+split("",seqCounts,"");
+split("",seqs,"");
+split("",uniq,"");
+split("",Bqual,"");
+split("",Squal,"");
+split($4,a,";");
+for (i=1; i<=length(a); i++) {
+  split(a[i],b,"|");
+  split(b[4],c,":");
+  split(b[9],B,":")
+  split(b[10],S,":")
+  for (j=2; j<8; j++)
+    counts[j-1]=counts[j-1]+c[j];
+  counts[7]=counts[7]+b[5]
+  seqCounts[i]=b[5];
+  seqs[i]=b[7];
+  uniq[i]=b[8];
+  Bqual[i]=B[2];
+  Squal[i]=S[2];
+}
+printf $1"\t"$2"\t"$3"\t";
+for (i=1; i<7; i++)
+  printf counts[i]":"
+printf "\t"counts[7]"\t"
+for (i in seqCounts)
+  printf seqCounts[i]"|";
+printf "\t";
+for (i in uniq)
+  printf uniq[i]"|";
+printf "\t";
+for (i in Bqual)
+  printf Bqual[i]"|";
+printf "\t";
+for (i in Squal)
+  printf Squal[i]"|";
+printf "\t";
+for (i in seqs)
+  printf seqs[i]"|";
+printf "\t"$5"\n"
+}' both_Strains_crammed.win > both_Strains_decrammed.bed
 ```
-
-The results look like this:
+Intersect the result with our various annotation sources:
 
 ```bash
-chr1    3640790 3640806 5:4:0:5:1:3:    N       18      18|     1|      0|      GATAGGCGGGAGCCCA|
-chr1    3684478 3684501 27:20:0:8:12:21:        N       88      78|10|  10|10|  0|0|    CGGCGTCCGTGCGCCGACGCGAC|GGCGTCCGTGCGCCGACGCGAC|
-chr1    3777851 3777874 27:20:0:8:12:21:        N       88      78|10|  10|10|  0|0|    CGGCGTCCGTGCGCCGACGCGAC|GGCGTCCGTGCGCCGACGCGAC|
-chr1    9038309 9038325 9:2:0:2:6:5:    N       24      24|     4|      0|      AGAAAGCATCTGGCCT|
-```
-
-That gave us 6,596 genomic locations. 
-The first filter will be the sample bias one: keep
-
-==A Plan==
-1. Merge best score intervals (those intervals defined by all best alignments of reads)
-2. get the read counts for all reads 
-3. remove those with low rpkm
-
-```bash
-awk '{ if ($5=="N") print }' All_Aligned_recrammed.win | 
-awk '{
-map=1000; 
-perf=-100; 
-rpkm=($6*1000)/(90*($3-$2)); 
-split($8,a,"|"); 
-split($9,b,"|"); 
-for (i=1; i<length(a); i++) 
-  if (a[i]<map) 
-    map=a[i]; 
-for (j=1; j<length(b); j++) 
-  if (b[j]>perf) 
-    perf=b[j]; 
-print $0"\t"map"\t"perf"\t"rpkm
-}'
-```
-
-This gives us fields for minimum mappability (smallest number of alignment locations across all reads in the feature), maximum alignment score (best score among all reads on the feature), and rpkm (based on 90 million reads.
-
-Okay, we'll look at this tomorrow.
-==Distance==
-
-I wrote a script to find the Hamming distance between sequences of the same length. In the initial form, it needs the raw sequences and the counts for each sequence, which I obtain from the concatenated fasta file (previously described? ask me about it) as follows:
-
-```bash
-awk '{s=0; getline seq; split($0,a,">"); for (i=2; i<=length(a); i++) {split(a[i],b,":"); s=s+b[3];} print seq"\t"s}' All_Samples.concat.fa | sort -k1d,1 > All_Sequences_With_Counts.txt &
-```
-
-I did this:
-
-```bash
-intersectBed -f .501 -a Filtered_Perfect_recrammed.win -b ../ncRNARef/NonRatRefSeqNCRNA.win | coverageBed -a ../ncRNARef/NonRatRefSeqNCRNA.win -b stdin > FP_NonRatRefSeq.cov
-[flinks@phenogen spuriousFeatures]$ intersectBed -f .501 -a Filtered_Perfect_recrammed.win -b ../ncRNARef/RepeatMaskNCRNA.win | coverageBed -a ../ncRNARef/RepeatMaskNCRNA.win -b stdin > FP_RepeatMask.cov
-[flinks@phenogen spuriousFeatures]$ intersectBed -f .501 -a Filtered_Perfect_recrammed.win -b ../ncRNARef/AlignedSequencesNCRNA_stranded.win | coverageBed -a ../ncRNARef/AlignedSequencesNCRNA_stranded.win -b stdin > FP_AlignedNCRNA.cov
+intersectBed -a both_Strains_decrammed.bed -b NCRNA.NonRatRefSeqRN5.bed -wa -wb > bothHits/bothHit_NonRatRefSeq.bed
+intersectBed -a both_Strains_decrammed.bed -b NCRNA.RefSeqRN5.bed -wa -wb > bothHits/bothHit_RefSeq.bed
+intersectBed -a both_Strains_decrammed.bed -b piRNA.bed -wa -wb > bothHits/bothHit_piRNA.bed
+intersectBed -a both_Strains_decrammed.bed -b mirDeepPredicted.bed -wa -wb > bothHits/bothHit_mirDeep.bed
+intersectBed -a both_Strains_decrammed.bed -b NCRNA.RepeatMaskRNA.bed -wa -wb > bothHits/bothHit_RepeatMaskRNA.bed
+intersectBed -a both_Strains_decrammed.bed -b NCRNA.RepeatMaskMisc.bed -wa -wb > bothHits/bothHit_RepeatMaskMisc.bed
+intersectBed -a both_Strains_decrammed.bed -b NCRNA.Ensembl.bed -wa -wb > bothHits/bothHit_Ensembl.bed
 ```
 
 
 
 
 
-First a definition: the Hamming distance Hd between two sequences of equal length is the minimum number of base substitutions necessary to transform one sequence into the other. Given
-
-X = ABC
-
-Y = ABD
-
-Z = CBA
-
-we have Hd(X,Y) = 1 and Hd(X,Z) = Hd(Y,Z) = 2. 
-
-Our small RNA experiment has over 3.6 million reads with the 22-nucleotide sequence AAGCTGCCAGTTGAAGAACTGT, the sequence for the mature miRNA mir-22. Several other loci have read counts in the millions, and at least 50 loci have read counts over 100,000. Assume that the base-wise sequencing error rate is 1% (a number that has been previously reported as an error rate for this type of data [citation needed!]), that errors occur uniformly across the read, and that specific nucleotide substitutions are equally likely. There are 66 possible 1-error read sequences, so we can expect about (3.6E6/b(0,22,.01))*b(1,22,.01)/66 ~= 12,000 1-error reads of each type. Here b(a,b,p) is the binomial probability for exactly a out of b hits, with probability p. By the way, I think the true base error rate is considerably less than 0.01. 
-
-The image below shows reads that aligned to the genome uniquely but not perfectly - note that all but one mismatch in the second place. 
-
-[[https://raw.github.com/TabakoffLab/General/master/WikiImages/RNASeqImages/SpuriousReads.png]]
-
-In a lab meeting in July 2012, I argued that the reads in the above window are actually mis-sequenced reads that were expressed by the mir-26a gene. The point being that reads with sequencing errors can give rise to false positives for expressed loci and give misleading information about post-transcriptional modification. 
 
 
 
-I would like to point out that the small RNA sequencing experiment yielded 9,370,574 distinct read sequences of length <math> \{ \leq 17 }\ </math> after adapter trimming but prior to aligning.  I am also trying to get math symbols to work in the wiki. 
+
