@@ -15,7 +15,7 @@ Welcome to the General wiki!
 ===Next Generation Sequencing===
 
 ====DNA-Seq====
-
+*[[HxB Parentals]]
 ====RNA-Seq====
 =====Illumina=====
 ======HXB Parentals=======
@@ -23,7 +23,7 @@ Welcome to the General wiki!
 *[[PolyA mRNA Illumina]]
 *[[Small RNA]]
 **[[Trimming and Post-processing-Small RNA]]
-**[[Error Rate and False Signals]]
+**[[Small RNA Alignment, Filtering, and Annotation]]
 ====== Universal Human Reference=======
 *[[Total RNA Illumina]]
 *[[Strand-Specific Total RNA Illumina]]
