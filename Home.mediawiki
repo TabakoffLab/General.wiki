@@ -15,7 +15,7 @@ Welcome to the General wiki!
 ===Next Generation Sequencing===
 
 ====DNA-Seq====
-*[[HxB Parentals]]
+*[[HxB Parentals - DNA]]
 ====RNA-Seq====
 =====Illumina=====
 ======HXB Parentals=======
