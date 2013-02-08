@@ -6,6 +6,6 @@ fastaFromBed -name -fi /data/helicos/reference/rn5/noRandom/rn5_No_Random.fa -be
 python3 codingSequenceAssembler.py references/RefSeqRN5Exons.fa test.exons.fa test.prot.fa
 ```
 
-I do not understand why this works - I thought that the reference file was 1- based, so I adjusted and made the bed file 0-based...
+
 
 
