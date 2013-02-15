@@ -15,11 +15,19 @@
 ###Create new MPS files (Eliminate.Probes.R, updatingFullTransFile.R, and creating new *.mps file.txt)
 ###Reformat new PGF file (creating new PGF file.txt)
 
-#Normalize Rat Exon Array data using new mask
-#Calculate heritability
-#Calculate eQTL with genome-wide pvalues
-#Calculate eQTL with locus-specific pvalues
-#Generate LOD plots
+#Normalize Rat Exon Array data using new mask (coreTrans, fullPS, fullTrans, and allTrans)
+##Run APT command to generate DABG values and RMA values (APT normalization.Step1.txt)
+##Apply batch effects adjustment (batchAdjustment.Step2.R and ComBat.R)
+##Generate files for PhenoGen including heritability (heritabilityAndResourceFiles.Step3.R)
+#Calculate eQTL with genome-wide pvalues (coreTrans and fullPS)
+##Generate input files for QTLReaper (eQTLanalysis.ratExon.R)
+##Run QTLReaper to calculate maximum LOD scores and permutation p-values (eQTLanalysis.ratExon.R and qtlReaper.rn5.py and qtlReaper.BAT.rn5.py)
+##Generate input files for calculating confidence intervals in QTLReaper (eQTLanalysis.ratExon.R)
+##Run QTLReaper to calculate bootstrap confidence intervals for eQTL with p>=0.10 (eQTLanalysis.ratExon.R and bootConf.qtlReaper.rn5.py and bootConf.qtlReaper.BAT.rn5.py and bootConf2.qtlReaper.rn5.py and bootConf2.qtlReaper.BAT.rn5.py)  **need to consolidate python programs in the future
+##Merge all results into a file with appropriate format for PhenoGen (eQTLanalysis.ratExon.R)
+
+#Calculate eQTL with locus-specific pvalues - not done yet for rn5
+#Generate LOD plots - not done yet for rn5
 
 ==Executing the Above Steps==
 
