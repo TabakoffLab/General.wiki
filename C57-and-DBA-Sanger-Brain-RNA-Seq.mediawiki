@@ -1,0 +1,13 @@
+=Introduction=
+
+Whole brain RNA-Seq data is available from the Sanger Institute WEBSITE.
+MORE DETAIL ABOUT HOW DATA WAS GENERATED
+REFERENCE
+
+=Download=
+8 files were downloaded from the Sanger Institute server
+
+=Alignment=
+=Transcriptome Reconstruction=
+=Quantitation=
+=Differential Expression=
