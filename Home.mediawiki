@@ -30,6 +30,8 @@ Welcome to the General wiki!
 *[[Strand-Specific Total RNA Illumina]]
 =====Helicos=====
 *[[Helicos Track on the Phenogen Site]]
+=====Sanger Institute=====
+
 ==Tools==
 
 ===Git===
