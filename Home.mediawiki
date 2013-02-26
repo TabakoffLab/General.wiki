@@ -92,6 +92,7 @@ Camtasia is Screen Recording and Video Editing Software
 
 [[GenomicFeaturesAndRanges]]
 
+[[GenomicRangesExample]]
 
 
 ==Glossary==
