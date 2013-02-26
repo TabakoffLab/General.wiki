@@ -33,3 +33,14 @@ bioMartExonsByTranscript <- renameSeqlevels(bioMartExonsByTranscript,chromRename
 
 
 ===Cufflinks===
+
+[[cuffToDB]]
+
+This part uses the R program cuffToDB.R.  The cufflinks file is a gtf file called combined.polyA.17Jan13.gtf.
+<pre>
+source('cuffToDB.R')
+gtfFile <- 'combined.polyA.17Jan13.gtf'
+cuffLinksTxdb <- cuff2db(gtfFile)
+cufflinksExonsByTranscript <- exonsBy(cuffLinksTxdb,by="tx")
+
+</pre>
