@@ -5,7 +5,8 @@ This is is an example of using Genomic Ranges and Genomic Features to match tran
 ==Make Transcript Databases==
 
 First define a few things.
- chromRename is required because the ensembl transcript database from bioMart uses, for example, "1" instead of "chr1"
+
+chromRename is required because the ensembl transcript database from bioMart uses, for example, "1" instead of "chr1"
 
 newSeqLevelsToKeep and oldSeqLevelsToKeep are used to limit the chromosomes used in the transcript databases.
 
@@ -24,10 +25,7 @@ refGeneExonsByTranscript <- keepSeqlevels(refGeneExonsByTranscript,newSeqLevelsT
 ===Ensembl from BioMart===
 
 <pre>
-bioMartEnsemblRn5 <- makeTranscriptDbFromBiomart(
-biomart="ENSEMBL_MART_ENSEMBL",
-                          dataset='rnorvegicus_gene_ensembl',
-                          host="uswest.ensembl.org")
+bioMartEnsemblRn5 <- makeTranscriptDbFromBiomart(biomart="ENSEMBL_MART_ENSEMBL", dataset='rnorvegicus_gene_ensembl', host="uswest.ensembl.org")
 bioMartExonsByTranscript <- exonsBy(bioMartEnsemblRn5,by="tx")
 bioMartExonsByTranscript <- keepSeqlevels(bioMartExonsByTranscript,oldSeqLevelsToKeep)
 bioMartExonsByTranscript <- renameSeqlevels(bioMartExonsByTranscript,chromRename)
