@@ -44,3 +44,21 @@ cuffLinksTxdb <- cuff2db(gtfFile)
 cufflinksExonsByTranscript <- exonsBy(cuffLinksTxdb,by="tx")
 
 </pre>
+
+==Extract Names from Transcript Databases==
+
+===Ref Gene===
+<pre>
+refGeneTranscript_IDs <- names(refGeneExonsByTranscript)
+refGeneTranscriptNames <- select(rn5RefGeneUCSC,keys=refGeneTranscript_IDs, cols="TXNAME",keytype="TXID")
+</pre>
+===Ensembl===
+<pre>
+ensemblTranscript_IDs <- names(bioMartExonsByTranscript)
+ensemblTranscriptNames <- select(bioMartEnsemblRn5,keys=ensemblTranscript_IDs, cols="TXNAME",keytype="TXID")
+</pre>
+===Cufflinks===
+<pre>
+cufflinksTranscript_IDs <- names(cufflinksExonsByTranscript)
+cufflinksTranscriptNames <- select(cuffLinksTxdb,keys=cufflinksTranscript_IDs, cols="TXNAME",keytype="TXID")
+</pre>
