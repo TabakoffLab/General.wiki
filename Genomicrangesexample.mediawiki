@@ -8,7 +8,7 @@ First define a few things.
 
 chromRename is required because the ensembl transcript database from bioMart uses, for example, "1" instead of "chr1"
 
-newSeqLevelsToKeep and oldSeqLevelsToKeep are used to limit the chromosomes used in the transcript databases.
+newSeqLevelsToKeep and oldSeqLevelsToKeep are used to limit the chromosomes saved in the transcript databases.
 
 
 
