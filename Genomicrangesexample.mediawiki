@@ -2,3 +2,10 @@
 
 This is is an example of using Genomic Ranges and Genomic Features to match transcript ID's produced with cufflinks to transcript ID's from other sources.
 
+==Make Transcript Databases==
+
+===UCSC Ref Gene===
+
+===Ensembl from BioMart===
+
+===Cufflinks===
