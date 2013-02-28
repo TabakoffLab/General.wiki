@@ -27,11 +27,16 @@ The perl script is runPlink.pl.  Some inputs are required and right now they are
 
 
 *$tissue
-$inputFileName
-$tmpFileName
-$outputFileName
-$pedmapFileName
-$mapFileName
-$plinkOutputFileName
-$startLine
-$stopLine
+** Tissue, for example BAT
+*$inputFileName
+** Input file name including the directory.
+** Example name: /data/clemensl/plink/inputfile/HXBBXH.BAT.ensemblTrans.txt
+*$tmpFileName
+** This file is used by plink. It represents one line of the input file.  
+** Example name:
+*$outputFileName
+*$pedmapFileName
+*$mapFileName
+*$plinkOutputFileName
+*$startLine
+*$stopLine
