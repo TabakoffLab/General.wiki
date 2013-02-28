@@ -56,3 +56,11 @@ The perl script is runPlink.pl.  Some inputs are required and right now they are
 
 ===Step 3b: run the perl script===
  perl runPlink.pl
+
+==Step 4: Create external database tables in Oracle==
+
+In this step, take the data from the output files directory and create Oracle external tables from them.
+
+==Step 4a: Organize and copy the output files==
+
+==Step 4b: Create external tables==
