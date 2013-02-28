@@ -38,8 +38,13 @@ The perl script is runPlink.pl.  Some inputs are required and right now they are
 ** Output file name
 ** Example name: /data/clemensl/plink/outputfiles/locusSpecificPvalues.HXBBXH.brain.ensemblTrans.txt
 *$pedmapFileName
+** ped and map file name without extension
+** Example: /data/clemensl/plink/pedmapfiles/LXSmice
 *$mapFileName
+** map file name with extension
+** Example: /data/clemensl/plink/pedmapfiles/LXSmice.map
 *$plinkOutputFileName
+
 *$startLine
 ** Line in input file to start on.
 ** Used to run only a portion of the input file at a time
