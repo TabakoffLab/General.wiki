@@ -39,4 +39,10 @@ The perl script is runPlink.pl.  Some inputs are required and right now they are
 *$mapFileName
 *$plinkOutputFileName
 *$startLine
+** Line in input file to start on.
+** Used to run only a portion of the input file at a time
+** This is because running the entire file will take a long time
 *$stopLine
+** Line in input file to stop on.
+** Used to run only a portion of the input file at a time
+** This is because running the entire file will take a long time
