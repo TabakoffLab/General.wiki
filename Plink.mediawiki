@@ -57,10 +57,36 @@ The perl script is runPlink.pl.  Some inputs are required and right now they are
 ===Step 3b: run the perl script===
  perl runPlink.pl
 
-==Step 4: Create external database tables in Oracle==
+==Step 4: Create SNP table in Oracle==
+
+
+==Step 5: Create eQTL database table in Oracle==
 
 In this step, take the data from the output files directory and create Oracle external tables from them.
 
-==Step 4a: Organize and copy the output files==
+==Step 5a: Organize and copy the output files==
 
-==Step 4b: Create external tables==
+There may be multiple output files.  They need to be organized and copied to the directory 
+
+ /data/userFiles/OracleExternalFiles/Development
+
+Here is an example of how to organize the file names:
+
+<pre>
+locusSpecificPvalues.HXBBXH.BAT.ensemblTrans1.txt    locusSpecificPvalues.HXBBXH.heart.ensemblTrans3.txt
+locusSpecificPvalues.HXBBXH.BAT.ensemblTrans2.txt    locusSpecificPvalues.HXBBXH.heart.ensemblTrans4.txt
+locusSpecificPvalues.HXBBXH.BAT.ensemblTrans3.txt    locusSpecificPvalues.HXBBXH.liver.ensemblTrans1.txt
+locusSpecificPvalues.HXBBXH.BAT.ensemblTrans4.txt    locusSpecificPvalues.HXBBXH.liver.ensemblTrans2.txt
+locusSpecificPvalues.HXBBXH.brain.ensemblTrans1.txt  locusSpecificPvalues.HXBBXH.liver.ensemblTrans3.txt
+locusSpecificPvalues.HXBBXH.brain.ensemblTrans2.txt  locusSpecificPvalues.HXBBXH.liver.ensemblTrans4.txt
+locusSpecificPvalues.HXBBXH.brain.ensemblTrans3.txt  locusSpecificPvalues.LXS.brain.ensemblTrans1.txt
+locusSpecificPvalues.HXBBXH.brain.ensemblTrans4.txt  locusSpecificPvalues.LXS.brain.ensemblTrans2.txt
+locusSpecificPvalues.HXBBXH.brain.ensemblTrans.txt   locusSpecificPvalues.LXS.brain.ensemblTrans3.txt
+locusSpecificPvalues.HXBBXH.heart.ensemblTrans1.txt  locusSpecificPvalues.LXS.brain.ensemblTrans4.txt
+locusSpecificPvalues.HXBBXH.heart.ensemblTrans2.txt  locusSpecificPvalues.LXS.brain.ensemblTrans5.txt
+
+</pre>
+
+==Step 5b: Create external tables==
+
+There is a package called locationspecificeqtl which 
