@@ -59,12 +59,19 @@ The perl script is runPlink.pl.  Some inputs are required and right now they are
 
 ==Step 4: Create SNP table in Oracle==
 
+In this step, use the map file to populate a SNP table in Oracle.  
+
+===Step 4a: Copy the map file===
+
+===Step 4b: Create an external SNP table===
+
+===Step 4c: Create a (non-external) table for SNP data===
 
 ==Step 5: Create eQTL database table in Oracle==
 
-In this step, take the data from the output files directory and create Oracle external tables from them.
+In this step, take the data from the output files directory and create Oracle external tables from them.  After that, populate a table for the eQTL data in Oracle (not external)
 
-==Step 5a: Organize and copy the output files==
+===Step 5a: Organize and copy the output files===
 
 There may be multiple output files.  They need to be organized and copied to the directory 
 
@@ -87,6 +94,6 @@ locusSpecificPvalues.HXBBXH.heart.ensemblTrans2.txt  locusSpecificPvalues.LXS.br
 
 </pre>
 
-==Step 5b: Create external tables==
+===Step 5b: Create external tables===
 
 There is a package called locationspecificeqtl which 
