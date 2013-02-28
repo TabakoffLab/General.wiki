@@ -1,0 +1,24 @@
+[[Home]]
+
+This page says how to run plink to get eQTL results for Circos Plots
+
+==Step 1: Obtain ped and map files==
+
+Laura Saba supplies the ped and map files.  These files should be placed in the directory 
+
+ /data/clemensl/plink/pedmapfiles
+
+==Step 2: Obtain other input files==
+
+Laura Saba supplies the input files, for example HXBBXH.brain.ensemblTrans.txt.  These files should be 
+placed in the directory 
+
+ /data/clemensl/plink/inputflesSave
+
+==Step 3: Run perl script==
+
+Run the perl script runPlink.pl which runs plink repeatedly and places the resulting data in the directory 
+
+ /data/clemensl/plink/outputfiles
+
+===Step 3a: Define inputs to perl script===
