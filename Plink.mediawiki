@@ -63,9 +63,20 @@ In this step, use the map file to populate a SNP table in Oracle.
 
 ===Step 4a: Copy the map file===
 
+copy the map file to 
+ /data/userFiles/OracleExternalFiles/Development
+
+Use chmod to give access to do everything to the map file to the user Oracle.
+
 ===Step 4b: Create an external SNP table===
 
+There is a package called LocationSpecificEQTL on Development in Oracle. 
+
+LOADSNPS is only partially written, it seems.  It shows how to create the external SNPS table.
+
 ===Step 4c: Create a (non-external) table for SNP data===
+
+Insert the data into the SNPS table from the external SNPS table.
 
 ==Step 5: Create eQTL database table in Oracle==
 
