@@ -30,11 +30,13 @@ The perl script is runPlink.pl.  Some inputs are required and right now they are
 ** Tissue, for example BAT
 *$inputFileName
 ** Input file name including the directory.
-** Example name: /data/clemensl/plink/inputfile/HXBBXH.BAT.ensemblTrans.txt
+** Example name: /data/clemensl/plink/inputfiles/HXBBXH.BAT.ensemblTrans.txt
 *$tmpFileName
 ** This file is used by plink. It represents one line of the input file.  
 ** Example name:
 *$outputFileName
+** Output file name
+** Example name: /data/clemensl/plink/outputfiles/locusSpecificPvalues.HXBBXH.brain.ensemblTrans.txt
 *$pedmapFileName
 *$mapFileName
 *$plinkOutputFileName
