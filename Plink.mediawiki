@@ -44,7 +44,7 @@ The perl script is runPlink.pl.  Some inputs are required and right now they are
 ** map file name with extension
 ** Example: /data/clemensl/plink/pedmapfiles/LXSmice.map
 *$plinkOutputFileName
-
+** Don't change this one
 *$startLine
 ** Line in input file to start on.
 ** Used to run only a portion of the input file at a time
