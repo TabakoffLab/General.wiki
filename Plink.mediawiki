@@ -107,4 +107,9 @@ locusSpecificPvalues.HXBBXH.heart.ensemblTrans2.txt  locusSpecificPvalues.LXS.br
 
 ===Step 5b: Create external tables===
 
-There is a package called locationspecificeqtl which 
+In the package LOCATIONSPECIFICEQTL look at createExternalEQTLTable and LOADEQTLS.  Also consider dropping the external tables after the EQTL table is loaded, using dropExternalLocSpecTables
+
+===Step 5c: Load the eQTL table===
+
+See LOADSINGLEEQTLTABLE and createExternalEQTLTable in the package LOCATIONSPECIFICEQTL.
+
