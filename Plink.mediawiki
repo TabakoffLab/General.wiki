@@ -22,3 +22,16 @@ Run the perl script runPlink.pl which runs plink repeatedly and places the resul
  /data/clemensl/plink/outputfiles
 
 ===Step 3a: Define inputs to perl script===
+
+The perl script is runPlink.pl.  Some inputs are required and right now they are hard coded. (inelegant)
+
+
+*$tissue
+$inputFileName
+$tmpFileName
+$outputFileName
+$pedmapFileName
+$mapFileName
+$plinkOutputFileName
+$startLine
+$stopLine
