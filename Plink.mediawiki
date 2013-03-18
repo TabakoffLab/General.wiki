@@ -8,108 +8,65 @@ Laura Saba supplies the ped and map files.  These files should be placed in the 
 
  /data/clemensl/plink/pedmapfiles
 
+to provide some speedup you should convert to binary ped files(.bed not to be confused with ucsc .bed files)
+
+ ./plink --file hxb.rn5 --make-bed
+
 ==Step 2: Obtain other input files==
 
 Laura Saba supplies the input files, for example HXBBXH.brain.ensemblTrans.txt.  These files should be 
 placed in the directory 
 
- /data/clemensl/plink/inputflesSave
+or
 
-==Step 3: Run perl script==
+Generate the Group means by running method in output.Raw.Specific.Gene.Both.HDF5_mod.R
+Open the text output and remove Std Error columns and make sure Group Names match the group names in the ped file.
 
-Run the perl script runPlink.pl which runs plink repeatedly and places the resulting data in the directory 
+On a Mac this was done in Excel but be sure to save as windows formatted txt instead of just a txt.
 
- /data/clemensl/plink/outputfiles
+This step requires an HDF5 file with all of the data required.  Create using ConvertToHDF5 netbeans project.
 
-===Step 3a: Define inputs to perl script===
+Save files to:
+ /plink/inputfiles
 
-The perl script is runPlink.pl.  Some inputs are required and right now they are hard coded. (inelegant)
+==Step 3: Create SNP table in Oracle==
+
+In this step, use the text file(HXB.eQTL.masterList.rn5.txt) to populate a SNPS_NEW table in Oracle on Dev.  Then copy the new SNPS to other DB by exporting table to inserts .sql. 
+
+Use EQTLLoader netbeans project to load DB.
 
 
-*$tissue
-** Tissue, for example BAT
-*$inputFileName
-** Input file name including the directory.
-** Example name: /data/clemensl/plink/inputfiles/HXBBXH.BAT.ensemblTrans.txt
-*$tmpFileName
-** This file is used by plink. It represents one line of the input file.  
-** Example name:
-*$outputFileName
-** Output file name
-** Example name: /data/clemensl/plink/outputfiles/locusSpecificPvalues.HXBBXH.brain.ensemblTrans.txt
-*$pedmapFileName
-** ped and map file name without extension
-** Example: /data/clemensl/plink/pedmapfiles/LXSmice
-*$mapFileName
-** map file name with extension
-** Example: /data/clemensl/plink/pedmapfiles/LXSmice.map
-*$plinkOutputFileName
-** Don't change this one
-*$startLine
-** Line in input file to start on.
-** Used to run only a portion of the input file at a time
-** This is because running the entire file will take a long time
-*$stopLine
-** Line in input file to stop on.
-** Used to run only a portion of the input file at a time
-** This is because running the entire file will take a long time
+==Step 4: Run perl script==
 
-===Step 3b: run the perl script===
- perl runPlink.pl
+Run the perl script runBatch.pl which takes the line count of the input txt file and splits it evenly between x# processes to run plink repeatedly and places the resulting data into the Dev database in location_specific_eqtl_new.  You can then copy from dev to the other databases.  Alternately you can uncomment the output line and output to a file by editing runPlinkDB.pl.
 
-==Step 4: Create SNP table in Oracle==
 
-In this step, use the map file to populate a SNP table in Oracle.  
+runBatch.pl takes command line arguments for all required inputs.  
 
-===Step 4a: Copy the map file===
+run using:
+ ./perl runBatch.pl brain hxb.brain.txt locusSpecPval hxb.bxh.rn5 Rat 4
 
-copy the map file to 
- /data/userFiles/OracleExternalFiles/Development
+0 - tissue
 
-Use chmod to give access to do everything to the map file to the user Oracle.
+1 - Input Text File with probeset/transcript data
 
-===Step 4b: Create an external SNP table===
+2 - Output File prefix(not used if loading into DB)
 
-There is a package called LocationSpecificEQTL on Development in Oracle. 
+3 - Ped/Map file prefix
 
-LOADSNPS is only partially written, it seems.  It shows how to create the external SNPS table.
+4 - Species
 
-===Step 4c: Create a (non-external) table for SNP data===
+5 - Number of processes to start(I've run up to 24 without slowing things down too much on phenogen)
 
-Insert the data into the SNPS table from the external SNPS table.
 
-==Step 5: Create eQTL database table in Oracle==
+==Step 5: Copy Data to other Databases==
+In SQLPLUS:
 
-In this step, take the data from the output files directory and create Oracle external tables from them.  After that, populate a table for the eQTL data in Oracle (not external)
+ SET COPYCOMMIT 5000;
+ copy FROM user/password@sourceDB to user/password@destDB INSERT location_specific_eqtl_new (PROBE_ID,SNP_ID,PVALUE) USING (Select PROBE_ID,SNP_ID,PVALUE from location_specific_eqtl_new where snp_id>#lowest_SNP_ID);
 
-===Step 5a: Organize and copy the output files===
+setting copycommit is required or it will just do one commit at end and probably crash the DB.
 
-There may be multiple output files.  They need to be organized and copied to the directory 
+Set the snp_id>9999 to a value just below the lowest snp_id added.  It is important to move snps from Dev to others since the snp_ids for the data will remain constant since they are just copied from one DB to another.
 
- /data/userFiles/OracleExternalFiles/Development
-
-Here is an example of how to organize the file names:
-
-<pre>
-locusSpecificPvalues.HXBBXH.BAT.ensemblTrans1.txt    locusSpecificPvalues.HXBBXH.heart.ensemblTrans3.txt
-locusSpecificPvalues.HXBBXH.BAT.ensemblTrans2.txt    locusSpecificPvalues.HXBBXH.heart.ensemblTrans4.txt
-locusSpecificPvalues.HXBBXH.BAT.ensemblTrans3.txt    locusSpecificPvalues.HXBBXH.liver.ensemblTrans1.txt
-locusSpecificPvalues.HXBBXH.BAT.ensemblTrans4.txt    locusSpecificPvalues.HXBBXH.liver.ensemblTrans2.txt
-locusSpecificPvalues.HXBBXH.brain.ensemblTrans1.txt  locusSpecificPvalues.HXBBXH.liver.ensemblTrans3.txt
-locusSpecificPvalues.HXBBXH.brain.ensemblTrans2.txt  locusSpecificPvalues.HXBBXH.liver.ensemblTrans4.txt
-locusSpecificPvalues.HXBBXH.brain.ensemblTrans3.txt  locusSpecificPvalues.LXS.brain.ensemblTrans1.txt
-locusSpecificPvalues.HXBBXH.brain.ensemblTrans4.txt  locusSpecificPvalues.LXS.brain.ensemblTrans2.txt
-locusSpecificPvalues.HXBBXH.brain.ensemblTrans.txt   locusSpecificPvalues.LXS.brain.ensemblTrans3.txt
-locusSpecificPvalues.HXBBXH.heart.ensemblTrans1.txt  locusSpecificPvalues.LXS.brain.ensemblTrans4.txt
-locusSpecificPvalues.HXBBXH.heart.ensemblTrans2.txt  locusSpecificPvalues.LXS.brain.ensemblTrans5.txt
-
-</pre>
-
-===Step 5b: Create external tables===
-
-In the package LOCATIONSPECIFICEQTL look at createExternalEQTLTable and LOADEQTLS.  Also consider dropping the external tables after the EQTL table is loaded, using dropExternalLocSpecTables
-
-===Step 5c: Load the eQTL table===
-
-See LOADSINGLEEQTLTABLE and createExternalEQTLTable in the package LOCATIONSPECIFICEQTL.
 
