@@ -16,6 +16,8 @@ Welcome to the General wiki!
 
 ====DNA-Seq====
 *[[HxB Parentals - DNA]]
+*[[SNPs and Indels using samtools/bcftools]]
+*[[Indel Detection using Ad Hoc Methods]]
 *[[The Effect of Variants on Coding Genes]]
 ====RNA-Seq====
 =====Illumina=====
