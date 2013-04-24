@@ -1,4 +1,4 @@
-A really useful tool is the pysam module for python, a wrapper for the Samtools API. You gain the advantage of storing files in .bam format, while being able to extract information from them smoothly. 
+A really useful tool is the pysam module for python, a wrapper for the Samtools API. You gain the advantage of storing aligned reads in .bam format, while being able to extract information smoothly. You might want to use only the PE reads that mapped in a proper pair, like this:
 ```python
 #! /usr/bin/python
 
@@ -30,6 +30,15 @@ Apparently the pysam package does not work for Python 3. Here we use the script 
 ```bash
 python samwriter.py BNLX.bowtie2.sorted.bam.bam - | awk '{if ($9<0) print (-$9)-80; else print $9-80}' > BNLX_insert_sizes.txt
 ```
+Why are we interested in the inserts? A genomic region spanned by inserts but not actually covered by reads itself is evidence of an insertion or deletion. To bring this idea to fruition, we will:
+
+1. filter out those regions which are within 1000 bp (say) of a gap in the assembly.
+2. choose some kind of threshold for insert depth. I think the SHR genome paper used as few as 2 or 3. 
+3. filter the regions by mappability. It may be that no reads aligned because the region is identical, or nearly so, to many other regions. 
+4. use a distribution of insert sizes to determine whether the lengths of the spanning inserts differ significantly from the lengths of inserts in general. 
+
+Oh, here's a question: Suppose the depth of coverage drops off suddenly at/near a region of depth 0. Does this imply an indel more strongly than if depth drops off gradually?
+
 
 
 
