@@ -38,6 +38,7 @@ Why are we interested in the inserts? A genomic region spanned by inserts but no
 4. use a distribution of insert sizes to determine whether the lengths of the spanning inserts differ significantly from the lengths of inserts in general. 
 
 Oh, here's a question: Suppose the depth of coverage drops off suddenly at/near a region of depth 0. Does this imply an indel more strongly than if depth drops off gradually? 
+
 Some R code to examine the distribution of insert lengths:
 ```R
 > I <- scan("BNLX_insert_sizes.txt")
@@ -48,6 +49,7 @@ Read 393901394 items
 > K<-log(I)
 Warning message:
 In log(I) : NaNs produced
+### oops!
 > K<-log(I[which(I>0)])
 > summary(K)
    Min. 1st Qu.  Median    Mean 3rd Qu.    Max.
