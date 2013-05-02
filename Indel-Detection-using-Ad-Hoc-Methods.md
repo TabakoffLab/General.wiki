@@ -88,5 +88,6 @@ null device
           1
 ```
 
+[[https://raw.github.com/TabakoffLab/General/master/WikiImages/RNASeqImages/BNLX_insert_size_hist.png]]
 
 
