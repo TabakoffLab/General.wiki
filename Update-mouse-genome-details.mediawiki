@@ -3,6 +3,9 @@
 ==More Detail==
 
 ===SNPS===
+VCF -> BED conversion can be done with bedops vcf2bed utility.
+
+ ./vcf2bed --max-mem 3G < input.vcf > output.bed
 
 [[Update mouse genome details SNPS | go to Update mouse genome details: SNPS wiki page]]
 
