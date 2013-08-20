@@ -31,4 +31,14 @@ Update Mouse Exon and 430 version 2 SNP Masks
 *Calculate eQTL with locus-specific pvalues
 *Generate LOD plots
 
+==Current Method Aug 2013==
+*Identify probes that hit the genome once and only once (findPerfectMatches_SM.R)
+**Modified by only doing the probe location output as a bed file. Skip combining SNPS to allow for different  combinations of SNPs to be used for masking.
+*Create BED files for SNPs for each strain.(Currently only ILS/ISS which were seperate already)
+**Converted from VCF using bedops(vcf2bed).  Complete files not the unique SNPs.(ILS_VQSR_BOTH_homozygousVariants.vcf and ISS_VQSR_BOTH_homozygousVariants.vcf)
+*Find intersection of Probe bed and SNP bed for each strain.
+**Use BEDtools to find overlap between SNPs and probes (intersectSNPsAndPerfectMatchedProbes.txt)
+*Combine Probes with SNPs for each strain to use in mask(CombineLXS_SNPs.R)
+**Modified version of R used to combine them.  At this point it just removes probes from the list that have a 5th column >0.  This is the output from intersectBED where the 5th column indicates the # of SNPs that occur in the probe.
+
 [[Update mouse genome details|Go to update mouse genome details]]
