@@ -10,7 +10,7 @@ Laura Saba supplies the ped and map files.  These files should be placed in the 
 
 to provide some speedup you should convert to binary ped files(.bed not to be confused with ucsc .bed files)
 
- ./plink --file hxb.rn5 --make-bed
+ ./plink --file hxb.rn5 --map3 --make-bed
 
 ==Step 2: Obtain other input files==
 
