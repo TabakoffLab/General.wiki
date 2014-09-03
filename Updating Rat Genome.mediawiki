@@ -52,9 +52,9 @@
 ::General Code: 
 ::blat database query output.psl
 ::On the Phenogen command line entered:
-Corrected:
+::Corrected:
   blat -stepSize=5 -minScore=20 -minIdentity=1 -repMatch=2253 /data/helicos/reference/rn5/noRandom/rn5_No_Random.fa RaEx1_0_st_v1.probe.fa output4.psl
-Previous Command Used:
+::Previous Command Used:
   blat -stepSize=5 -minScore=20 -minIdentity=1 -repMatch=2253 RaEx1_0_st_v1.probe.fa /data/helicos/reference/rn5/noRandom/rn5_No_Random.fa output4.psl 
 ::took about 5 hours to align
 ::Too big to load into R
