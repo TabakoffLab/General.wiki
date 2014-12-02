@@ -6,5 +6,7 @@ echo go|
 awk -v name=$i '{
   print "#!/bin/bash"; 
   print ""; 
-  print "module load bio/bowtie2"; print "bowtie2 --very-sensitive -p 24 --mm -x /storage/flink/referernce/rn5/rRNA/ensemblRefGeneRmskNcbiXenoRRNA -U /storage/flink/smallRNA/femalesMales/trimmed/"name" -S /storage/flink/smallRNA/femalesMales/alignToRRNA/"name".sam"}' > $i.rRNAScript ; done
+  print "module load bio/bowtie2"; print "bowtie2 --very-sensitive -p 24 --mm -x /storage/flink/referernce/rn5/rRNA/ensemblRefGeneRmskNcbiXenoRRNA -U /storage/flink/smallRNA/femalesMales/trimmed/"name" -S /storage/flink/smallRNA/femalesMales/alignToRRNA/"name".sam"}' 
+> $i.rRNAScript ; 
+done
 ```
