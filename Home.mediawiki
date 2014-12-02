@@ -27,7 +27,7 @@ Welcome to the General wiki!
 *[[Small RNA]]
 **[[Trimming and Post-processing-Small RNA]]
 **[[Small RNA Alignment, Filtering, and Annotation]]
-**[[Female and Male Rat Brain Small RNA in 10 Days]]
+**[[Female and Male Rat Brain Small RNA Data Analysis in 10 Days]]
 ====== Universal Human Reference=======
 *[[Total RNA Illumina]]
 *[[Strand-Specific Total RNA Illumina]]
