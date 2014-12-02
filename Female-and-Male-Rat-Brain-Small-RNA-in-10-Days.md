@@ -17,3 +17,4 @@ do
 qsub -q smp $i; 
 done
 ```
+The female data should take a few hours to align. 
