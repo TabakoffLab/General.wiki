@@ -10,3 +10,10 @@ awk -v name=$i '{
 > $i.rRNAScript ; 
 done
 ```
+Then 
+```bash
+for i in *.rRNAScript; 
+do 
+qsub -q smp $i; 
+done
+```
