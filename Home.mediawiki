@@ -1,3 +1,51 @@
+
+===Update Genomes===
+
+[[Updating Rat Genome|Steps to update Rat Genome]]
+
+[[Update Mouse Genome|Steps to update Mouse Genome]]
+
+===Array Technology===
+[[3' Arrays]]
+
+[[Exon Arrays]]
+===Next Generation Sequencing===
+
+====DNA-Seq====
+*[[HxB Parentals - DNA]]
+*[[SNPs and Indels using samtools/bcftools]]
+*[[Indel Detection using Ad Hoc Methods]]
+*[[The Effect of Variants on Coding Genes]]
+====RNA-Seq====
+=====Illumina=====
+======HXB Parentals=======
+*[[Total RNA Illumina]]
+*[[PolyA mRNA Illumina]]
+*[[Small RNA]]
+**[[Trimming and Post-processing-Small RNA]]
+**[[Small RNA Alignment, Filtering, and Annotation]]
+**[[Female and Male Rat Brain Small RNA Data Analysis in 10 Days]]
+====== Universal Human Reference=======
+*[[Total RNA Illumina]]
+*[[Strand-Specific Total RNA Illumina]]
+=====Helicos=====
+*[[Helicos Track on the Phenogen Site]]
+=====Sanger Institute=====
+*[[C57 and DBA Sanger Brain RNA Seq]]
+==Tools==
+
+===Git===
+
+[[Git|Information about Git including Git Clients]]
+
+===Wiki===
+
+[[Wiki|Information about Wiki]]
+
+===Gene Identifier Conversion Tools===
+
+[[Gene Identifier Conversion Tools]]
+
 ===Cytoscape===
 
 [[Cytoscape Layout Algorithms]]
